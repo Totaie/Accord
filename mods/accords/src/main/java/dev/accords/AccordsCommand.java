@@ -126,11 +126,12 @@ public final class AccordsCommand {
                                                         net.minecraft.commands.arguments.coordinates.BlockPosArgument.getBlockPos(c, "target"))))))
                                         .executes(c -> say(c, Component.literal(dev.accords.flight.FlightLoader.command(c.getSource().getLevel(),
                                                 net.minecraft.commands.arguments.coordinates.BlockPosArgument.getBlockPos(c, "console"), null))))))
-                        .then(Commands.literal("talk").then(Commands.argument("at", net.minecraft.commands.arguments.coordinates.BlockPosArgument.blockPos()).executes(c -> {
-                            c.getSource().getLevel().gameEvent(null, dev.accords.voice.VoiceVibrations.VOICE,
-                                    net.minecraft.commands.arguments.coordinates.BlockPosArgument.getBlockPos(c, "at").getCenter());
-                            return say(c, Component.literal("Made the vibration that talking makes."));
-                        })))
+                        .then(Commands.literal("talk").then(Commands.argument("at", net.minecraft.commands.arguments.coordinates.BlockPosArgument.blockPos())
+                                .then(Commands.argument("blocks", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1, 16)).executes(c -> {
+                            int blocks = com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c, "blocks");
+                            dev.accords.voice.VoiceVibrations.vibrate(c.getSource().getLevel(), null, net.minecraft.commands.arguments.coordinates.BlockPosArgument.getBlockPos(c, "at").getCenter(), blocks);
+                            return say(c, Component.literal("Made the vibration of a voice that is heard " + blocks + " blocks away."));
+                        }))))
                         .then(Commands.literal("recount").executes(c -> {
                             Census.refresh(c.getSource().getServer(), true);
                             return say(c, census(c.getSource().getServer()));

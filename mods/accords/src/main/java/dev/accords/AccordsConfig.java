@@ -52,6 +52,9 @@ public final class AccordsConfig {
     public static final ModConfigSpec.DoubleValue PVP_OVER_CAP_FACTOR;
 
     public static final ModConfigSpec.BooleanValue VOICE_VIBRATIONS;
+    public static final ModConfigSpec.IntValue VOICE_QUIETEST;
+    public static final ModConfigSpec.IntValue VOICE_LOUDEST;
+    public static final ModConfigSpec.IntValue VOICE_RANGE;
     public static final ModConfigSpec.BooleanValue WAYPOINTS;
     public static final ModConfigSpec.BooleanValue MISSILES;
     public static final ModConfigSpec.IntValue MISSILES_AT_ONCE;
@@ -164,9 +167,16 @@ public final class AccordsConfig {
         b.pop();
 
         b.push("voice");
-        VOICE_VIBRATIONS = b.comment("Talking in voice chat makes a vibration (heard up to 16 blocks away), so sculk sensors and wardens react to it,",
-                        "also when whispering or sneaking.")
+        VOICE_VIBRATIONS = b.comment("Talking in voice chat makes a vibration, so sculk sensors and wardens react to it, also when sneaking.",
+                        "The louder the voice, the further it is heard.")
                 .define("vibrations", true);
+        VOICE_QUIETEST = b.comment("How loud a voice has to be before anything hears it, in decibels: 0 is the loudest a microphone can send, normal",
+                        "talking is about -30 to -20, breathing and background noise are below -40. Higher (closer to 0) = less sensitive.")
+                .defineInRange("quietest", -36, -90, 0);
+        VOICE_LOUDEST = b.comment("From this loudness on, a voice is heard at the full range (shouting).")
+                .defineInRange("loudest", -14, -90, 0);
+        VOICE_RANGE = b.comment("How many blocks away the loudest voice is heard. The quietest one that counts is heard at a quarter of that.")
+                .defineInRange("range", 16, 1, 16);
         b.pop();
 
         b.push("waypoints");

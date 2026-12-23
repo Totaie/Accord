@@ -1,0 +1,26 @@
+{
+  "name": "More Blocks, Any Shape",
+  "icon": "rechiseled:chisel",
+  "category": "accords:k_build",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(l)Chisel$()$(br)Put stone, wood, bricks and more in a $(l)Chisel$() to pick from dozens of patterns of the same block. Create's Mechanical Saw can chisel in bulk (Rechiseled: Create).",
+      "title": "More Blocks, Any Shape"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(l)Copycats$()$(br)A $(l)Copycat$() block takes the look of any block you right-click it with: slabs, steps, panels, beams and stairs in any material."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(l)Industrial look$()$(li)Create Deco: metal sheets, bars, catwalks, lamps and doors.$(li)Design n' Decor and Framed: more trims, frames and supports.$(li)Connectible Chains: hang chains between fences and walls."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "EMI ($(l)E$()) with $(l)@rechiseled$(), $(l)@createdeco$() or $(l)@copycats$() lists everything."
+    }
+  ],
+  "advancement": "accords:book/k_build_blocks"
+}

@@ -1,0 +1,26 @@
+{
+  "name": "Getting Around",
+  "icon": "create:track",
+  "category": "accords:k_build",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "There are $(l)no teleporters$() on this server. Every road, rail line and airship is something someone built, and that is the point.$(li)Early: boats on rivers, horses, a road of path blocks.",
+      "title": "Getting Around"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)Create trains (with Steam 'n' Rails): stations, schedules and signals."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)Airships and planes (Create Aeronautics)."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Shared lines between divisions are a great first alliance. A station in every base and the map gets small fast.$(br2)Ping Wheel (side mouse button) marks a spot for everyone nearby to see."
+    }
+  ],
+  "advancement": "accords:book/k_build_travel"
+}

@@ -1,0 +1,14 @@
+{
+  "name": "Flower fields",
+  "icon": "minecraft:allium",
+  "category": "accords:l_places",
+  "sortnum": 44,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Every colour at once.$(li)Flowers make dye for wool, glass and concrete.$(li)Listen for bees: honey and wax.$(li)Take a few home for the garden.",
+      "title": "Flower fields"
+    }
+  ],
+  "advancement": "accords:book/l_places_flowers"
+}

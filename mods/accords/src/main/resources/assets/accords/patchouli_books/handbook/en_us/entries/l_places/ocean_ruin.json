@@ -1,0 +1,14 @@
+{
+  "name": "Sunken ruins",
+  "icon": "minecraft:trident",
+  "category": "accords:l_places",
+  "sortnum": 21,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "A town the sea kept.$(li)Brush the suspicious sand and gravel.$(li)Drowned sometimes carry a trident.$(li)Sniffer eggs hide in warm water.",
+      "title": "Sunken ruins"
+    }
+  ],
+  "advancement": "accords:book/l_places_ocean_ruin"
+}

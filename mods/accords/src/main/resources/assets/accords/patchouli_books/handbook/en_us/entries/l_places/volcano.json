@@ -1,0 +1,14 @@
+{
+  "name": "Volcano",
+  "icon": "minecraft:magma_block",
+  "category": "accords:l_places",
+  "sortnum": 39,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Black rock with the fire still in it.$(li)Fill buckets with lava: a very strong furnace fuel.$(li)Dark stone for dramatic builds.$(li)Sneak across magma blocks.",
+      "title": "Volcano"
+    }
+  ],
+  "advancement": "accords:book/l_places_volcano"
+}

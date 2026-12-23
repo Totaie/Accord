@@ -1,0 +1,18 @@
+{
+  "name": "First Machines",
+  "icon": "create:mechanical_press",
+  "category": "accords:c_andesite",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(li)Power: a Water Wheel or Windmill, carried by shafts and cogwheels.$(li)Mechanical Press: plates and sheets.$(li)Millstone: grinding; Encased Fan: washing, smelting and haunting in bulk.$(li)Mechanical Mixer + Basin: mixing (heat comes in stage 3).",
+      "title": "First Machines"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Tom's Simple Storage gives you a Storage Terminal for all your chests from plain materials."
+    }
+  ],
+  "advancement": "accords:book/c_andesite_first_machines"
+}

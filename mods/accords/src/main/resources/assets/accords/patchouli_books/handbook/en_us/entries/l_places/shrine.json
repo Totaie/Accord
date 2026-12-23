@@ -1,0 +1,14 @@
+{
+  "name": "Combat shrine",
+  "icon": "minecraft:shield",
+  "category": "accords:l_places",
+  "sortnum": 11,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Step in, fight the waves, open the vault.$(li)Some shrines are much harder than others.$(li)Bring food and a shield.$(li)Better with friends.",
+      "title": "Combat shrine"
+    }
+  ],
+  "advancement": "accords:book/l_places_shrine"
+}

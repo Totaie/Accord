@@ -1,0 +1,15 @@
+{
+  "name": "Field Notes",
+  "landing_text": "Your journal. Pages fill in as you go: the first time you place a Create block, see the Nether or get hit by a boss, a note turns up on screen and its page appears here. New places get a page too.$(br2)Nothing here is homework. Play at your own pace; open $(l)Start Here$() whenever you want the big picture.",
+  "subtitle": "Brass Accord",
+  "version": 1,
+  "use_resource_pack": true,
+  "model": "patchouli:book_brown",
+  "book_texture": "patchouli:textures/gui/book_brown.png",
+  "show_progress": true,
+  "creative_tab": "minecraft:tools_and_utilities",
+  "text_overflow_mode": "overflow",
+  "header_color": "5a1d12",
+  "nameplate_color": "e8c35a",
+  "link_color": "8a5a00"
+}

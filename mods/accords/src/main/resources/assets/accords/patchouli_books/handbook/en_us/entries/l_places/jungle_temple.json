@@ -1,0 +1,14 @@
+{
+  "name": "Jungle temple",
+  "icon": "minecraft:mossy_cobblestone",
+  "category": "accords:l_places",
+  "sortnum": 13,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Moss, levers and bad intentions.$(li)Go slowly: arrows and tripwires.$(li)The Rogue Eye may be in its chests.",
+      "title": "Jungle temple"
+    }
+  ],
+  "advancement": "accords:book/l_places_jungle_temple"
+}

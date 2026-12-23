@@ -1,0 +1,22 @@
+{
+  "name": "The Nether",
+  "icon": "minecraft:netherrack",
+  "category": "accords:d_brass",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Incendium rebuilds the Nether: Forbidden Castle (piglin army), Sanctum (illager cult), Nether Reactor, Piglin Villages. Its loot includes the Chilling Blade, Ragnarok and the Hazmat Suit.",
+      "title": "The Nether"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Fortresses are YUNG's versions; Moog's adds mega-fortresses and arenas."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "The Soul Forge holds the $(l)Netherite Monstrosity$() - a mid-to-late boss. Bring your best.$(br2)Fortress chests hold the $(l)Nether Eye$() and bastion treasure the $(l)Cursed Eye$(): you need eyes like these to open the End (see Adventure)."
+    }
+  ],
+  "advancement": "accords:book/d_brass_nether"
+}

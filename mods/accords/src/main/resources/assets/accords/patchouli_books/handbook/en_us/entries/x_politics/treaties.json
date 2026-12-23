@@ -1,0 +1,17 @@
+{
+  "name": "Treaties",
+  "icon": "minecraft:paper",
+  "category": "accords:x_politics",
+  "sortnum": 5,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(l)/accords treaty offer <player>$() offers their division a non-aggression treaty. When both sides have offered, it is signed for 14 days.$(br2)While it stands neither side can besiege the other or join a siege against it.",
+      "title": "Treaties"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(l)/accords treaty break <player>$() gives notice. The whole server hears, and the treaty only ends 24 hours later: no surprise betrayals.$(br2)$(l)/accords treaty list$() shows every treaty in force."
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "Ice country",
+  "icon": "minecraft:packed_ice",
+  "category": "accords:l_places",
+  "sortnum": 41,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Towers of old ice.$(li)Packed ice makes the fastest boat road there is.$(li)Mine it with Silk Touch.",
+      "title": "Ice country"
+    }
+  ],
+  "advancement": "accords:book/l_places_ice_spikes"
+}

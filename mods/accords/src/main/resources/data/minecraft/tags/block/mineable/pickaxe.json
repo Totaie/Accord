@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "accords:launch_console",
+      "required": false
+    },
+    {
+      "id": "accords:flight_beacon",
+      "required": false
+    }
+  ]
+}

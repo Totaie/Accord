@@ -1,0 +1,30 @@
+{
+  "name": "What Is Brass Accord?",
+  "icon": "minecraft:writable_book",
+  "category": "accords:a_start",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "A long-running world for a group of friends. Build machines and airships with Create, explore a big mountainous world full of structures and bosses, farm and cook, design builds, trade, and make alliances.",
+      "title": "What Is Brass Accord?"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "There is no deadline and no single goal. Some people will reach the Moon; some will spend a month on one castle. "
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Both are the right way to play."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(l)If you feel lost$()$(li)Walk somewhere new. The first time you reach a village, a temple or a strange biome, a small card says what you can do there, and the page stays in $(l)Places You've Been$().$(li)Type $(l)/paths$() if you'd like a next step pinned on your screen."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)Press $(l)U$() for a list of goals. None of them is homework."
+    }
+  ],
+  "priority": true
+}

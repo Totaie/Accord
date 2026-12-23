@@ -1,0 +1,33 @@
+recon: a scouting drone and its base station.
+
+BASE: a computer with an ender modem. Run
+  recon base
+A monitor next to it shows the same list. When a
+new player is seen, a speaker rings and the
+computer gives a redstone signal for 5 seconds.
+
+DRONE (all of these touch the computer):
+ left, right, behind: Rotation Speed Controller,
+   each with a fuelled Portable Engine on its shaft
+ on top: Gearbox   below: Plane Radar, facing ahead
+ in front: Ender Modem (click the computer beside it)
+On each controller sits a Large Cogwheel. The left
+and right ones turn a Propeller facing forward, the
+rear one drives the Gearbox, which turns a Propeller
+facing up. Add 4 Levitite above the engines (it
+carries 40; the drone weighs about 21), two feet,
+a Flight Beacon (keeps it loaded far away) and a
+Physics Assembler. Glue it all together with Super
+Glue, run
+  recon drone
+type the same password as at the base. Then hold
+right click on the Physics Assembler and push the
+mouse up. It tests its motors first.
+
+ORDERS (type them at the base):
+  patrol X Z RADIUS [HEIGHT] [LAPS]
+  goto X Z [HEIGHT]     home     hover     sethome
+It does not see hills: pick a height above them.
+It looks forward, up to 250 blocks away. More than
+8 solid blocks hide a player. A stack of coal in
+each engine is about 85 minutes.

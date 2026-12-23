@@ -1,0 +1,14 @@
+{
+  "name": "Savanna",
+  "icon": "minecraft:saddle",
+  "category": "accords:l_places",
+  "sortnum": 51,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Warm grass and wide horizons.$(li)Horses roam here: tame one for the road.$(li)Flat ground for farms, roads and rails.$(li)The masked tribe trades for gold.",
+      "title": "Savanna"
+    }
+  ],
+  "advancement": "accords:book/l_places_savanna"
+}

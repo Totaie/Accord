@@ -1,0 +1,14 @@
+{
+  "name": "Basalt deltas",
+  "icon": "minecraft:basalt",
+  "category": "accords:l_places",
+  "sortnum": 65,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Bad footing over worse lava.$(li)Magma cubes drop magma cream.$(li)Bridge it: don't jump it.$(li)Basalt and blackstone for building.",
+      "title": "Basalt deltas"
+    }
+  ],
+  "advancement": "accords:book/l_places_deltas"
+}

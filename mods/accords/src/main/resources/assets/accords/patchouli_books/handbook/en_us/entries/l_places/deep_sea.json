@@ -1,0 +1,14 @@
+{
+  "name": "Open sea",
+  "icon": "minecraft:oak_boat",
+  "category": "accords:l_places",
+  "sortnum": 55,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "It's a long way down.$(li)Wrecks and monuments wait below.$(li)Room to test a ship: nothing to crash into.",
+      "title": "Open sea"
+    }
+  ],
+  "advancement": "accords:book/l_places_deep_sea"
+}

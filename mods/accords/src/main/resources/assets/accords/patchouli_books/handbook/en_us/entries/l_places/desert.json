@@ -1,0 +1,14 @@
+{
+  "name": "Desert",
+  "icon": "minecraft:cactus",
+  "category": "accords:l_places",
+  "sortnum": 50,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Hot by day, husks by night.$(li)All the sand you need for glass.$(li)Temples and pyramids hide under the dunes.$(li)Crops want water within 4 blocks.",
+      "title": "Desert"
+    }
+  ],
+  "advancement": "accords:book/l_places_desert"
+}

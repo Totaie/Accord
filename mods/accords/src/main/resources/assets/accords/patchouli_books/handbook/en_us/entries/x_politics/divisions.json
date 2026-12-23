@@ -1,0 +1,25 @@
+{
+  "name": "Divisions",
+  "icon": "minecraft:white_banner",
+  "category": "accords:x_politics",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "A division is an Open Parties and Claims party, or a player on their own. Make one with $(l)/oparties create$(), invite friends from the party menu, and name it.",
+      "title": "Divisions"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Parties share claims, see each other on the map, and can ally other parties. "
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Banners, flags and banner letters let you fly your colours."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Use a Simple Voice Chat group for your division: only members hear it, wherever they are.$(br2)Type $(l)/accords$() any time for a summary of the rules."
+    }
+  ]
+}

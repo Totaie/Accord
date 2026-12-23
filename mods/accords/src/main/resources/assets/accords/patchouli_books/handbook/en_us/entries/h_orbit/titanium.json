@@ -1,0 +1,14 @@
+{
+  "name": "Titanium",
+  "icon": "rocketnautics:titanium_ingot",
+  "category": "accords:h_orbit",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Cosmonautics titanium ore is found from Y -64 to 160.$(br2)$(l)Titanium Alloy$(): 3 titanium + netherite scrap, superheated, gives 4. It makes the $(l)Titanium Nozzle$() and $(l)Resilient Casing$().",
+      "title": "Titanium"
+    }
+  ],
+  "advancement": "accords:book/h_orbit_titanium"
+}

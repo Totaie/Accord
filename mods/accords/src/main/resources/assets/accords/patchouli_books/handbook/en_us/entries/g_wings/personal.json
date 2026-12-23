@@ -1,0 +1,22 @@
+{
+  "name": "Personal Flight",
+  "icon": "create_jetpack:jetpack",
+  "category": "accords:g_wings",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(l)Create Jetpack$(): an elytra, a copper backtank, precision mechanisms and brass. A tank lasts 4 minutes (8 hovering). $(l)G$() toggles it, $(l)H$() hovers.",
+      "title": "Personal Flight"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Elytras fly differently here (Aileron): fireworks give no boost. "
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Launch from campfire smoke, and look for the $(l)Smokestack$() and $(l)Cloudskipper$() enchantments."
+    }
+  ],
+  "advancement": "accords:book/g_wings_personal"
+}

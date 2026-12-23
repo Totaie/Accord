@@ -1,0 +1,14 @@
+{
+  "name": "Abandoned machines",
+  "icon": "create:cogwheel",
+  "category": "accords:l_places",
+  "sortnum": 5,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Somebody engineered here before you.$(li)Sneak + right-click with a Wrench picks up Create parts whole.$(li)See how it was built, then do it better.$(li)Check the chests; watch for squatters.",
+      "title": "Abandoned machines"
+    }
+  ],
+  "advancement": "accords:book/l_places_machines"
+}

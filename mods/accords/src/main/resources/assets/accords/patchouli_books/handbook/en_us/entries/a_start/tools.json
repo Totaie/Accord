@@ -1,0 +1,25 @@
+{
+  "name": "Tools That Answer Everything",
+  "icon": "minecraft:spyglass",
+  "category": "accords:a_start",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(l)Recipes: EMI$()$(br)The item list on the right of any inventory. Hover an item and press $(l)R$() for how to make it, $(l)U$() for what it is used in. Search with the box at the bottom; @create filters by mod.",
+      "title": "Tools That Answer Everything"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(l)Create: Ponder$()$(br)Hold $(l)W$() over any Create item for an animated tutorial."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(l)What am I looking at?$()$(br)Jade shows the block or mob under your crosshair, its mod, and machine status.$(br2)$(l)Maps$()$(br)Minimap top-left; full world map on $(l)M$(). Claims show on both. Chat is on $(l)T$()."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(l)Talking$()$(br)Simple Voice Chat: hold $(l)V$() to talk to anyone nearby; its group menu ($(l)J$()) makes a private channel for your division."
+    }
+  ]
+}

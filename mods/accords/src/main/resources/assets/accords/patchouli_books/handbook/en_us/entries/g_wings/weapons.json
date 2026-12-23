@@ -1,0 +1,21 @@
+{
+  "name": "Radar and Air Weapons",
+  "icon": "create_radar:radar_bearing",
+  "category": "accords:g_wings",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Create: Radars: a $(l)Radar Bearing$() and receiver, $(l)Monitors$(), a $(l)Fire Controller$() and auto-aim controllers. Range up to 1,000 blocks.$(br2)Create: The Air War: machine guns, miniguns, missiles, bombs and drones.",
+      "title": "Radar and Air Weapons"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Cannons, bombs and missiles only break blocks in claimed land during a declared siege. In the wild, everything is fair game, so park your airship inside your claim."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "The Air War uses its $(l)own titanium$(): it is not the same item as Cosmonautics' titanium, even though both ores are called Titanium Ore. Check EMI.$(br2)PvP note: any hit above 5 hearts is halved for players, so even a missile won't one-shot an armoured player - but it will hurt."
+    }
+  ]
+}

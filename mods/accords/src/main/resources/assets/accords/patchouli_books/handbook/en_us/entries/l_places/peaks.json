@@ -1,0 +1,14 @@
+{
+  "name": "High peaks",
+  "icon": "minecraft:emerald_ore",
+  "category": "accords:l_places",
+  "sortnum": 52,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "You can see your house from here.$(li)Look for emeralds in the stone.$(li)A natural spot for an airship dock.$(li)Powder snow swallows you: leather boots help.",
+      "title": "High peaks"
+    }
+  ],
+  "advancement": "accords:book/l_places_peaks"
+}

@@ -1,0 +1,14 @@
+{
+  "name": "Mushroom fields",
+  "icon": "minecraft:red_mushroom_block",
+  "category": "accords:l_places",
+  "sortnum": 40,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Monsters don't spawn on this ground.$(li)One of the safest places to live.$(li)Milk a mooshroom with a bowl for stew.",
+      "title": "Mushroom fields"
+    }
+  ],
+  "advancement": "accords:book/l_places_mushroom"
+}

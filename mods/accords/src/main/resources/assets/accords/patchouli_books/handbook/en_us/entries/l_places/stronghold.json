@@ -1,0 +1,14 @@
+{
+  "name": "The stronghold",
+  "icon": "endrem:old_eye",
+  "category": "accords:l_places",
+  "sortnum": 8,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Old halls around the only way to the End.$(li)The portal takes 12 different eyes, each from its own place.$(li)Raid the library.$(li)Mark it: you'll be back.",
+      "title": "The stronghold"
+    }
+  ],
+  "advancement": "accords:book/l_places_stronghold"
+}

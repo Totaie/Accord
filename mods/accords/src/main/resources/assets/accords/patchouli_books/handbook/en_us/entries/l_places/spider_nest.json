@@ -1,0 +1,14 @@
+{
+  "name": "Spider nest",
+  "icon": "minecraft:cobweb",
+  "category": "accords:l_places",
+  "sortnum": 59,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Webs, and what made them.$(li)Shears or a sword clear cobwebs.$(li)String for beds, wool and bows.$(li)Light it as you go.",
+      "title": "Spider nest"
+    }
+  ],
+  "advancement": "accords:book/l_places_spider_nest"
+}

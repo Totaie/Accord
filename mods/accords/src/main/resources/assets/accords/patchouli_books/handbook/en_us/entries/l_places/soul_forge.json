@@ -1,0 +1,14 @@
+{
+  "name": "The Soul Forge",
+  "icon": "minecraft:soul_lantern",
+  "category": "accords:l_places",
+  "sortnum": 35,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "The smith is still at work.$(li)The Netherite Monstrosity guards the Infernal Forge.$(li)Bring friends.",
+      "title": "The Soul Forge"
+    }
+  ],
+  "advancement": "accords:book/l_places_soul_forge"
+}

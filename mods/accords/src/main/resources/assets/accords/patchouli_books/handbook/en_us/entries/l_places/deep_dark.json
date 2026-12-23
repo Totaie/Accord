@@ -1,0 +1,14 @@
+{
+  "name": "Deep Dark",
+  "icon": "minecraft:sculk_sensor",
+  "category": "accords:l_places",
+  "sortnum": 56,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Quiet. Something is listening.$(li)Sneak near sculk sensors.$(li)Wool underfoot muffles your steps.$(li)Dig sculk with a hoe for XP.",
+      "title": "Deep Dark"
+    }
+  ],
+  "advancement": "accords:book/l_places_deep_dark"
+}

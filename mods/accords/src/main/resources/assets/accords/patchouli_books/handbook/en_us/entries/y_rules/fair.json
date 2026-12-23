@@ -1,0 +1,25 @@
+{
+  "name": "Fair Play Settings",
+  "icon": "minecraft:clock",
+  "category": "accords:y_rules",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(li)Minimap radar does not show other players. Party members still show (they share their position).$(li)Cave mode on the maps is off: no x-ray for finding bunkers.$(li)Carry On cannot pick up players.",
+      "title": "Fair Play Settings"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)PvP is on in the wild. Inside a claim, other players cannot hurt you - except in an active siege zone."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)Any hit above 5 hearts is halved, so nothing one-shots a geared player."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)Always-loaded chunks: 6 claim forceloads each (+2 per party member) and 25 chunk-loader chunks. Loaders stop after 3 days offline.$(li)No teleporters. Travel is something you build: rails, airships, rockets."
+    }
+  ]
+}

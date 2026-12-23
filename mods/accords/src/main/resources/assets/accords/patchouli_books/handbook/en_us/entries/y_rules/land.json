@@ -1,0 +1,21 @@
+{
+  "name": "Land and Claims",
+  "icon": "minecraft:map",
+  "category": "accords:y_rules",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Claim chunks from the world map ($(l)M$(), right-click a chunk) or with $(l)/oclaims$(). Claimed land protects your blocks, chests, animals and you from other players, explosions and fire.$(li)Each player can claim 300 chunks, within 5 chunks of where they stand.",
+      "title": "Land and Claims"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)A party owns its claims together: it gets the owner's 300 plus 75 per member."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "That means a huge party has $(l)less land per person$() than several small ones. Big alliances are possible, but they are not free.$(br2)Claims are fully protected, with one exception: an Accords siege (see the next chapter)."
+    }
+  ]
+}

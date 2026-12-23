@@ -1,0 +1,31 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "dev.accords.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "OpacPlayerProtectionMixin",
+    "JoinPatienceMixin",
+    "TfmgReservoirThrottleMixin",
+    "VillagerNewsNoBookMixin"
+  ],
+  "server": [
+    "ChunksmithGenerationMixin"
+  ],
+  "client": [
+    "ReactiveMusicIdleMixin",
+    "EmixxSearchSourceMixin",
+    "VillagerNewsLodMixin",
+    "ReactiveMusicDuckMixin",
+    "MenuBackdropMixin",
+    "HeraclesPinnedPacketMixin",
+    "CosmonauticsStarPlasmaMixin",
+    "VoxyMissingBiomeMixin",
+    "ChunksmithRebuildMixin",
+    "ChunksmithCodecMixin",
+    "ChunksmithRegionMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

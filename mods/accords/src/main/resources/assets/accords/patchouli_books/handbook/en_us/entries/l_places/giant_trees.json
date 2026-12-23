@@ -1,0 +1,14 @@
+{
+  "name": "Giant trees",
+  "icon": "minecraft:spruce_log",
+  "category": "accords:l_places",
+  "sortnum": 45,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "You could live inside one.$(li)One tree is a whole house of wood.$(li)Sturdy beams for a big hall.$(li)Wolves live around here.",
+      "title": "Giant trees"
+    }
+  ],
+  "advancement": "accords:book/l_places_giant_trees"
+}

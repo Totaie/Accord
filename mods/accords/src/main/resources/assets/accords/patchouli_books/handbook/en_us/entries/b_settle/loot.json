@@ -1,0 +1,22 @@
+{
+  "name": "First Loot",
+  "icon": "minecraft:chest",
+  "category": "accords:b_settle",
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Every structure chest is $(l)per player$() (Lootr): your friends can't empty it before you get there.$(li)Villages come in many styles (Towns & Towers).$(li)Ruins, graveyards and camps (Structory, Explorify, MVS) are everywhere.",
+      "title": "First Loot"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)Underground campsites (Artifacts) hide chests. Three in ten are Mimics that drop an $(l)artifact$(): Cloud in a Bottle, Running Shoes, Digging Claws..."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Taverns (Dungeons and Taverns) sell quest maps that lead to themed dungeons with minibosses.$(br2)If you die, your $(l)gravestone$() holds everything, curios included, and only you can open it."
+    }
+  ],
+  "advancement": "accords:book/b_settle_loot"
+}

@@ -1,0 +1,14 @@
+{
+  "name": "Warped forest",
+  "icon": "minecraft:warped_fungus",
+  "category": "accords:l_places",
+  "sortnum": 63,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "The calmest corner of the Nether.$(li)Mostly Endermen: ender pearls, if you're polite.$(li)A good place for an outpost.",
+      "title": "Warped forest"
+    }
+  ],
+  "advancement": "accords:book/l_places_warped"
+}

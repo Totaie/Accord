@@ -1,0 +1,22 @@
+{
+  "name": "The End",
+  "icon": "minecraft:dragon_head",
+  "category": "accords:i_adventure",
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "The dragon is tougher (Ender Dragon Fight Remastered): 500 health, and below half it goes mad - lightning, teleports, evoker fangs and a skeleton warrior. Bring fire resistance, a bow and blast protection.",
+      "title": "The End"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Nullscape reshapes the End; the Ruined Citadel holds the $(l)Ender Guardian$()."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Cataclysm's themed eyes (Abyss, Flame, Storm, Void and more) point you to its boss structures.$(br2)Fair warning: in PvP, boss weapons are softened (hits above 5 hearts are halved). Bosses make you strong, not unbeatable."
+    }
+  ],
+  "advancement": "accords:book/i_adventure_end"
+}

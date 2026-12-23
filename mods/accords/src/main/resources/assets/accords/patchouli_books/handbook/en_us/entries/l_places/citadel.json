@@ -1,0 +1,14 @@
+{
+  "name": "Ruined Citadel",
+  "icon": "minecraft:end_stone_bricks",
+  "category": "accords:l_places",
+  "sortnum": 36,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "The End's own fortress.$(li)Explore the outer halls first.$(li)The Ender Guardian holds the centre.",
+      "title": "Ruined Citadel"
+    }
+  ],
+  "advancement": "accords:book/l_places_citadel"
+}

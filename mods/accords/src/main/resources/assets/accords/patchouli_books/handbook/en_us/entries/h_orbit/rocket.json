@@ -1,0 +1,21 @@
+{
+  "name": "Building a Rocket",
+  "icon": "rocketnautics:booster_thruster",
+  "category": "accords:h_orbit",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(li)$(l)Rocket Thruster$() (mechanical crafter): throttle it with pump speed.$(li)$(l)Booster Thruster$(): burns coal blocks, cannot be throttled.$(li)$(l)Vector$() and $(l)RCS Thrusters$() steer; a $(l)Stage Separator$() drops spent stages.$(li)$(l)Magnetic Stabilizer$() holds attitude.",
+      "title": "Building a Rocket"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Fuel: TFMG kerosene, gasoline, diesel, LPG or naphtha (or lava), with water or air as oxidiser.$(br2)Air drag fades between Y 4,000 and 7,000; much higher, you reach deep space and the Moon, where gravity is low. No air supply is needed in space in this version."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "A few Cosmonautics parts are unfinished in this version and have no recipe (Engine Nozzle, Thruster Mount, hoses, Space Helmet). You don't need them."
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "name": "Mid Bosses",
+  "icon": "mowziesmobs:sol_visage",
+  "category": "accords:i_adventure",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(li)$(l)Umvuthi$() (savanna grove): fight him for the Sol Visage, or trade 7 gold blocks for the Sun's Blessing.$(li)$(l)Frostmaw$() (snowy plains): you can steal its Ice Crystal while it sleeps.",
+      "title": "Mid Bosses"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)$(l)Tongbi, the Sculptor$() (mountain monastery): hand it a Bluff Rod and pass its climbing test for the Earthrend Gauntlet."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)$(l)Ancient Remnant$() (Cursed Pyramid, desert): brush suspicious sand for the Necklace of the Desert. Drops Sandstorm in a Bottle and a skull that summons a tameable Remnant.$(li)$(l)Netherite Monstrosity$() (Soul Forge, Nether): Infernal Forge and the Monstrous Helm."
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "Heat",
+  "icon": "create:blaze_burner",
+  "category": "accords:d_brass",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Make an $(l)Empty Blaze Burner$() (iron sheets, netherrack) and use it on a blaze to capture one. Put it under a basin: now the basin is $(l)heated$().$(br2)Feed it a $(l)Blaze Cake$() to $(l)superheat$() it for a while (cinder flour comes from crushed netherrack).",
+      "title": "Heat"
+    }
+  ],
+  "advancement": "accords:book/d_brass_blaze"
+}

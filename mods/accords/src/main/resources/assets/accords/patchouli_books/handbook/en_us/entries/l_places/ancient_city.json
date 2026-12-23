@@ -1,0 +1,14 @@
+{
+  "name": "Ancient City",
+  "icon": "minecraft:sculk_shrieker",
+  "category": "accords:l_places",
+  "sortnum": 6,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Quiet. The Warden hears everything.$(li)Sneak, and lay wool where you walk.$(li)Great loot, if you leave quietly.$(li)The Warden's heart opens the Otherside.",
+      "title": "Ancient City"
+    }
+  ],
+  "advancement": "accords:book/l_places_ancient_city"
+}

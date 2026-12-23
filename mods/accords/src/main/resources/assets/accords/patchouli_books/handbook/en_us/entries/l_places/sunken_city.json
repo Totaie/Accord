@@ -1,0 +1,14 @@
+{
+  "name": "Sunken City",
+  "icon": "minecraft:dark_prismarine",
+  "category": "accords:l_places",
+  "sortnum": 27,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Deeper than the light goes.$(li)Bring a way to breathe for a long time.$(li)The Leviathan guards the Tidal Claws.",
+      "title": "Sunken City"
+    }
+  ],
+  "advancement": "accords:book/l_places_sunken_city"
+}

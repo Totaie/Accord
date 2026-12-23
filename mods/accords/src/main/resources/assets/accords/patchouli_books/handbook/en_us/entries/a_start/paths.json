@@ -1,0 +1,29 @@
+{
+  "name": "Want Ideas? Paths",
+  "icon": "minecraft:compass",
+  "category": "accords:a_start",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Entirely optional. Type $(l)/paths$() and pick one or two; the next small step of each is then pinned on your screen. Drop them the same way. Nothing is locked, with or without a path.$(li)$(l)Engineer$(): Create, power, steel, airships, rockets.",
+      "title": "Want Ideas? Paths"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)$(l)Adventurer$(): dungeons and a ladder of bosses."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)$(l)Explorer$(): biomes, ruins, the far side of the map."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)$(l)Builder$(): blocks, furniture, chiselling, schematics.$(li)$(l)Homesteader$(): farms, cooking, animals, a cosy base.$(li)$(l)Diplomat$(): divisions, trade, radio and treaties."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Each path ends with long goals worth weeks, and the $(l)Legacy$() chapter collects the big ones: every boss, a Moon base, a grand build."
+    }
+  ]
+}

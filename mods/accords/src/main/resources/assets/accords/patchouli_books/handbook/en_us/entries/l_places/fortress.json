@@ -1,0 +1,14 @@
+{
+  "name": "Nether fortress",
+  "icon": "minecraft:nether_wart",
+  "category": "accords:l_places",
+  "sortnum": 32,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Blazes above, wither skeletons below.$(li)Catch a blaze with an empty Blaze Burner.$(li)Take nether wart home: brewing starts here.$(li)The Nether Eye may be in its chests.",
+      "title": "Nether fortress"
+    }
+  ],
+  "advancement": "accords:book/l_places_fortress"
+}

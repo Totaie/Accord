@@ -1,0 +1,17 @@
+{
+  "name": "Oil and Plastic",
+  "icon": "tfmg:plastic_sheet",
+  "category": "accords:f_steel",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "A $(l)Surface Scanner$() finds oil deposits deep down (Y -64). They hold 10,000 and run out.$(br2)A $(l)Pumpjack$() and $(l)steel distillation tower$() split crude into heavy oil, diesel, gasoline, LPG, kerosene and naphtha.",
+      "title": "Oil and Plastic"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)Chemical Vat + Industrial Mixer: plastic, rubber, sulfuric acid.$(li)Electrodes and bauxite powder: $(l)Aluminum$().$(li)Plastic, gold, acid and parts from the Winding Machine: $(l)Circuit Boards$().$(br2)Lead, nickel and lithium ores are TFMG's own."
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "Ocean monument",
+  "icon": "minecraft:prismarine_bricks",
+  "category": "accords:l_places",
+  "sortnum": 19,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "The guardians saw you first.$(li)Bring a way to breathe, and milk for the mining curse.$(li)Sponges and prismarine to take home.$(li)Elder guardians carry the Guardian Eye.",
+      "title": "Ocean monument"
+    }
+  ],
+  "advancement": "accords:book/l_places_monument"
+}

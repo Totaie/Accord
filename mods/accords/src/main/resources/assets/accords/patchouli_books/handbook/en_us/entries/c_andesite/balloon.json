@@ -1,0 +1,22 @@
+{
+  "name": "Your First Airship",
+  "icon": "aeronautics:white_envelope",
+  "category": "accords:c_andesite",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "A balloon needs no brass. Build a frame with a $(l)Physics Assembler$() (andesite casing, alloy, lever) and lift it with $(l)Hot Air Envelopes$() (wool and sticks) over a $(l)Hot Air Burner$().",
+      "title": "Your First Airship"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Push with a $(l)Wooden$() or $(l)Andesite Propeller$(); steer with a $(l)Steering Wheel$()."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "A ship can only be taken apart when it is on the ground, not in mid-air.$(br2)Sable runs the physics: weight and collisions are real. Start small."
+    }
+  ],
+  "advancement": "accords:book/c_andesite_balloon"
+}

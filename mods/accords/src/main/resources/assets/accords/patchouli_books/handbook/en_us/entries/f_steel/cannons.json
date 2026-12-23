@@ -1,0 +1,22 @@
+{
+  "name": "Cannons",
+  "icon": "createbigcannons:cannon_mount",
+  "category": "accords:f_steel",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Create Big Cannons: barrels go log, wrought iron, cast iron, bronze, steel and nethersteel.",
+      "title": "Cannons"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Melt metal under a $(l)Basin Foundry Lid$(), pour it into a cast mould, bore it with a $(l)Cannon Drill$(), then put it together with a $(l)Cannon Builder$() and $(l)Cannon Mount$()."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Ammunition: solid shot, AP shot, grapeshot, then HE, AP and shrapnel shells with timed, impact or proximity fuzes. TFMG molten steel fills the moulds.$(br2)Barrels can burst. And claims are immune to cannon fire - except during a siege."
+    }
+  ],
+  "advancement": "accords:book/f_steel_cannons"
+}

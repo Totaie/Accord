@@ -1,0 +1,14 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.113'
+}
+version = '1.0.0'
+group = 'accordstorage'
+base { archivesName = 'accord-storage' }
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+neoForge { version = '21.1.249' }
+repositories { mavenCentral() }
+dependencies {
+    compileOnly files('libs/toms_storage-1.21-2.4.2.jar')
+}
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }

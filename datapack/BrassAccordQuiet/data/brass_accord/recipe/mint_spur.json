@@ -1,0 +1,6 @@
+{
+  "type": "create:pressing",
+  "neoforge:conditions": [{"type": "neoforge:mod_loaded", "modid": "numismatics"}],
+  "ingredients": [{"item": "minecraft:gold_nugget"}],
+  "results": [{"id": "numismatics:spur"}]
+}

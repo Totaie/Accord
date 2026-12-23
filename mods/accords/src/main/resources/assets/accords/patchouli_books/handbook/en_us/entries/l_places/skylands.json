@@ -1,0 +1,14 @@
+{
+  "name": "Skylands",
+  "icon": "aeronautics:white_envelope",
+  "category": "accords:l_places",
+  "sortnum": 38,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "There's land up there.$(li)Build your way up: stairs, an elevator or a balloon.$(li)Sky ground is a fine place to be left alone.",
+      "title": "Skylands"
+    }
+  ],
+  "advancement": "accords:book/l_places_skylands"
+}

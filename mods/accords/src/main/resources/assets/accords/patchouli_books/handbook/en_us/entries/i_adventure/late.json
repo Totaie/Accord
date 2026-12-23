@@ -1,0 +1,25 @@
+{
+  "name": "Late Bosses",
+  "icon": "cataclysm:ignitium_ingot",
+  "category": "accords:i_adventure",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(li)$(l)Ignis$(): Burning Arena, Nether. Ignitium armour, the Incinerator, Bulwark of the Flame.$(li)$(l)The Harbinger$(): Ancient Factory, deep underground. Witherite: Laser Gatling, Meat Shredder and the Mechanical Fusion Anvil.",
+      "title": "Late Bosses"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)$(l)The Leviathan$(): Sunken City, deep ocean. Tidal Claws. Fight it in water."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)$(l)Maledictus$(): Frosted Prison. Its Draugr drop Black Steel and the Strange Key. Cursium armour, the Soul Render.$(li)$(l)Scylla$(): the Acropolis over warm oceans. Astrape and Ceraunus.$(li)$(l)Hovering Inferno$() (Incendium): throw a Nether Star at the Infernal Altar."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Fuse boss weapons into stronger ones (Brontes, Void Forge, Gauntlet of Maelstrom) - look them up in EMI."
+    }
+  ]
+}

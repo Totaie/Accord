@@ -1,0 +1,26 @@
+{
+  "name": "Serious Aircraft",
+  "icon": "aeronautics:propeller_bearing",
+  "category": "accords:g_wings",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(li)$(l)Propeller Bearing$() and $(l)Throttle Lever$() (brass).$(li)$(l)Smart Propeller$() and $(l)Gyroscopic Propeller Bearing$() (need a Gyroscopic Mechanism).$(li)$(l)Altitude Sensor$(), $(l)Gimbal Sensor$(), $(l)Navigation Table$().",
+      "title": "Serious Aircraft"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)Tires and wheel mounts make ground vehicles."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)$(l)Tweaked Linked Controller$(): more buttons and analog axes. Fly with a gamepad or the mouse; Tab leaves controller mode."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(l)Levitite$() lifts without balloons: end stone powder, zinc nuggets and water mixed hot into Levitite Blend, which crystallises where you pour it. You need the End first."
+    }
+  ],
+  "advancement": "accords:book/g_wings_aircraft"
+}

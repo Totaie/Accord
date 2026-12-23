@@ -1,0 +1,14 @@
+{
+  "name": "A shipwreck",
+  "icon": "minecraft:filled_map",
+  "category": "accords:l_places",
+  "sortnum": 20,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Lost with all hands, and most of its cargo.$(li)Look for a map: it leads to buried treasure.$(li)Buried chests can hold the Black Eye.",
+      "title": "A shipwreck"
+    }
+  ],
+  "advancement": "accords:book/l_places_shipwreck"
+}

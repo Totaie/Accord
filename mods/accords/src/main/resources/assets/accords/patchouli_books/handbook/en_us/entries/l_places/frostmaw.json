@@ -1,0 +1,14 @@
+{
+  "name": "Something is sleeping",
+  "icon": "minecraft:blue_ice",
+  "category": "accords:l_places",
+  "sortnum": 24,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "That white hill is breathing.$(li)Sneak up and take the Ice Crystal without a fight.$(li)Or wake the Frostmaw, with friends.",
+      "title": "Something is sleeping"
+    }
+  ],
+  "advancement": "accords:book/l_places_frostmaw"
+}

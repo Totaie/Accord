@@ -1,0 +1,14 @@
+{
+  "name": "The Acropolis",
+  "icon": "minecraft:quartz_pillar",
+  "category": "accords:l_places",
+  "sortnum": 30,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Marble, thunder and a storm empress.$(li)Worth a look from the water.$(li)Scylla is a late-game fight: bring friends.",
+      "title": "The Acropolis"
+    }
+  ],
+  "advancement": "accords:book/l_places_acropolis"
+}

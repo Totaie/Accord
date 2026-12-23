@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": ["GDG", "TBT", " S "],
+  "key": {
+    "G": { "item": "minecraft:gold_block" },
+    "D": { "item": "minecraft:diamond" },
+    "T": { "item": "minecraft:tnt" },
+    "B": { "tag": "minecraft:banners" },
+    "S": { "item": "minecraft:polished_blackstone" }
+  },
+  "result": { "id": "accords:siege_standard", "count": 1 }
+}

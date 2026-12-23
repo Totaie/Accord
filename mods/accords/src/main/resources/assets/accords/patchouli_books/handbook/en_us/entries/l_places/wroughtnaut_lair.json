@@ -1,0 +1,14 @@
+{
+  "name": "Wrought Chamber",
+  "icon": "mowziesmobs:wrought_axe",
+  "category": "accords:l_places",
+  "sortnum": 22,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "The suit of armour is not empty.$(li)Walk on by, or fight the Ferrous Wroughtnaut.$(li)Hit its back while the axe is stuck.$(li)Its axe never breaks.",
+      "title": "Wrought Chamber"
+    }
+  ],
+  "advancement": "accords:book/l_places_wroughtnaut_lair"
+}

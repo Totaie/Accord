@@ -1,0 +1,18 @@
+{
+  "name": "Automate Everything",
+  "icon": "create_enchantment_industry:printer",
+  "category": "accords:e_power",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(li)Enchantment Industry: grind experience into liquid, then enchant and copy books by machine.$(li)Trading Floor: a $(l)Trading Depot$() trades with villagers automatically.",
+      "title": "Automate Everything"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)Chunk Loaders keep up to 25 chunks running per player while you are away."
+    }
+  ],
+  "advancement": "accords:book/e_power_automation"
+}

@@ -1,0 +1,16 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+[[mods]]
+modId="accordstorage"
+version="1.0.0"
+displayName="Accord Storage"
+description="Makes Tom's Simple Storage networks much cheaper when many items move or get stuck. Server only."
+[[mixins]]
+config="accordstorage.mixins.json"
+[[dependencies.accordstorage]]
+modId="toms_storage"
+type="required"
+versionRange="[2.4.2]"
+ordering="AFTER"
+side="BOTH"

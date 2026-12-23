@@ -1,0 +1,14 @@
+{
+  "name": "Old ruins",
+  "icon": "minecraft:cracked_stone_bricks",
+  "category": "accords:l_places",
+  "sortnum": 16,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Whoever lived here didn't lock up.$(li)Search it room by room.$(li)Save this one for daylight.",
+      "title": "Old ruins"
+    }
+  ],
+  "advancement": "accords:book/l_places_ruin_town"
+}

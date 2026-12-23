@@ -1,0 +1,14 @@
+{
+  "name": "Old mineshaft",
+  "icon": "minecraft:rail",
+  "category": "accords:l_places",
+  "sortnum": 9,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Miles of tunnels somebody else dug for you.$(li)Take the rails, planks and chest carts.$(li)Break cave spider spawners first; milk cures the poison.$(li)The Lost Eye turns up in these chests.",
+      "title": "Old mineshaft"
+    }
+  ],
+  "advancement": "accords:book/l_places_mineshaft"
+}

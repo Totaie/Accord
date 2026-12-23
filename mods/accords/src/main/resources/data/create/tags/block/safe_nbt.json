@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "rocketnautics:sputnik",
+      "required": false
+    },
+    {
+      "id": "accords:launch_console",
+      "required": false
+    }
+  ]
+}

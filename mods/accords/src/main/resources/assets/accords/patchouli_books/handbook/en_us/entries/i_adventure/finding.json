@@ -1,0 +1,14 @@
+{
+  "name": "Finding Things",
+  "icon": "explorerscompass:explorerscompass",
+  "category": "accords:i_adventure",
+  "sortnum": 5,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(l)Nature's Compass$() points to any biome, $(l)Explorer's Compass$() to any structure: pick a boss arena, a castle or a sunken ship and follow the needle.$(br2)Neither one teleports. Build the rail line or the airship to get there.",
+      "title": "Finding Things"
+    }
+  ],
+  "advancement": "accords:book/i_adventure_finding"
+}

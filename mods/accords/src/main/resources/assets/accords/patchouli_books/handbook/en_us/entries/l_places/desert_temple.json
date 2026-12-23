@@ -1,0 +1,14 @@
+{
+  "name": "Desert temple",
+  "icon": "minecraft:chiseled_sandstone",
+  "category": "accords:l_places",
+  "sortnum": 12,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Much bigger below than above.$(li)Mining is slow in here until the Pharaoh falls.$(li)Mind the floor: there are traps.$(li)The Old Eye may be in its chests.",
+      "title": "Desert temple"
+    }
+  ],
+  "advancement": "accords:book/l_places_desert_temple"
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Brass and Its Parts",
+  "icon": "create:precision_mechanism",
+  "category": "accords:d_brass",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(li)$(l)Brass Ingot$(): copper + zinc in a mixer over a heated basin.$(li)$(l)Electron Tube$(): polished rose quartz on an iron sheet.$(li)$(l)Precision Mechanism$(): sequenced assembly on a golden sheet.$(li)$(l)Brass Casing$(), $(l)Mechanical Crafter$(), $(l)Deployer$().",
+      "title": "Brass and Its Parts"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Steel without a blast furnace: Alloyed mixes 3 iron + coal + charcoal hot into 3 $(l)Steel Ingots$(). Bronze is copper, zinc and cinder flour. Both count for most later recipes.$(br2)Trains: Train Casing, then Steam 'n' Rails adds switches, semaphores, couplers and fuel tanks."
+    }
+  ],
+  "advancement": "accords:book/d_brass_brass"
+}

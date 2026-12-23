@@ -1,0 +1,14 @@
+{
+  "name": "Infinite Ore Veins",
+  "icon": "createoreexcavation:vein_finder",
+  "category": "accords:e_power",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Create Ore Excavation: an $(l)Ore Vein Finder$() locates veins of vanilla ores and zinc. A $(l)Drilling Machine$() (full brass tier plus Sturdy Sheets) mines them forever.$(br2)Drill heads go iron, diamond, netherite; the netherite drill reaches ancient debris.",
+      "title": "Infinite Ore Veins"
+    }
+  ],
+  "advancement": "accords:book/e_power_ore"
+}

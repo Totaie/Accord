@@ -1,0 +1,14 @@
+{
+  "name": "Cursed Pyramid",
+  "icon": "minecraft:suspicious_sand",
+  "category": "accords:l_places",
+  "sortnum": 28,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "What's buried here isn't dead.$(li)Brush the suspicious sand.$(li)Doing so wakes the Ancient Remnant: gear up first.",
+      "title": "Cursed Pyramid"
+    }
+  ],
+  "advancement": "accords:book/l_places_cursed_pyramid"
+}

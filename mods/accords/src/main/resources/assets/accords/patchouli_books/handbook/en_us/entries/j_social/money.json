@@ -1,0 +1,22 @@
+{
+  "name": "Money",
+  "icon": "numismatics:spur",
+  "category": "accords:j_social",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(l)Create: Numismatics$(): press gold nuggets in a $(l)Mechanical Press$() to mint $(l)Spurs$(). A $(l)Bank Terminal$() changes coins up (Bevel, Sprocket, Cog, Crown, Sun) and down, and holds an account you pay from with a card.",
+      "title": "Money"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "A $(l)Vendor$() sells or buys an item at your price while you're away."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "A $(l)Depositor$() takes coins and sends a redstone pulse: toll gates, train fares, paid doors.$(br2)Known bug in this version: a Vendor on an airship loses its price. Keep shops on the ground."
+    }
+  ],
+  "advancement": "accords:book/j_social_money"
+}

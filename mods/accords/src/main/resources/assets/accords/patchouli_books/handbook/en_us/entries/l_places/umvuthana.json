@@ -1,0 +1,14 @@
+{
+  "name": "Umvuthana Grove",
+  "icon": "minecraft:gold_block",
+  "category": "accords:l_places",
+  "sortnum": 23,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Masks, drums and a small sun god.$(li)Offer Umvuthi 7 gold blocks for the Sun's Blessing.$(li)Or fight him for the mask.",
+      "title": "Umvuthana Grove"
+    }
+  ],
+  "advancement": "accords:book/l_places_umvuthana"
+}

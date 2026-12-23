@@ -1,0 +1,14 @@
+{
+  "name": "A village",
+  "icon": "lootr:lootr_chest",
+  "category": "accords:l_places",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Lights on, someone's home.$(li)Chests are per player: everyone gets their own loot.$(li)Trade for emeralds, food and tools.$(li)Settle next door if you like the company.",
+      "title": "A village"
+    }
+  ],
+  "advancement": "accords:book/l_places_village"
+}

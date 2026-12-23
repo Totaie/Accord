@@ -1,0 +1,17 @@
+{
+  "name": "Your Status",
+  "icon": "minecraft:recovery_compass",
+  "category": "accords:x_politics",
+  "sortnum": 7,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(l)/accords status$() shows your power, immunity, siege cooldown, how many larger divisions you are shielded from, your treaties and any siege you are in.$(br2)$(l)/accords sieges$() lists every siege on the server.",
+      "title": "Your Status"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Sieges also show a bar at the top of the screen for everyone involved."
+    }
+  ]
+}

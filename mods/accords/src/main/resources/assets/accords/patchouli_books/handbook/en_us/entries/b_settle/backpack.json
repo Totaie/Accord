@@ -1,0 +1,22 @@
+{
+  "name": "Carry More",
+  "icon": "travelersbackpack:standard",
+  "category": "accords:b_settle",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "A $(l)Traveler's Backpack$() (open it with $(l)B$()) survives fire, explosions and the void, and lands where you die.",
+      "title": "Carry More"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Upgrade it from leather through iron, gold and diamond to netherite (27 to 99 slots), and add upgrades: Crafting, Furnace, Magnet, Pickup, Void, Feeding, Tanks."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(l)Mining and chopping$()$(li)VeinMiner takes a whole ore vein (ores only, pickaxe, up to 48 blocks) for extra hunger.$(li)Trees fall one block at a time (TreeChop): keep swinging at the base.$(li)Nature's Compass (sapling, log, compass) finds any biome."
+    }
+  ],
+  "advancement": "accords:book/b_settle_backpack"
+}

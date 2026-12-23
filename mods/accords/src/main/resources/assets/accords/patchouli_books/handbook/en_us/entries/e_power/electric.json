@@ -1,0 +1,34 @@
+{
+  "name": "Electricity",
+  "icon": "createaddition:tesla_coil",
+  "category": "accords:e_power",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Crafts & Additions: a $(l)Rolling Mill$() makes rods and wires; an $(l)Alternator$() turns rotation into power; an $(l)Electric Motor$() turns it back. $(l)Accumulators$() store it.$(br2)$(l)Electrum$() only comes from charging gold under a $(l)Tesla Coil$().",
+      "title": "Electricity"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Create: New Age is a second power system: energisers that overcharge iron, gold and diamond, motors in three tiers, solar heating and a thorium reactor.$(br2)Watch out: some names exist two or three times (Copper Wire, Capacitor, Electric Motor). Check the mod in EMI."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "New Age solar plates give less under rain and cloud."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Create: Power Grid is the engineer's option: real voltage and current. Build generators from a $(l)Generator Housing$(), rotors and a $(l)Commutator$(); step voltage with $(l)Transformers$(); protect lines with fuses and breakers."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Overloaded wires overheat and a generator pushed too hard can blow. "
+    },
+    {
+      "type": "patchouli:text",
+      "text": "An $(l)FE Inverter$() links it to the other power mods."
+    }
+  ],
+  "advancement": "accords:book/e_power_electric"
+}

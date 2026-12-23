@@ -1,0 +1,14 @@
+{
+  "name": "Burning Arena",
+  "icon": "minecraft:blaze_powder",
+  "category": "accords:l_places",
+  "sortnum": 34,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Ignis doesn't do warm-ups.$(li)Fire resistance, always.$(li)A late-game fight, for Ignitium armour.",
+      "title": "Burning Arena"
+    }
+  ],
+  "advancement": "accords:book/l_places_burning_arena"
+}

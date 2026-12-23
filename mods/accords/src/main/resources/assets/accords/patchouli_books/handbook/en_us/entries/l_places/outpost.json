@@ -1,0 +1,14 @@
+{
+  "name": "Pillager outpost",
+  "icon": "minecraft:crossbow",
+  "category": "accords:l_places",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Crossbows, and more of them if you wait.$(li)Free the golem or allays from their cages.$(li)Look for the Corrupted Eye in the tower chest.$(li)No hurry: mark it and come back in armour.",
+      "title": "Pillager outpost"
+    }
+  ],
+  "advancement": "accords:book/l_places_outpost"
+}

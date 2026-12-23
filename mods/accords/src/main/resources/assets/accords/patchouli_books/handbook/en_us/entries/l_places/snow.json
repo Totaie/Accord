@@ -1,0 +1,14 @@
+{
+  "name": "Snow country",
+  "icon": "minecraft:snowball",
+  "category": "accords:l_places",
+  "sortnum": 53,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Cold, bright and very quiet.$(li)Crops struggle up here: farm underground.$(li)Look for igloos.$(li)If a white hill breathes, step back.",
+      "title": "Snow country"
+    }
+  ],
+  "advancement": "accords:book/l_places_snow"
+}

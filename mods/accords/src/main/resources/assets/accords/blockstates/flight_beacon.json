@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "accords:block/flight_beacon"
+    },
+    "lit=true": {
+      "model": "accords:block/flight_beacon_on"
+    }
+  }
+}

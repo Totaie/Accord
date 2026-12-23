@@ -1,0 +1,14 @@
+{
+  "name": "The hot depths",
+  "icon": "minecraft:diamond_ore",
+  "category": "accords:l_places",
+  "sortnum": 61,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Close to the bottom, closer to the lava.$(li)Diamonds are most common this deep.$(li)Keep a water bucket in your hand.",
+      "title": "The hot depths"
+    }
+  ],
+  "advancement": "accords:book/l_places_hot_depths"
+}

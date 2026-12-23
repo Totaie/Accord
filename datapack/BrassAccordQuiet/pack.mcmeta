@@ -1,0 +1,6 @@
+{
+  "pack": {
+    "pack_format": 48,
+    "description": "Brass Accord fixes: quiet first join, broken loot/recipe/advancement data from mods"
+  }
+}

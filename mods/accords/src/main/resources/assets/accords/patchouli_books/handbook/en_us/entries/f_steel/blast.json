@@ -1,0 +1,30 @@
+{
+  "name": "Blast Furnace Steel",
+  "icon": "tfmg:fireproof_bricks",
+  "category": "accords:f_steel",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(li)$(l)Cast Iron$(): iron + coal, compacted over a heated basin.$(li)$(l)Coke Oven$(): coal into coke and creosote.$(li)$(l)Fireproof Bricks$(): smelted fireclay (found in TFMG's underground rock layers).",
+      "title": "Blast Furnace Steel"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Ring the bricks around a $(l)Blast Furnace Output$() with a $(l)Hatch$(), and feed hot air from an $(l)Air Intake$() and $(l)Blast Stove$()."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "The $(l)Blast Stove$() burns creosote from the coke oven to start, then the furnace's own $(l)furnace gas$(): pipe it back and the furnace feeds itself.$(br2)Iron + limesand (the flux) becomes molten steel; pour it into a $(l)Casting Basin$(). Raw iron straight from the mine gives twice the steel of crushed raw iron."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Late game: a fireproof Chemical Vat (3x3 or larger) with three graphite electrodes is an $(l)arc furnace$(): crushed iron, flux and coke dust into steel, no hot air needed.$(br2)TFMG's own steel is needed for steel cogwheels and the flywheel; for most other recipes Alloyed's mixer steel works too."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Press steel three times for a $(l)Heavy Plate$(); build a $(l)Steel Mechanism$()."
+    }
+  ],
+  "advancement": "accords:book/f_steel_blast"
+}

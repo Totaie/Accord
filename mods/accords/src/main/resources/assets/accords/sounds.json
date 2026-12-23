@@ -1,0 +1,20 @@
+{
+  "brassaccord.theme": {
+    "sounds": [
+      {
+        "name": "accords:theme",
+        "stream": true,
+        "volume": 0.62
+      }
+    ]
+  },
+  "brassaccord.join": {
+    "sounds": [
+      {
+        "name": "accords:join",
+        "stream": true,
+        "volume": 0.62
+      }
+    ]
+  }
+}

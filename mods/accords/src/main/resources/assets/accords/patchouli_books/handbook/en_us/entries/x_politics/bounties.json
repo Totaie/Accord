@@ -1,0 +1,21 @@
+{
+  "name": "Bounties",
+  "icon": "minecraft:emerald",
+  "category": "accords:x_politics",
+  "sortnum": 6,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Hold the reward and type $(l)/accords bounty <player>$(): the whole stack is paid to whoever kills them. Anyone can add to a bounty; $(l)/accords bounty list$() shows them all.",
+      "title": "Bounties"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "The killer must be from another division, not an ally and not under treaty with the target. "
+    },
+    {
+      "type": "patchouli:text",
+      "text": "A server can pool its wealth against a tyrant."
+    }
+  ]
+}

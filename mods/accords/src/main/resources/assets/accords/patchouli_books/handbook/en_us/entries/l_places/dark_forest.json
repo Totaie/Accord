@@ -1,0 +1,14 @@
+{
+  "name": "Dark woods",
+  "icon": "minecraft:dark_oak_sapling",
+  "category": "accords:l_places",
+  "sortnum": 46,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Shady enough for monsters at noon.$(li)Carry torches, even by day.$(li)Dark wood for moody builds.$(li)Mansions like to hide out here.",
+      "title": "Dark woods"
+    }
+  ],
+  "advancement": "accords:book/l_places_dark_forest"
+}

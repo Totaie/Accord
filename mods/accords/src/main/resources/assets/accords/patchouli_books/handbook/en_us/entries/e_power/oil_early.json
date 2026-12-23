@@ -1,0 +1,14 @@
+{
+  "name": "Early Oil",
+  "icon": "createdieselgenerators:diesel_engine",
+  "category": "accords:e_power",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Diesel Generators: an $(l)Oil Scanner$() finds oil chunks, a $(l)Pumpjack$() lifts crude, and a $(l)Distillation Controller$() over a heated basin splits it into diesel and gasoline.$(br2)$(l)Diesel Engines$() are compact power. Fill them with pipes, not buckets.",
+      "title": "Early Oil"
+    }
+  ],
+  "advancement": "accords:book/e_power_oil_early"
+}

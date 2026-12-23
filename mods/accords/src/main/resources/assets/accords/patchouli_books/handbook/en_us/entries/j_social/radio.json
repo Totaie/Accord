@@ -1,0 +1,18 @@
+{
+  "name": "Radio",
+  "icon": "simpleradio:radio",
+  "category": "accords:j_social",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(l)Simple Radio$() runs on voice chat. Two $(l)Walkie-Talkies$() on the same frequency talk across the map; the voice gets noisier with distance.$(br2)A $(l)Radiosmither$() makes the modules for the bigger sets.",
+      "title": "Radio"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "A $(l)Microphone$() into a $(l)Transmitter$() with an $(l)Antenna$() broadcasts to every $(l)Radio$() on its frequency. A $(l)Transceiver$() does both: build relay towers on the peaks.$(br2)Frequencies are not secret: anyone tuned in can listen. Use a voice chat group ($(l)J$()) for private talk."
+    }
+  ],
+  "advancement": "accords:book/j_social_radio"
+}

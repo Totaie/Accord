@@ -1,0 +1,14 @@
+{
+  "name": "Glowing grotto",
+  "icon": "minecraft:glow_lichen",
+  "category": "accords:l_places",
+  "sortnum": 60,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "It glows by itself.$(li)Glowing blocks to take home.$(li)Already lit: a good start for a cave base.",
+      "title": "Glowing grotto"
+    }
+  ],
+  "advancement": "accords:book/l_places_grotto"
+}

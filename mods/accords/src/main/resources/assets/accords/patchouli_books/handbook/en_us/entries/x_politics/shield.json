@@ -1,0 +1,17 @@
+{
+  "name": "The Shield of the Small",
+  "icon": "minecraft:shield",
+  "category": "accords:x_politics",
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "You cannot besiege a division with less than a third of your power. The Accords protect the weak.$(br2)The exception: if they besieged you in the last 7 days, you may answer.",
+      "title": "The Shield of the Small"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "So a strong division cannot pick off newcomers - but a coalition of small divisions can always march on a strong one."
+    }
+  ]
+}

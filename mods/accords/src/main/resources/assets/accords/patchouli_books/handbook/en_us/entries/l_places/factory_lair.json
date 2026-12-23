@@ -1,0 +1,14 @@
+{
+  "name": "Ancient Factory",
+  "icon": "minecraft:wither_skeleton_skull",
+  "category": "accords:l_places",
+  "sortnum": 26,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "The machine at the end still works.$(li)Loot the halls.$(li)Wake the Harbinger only when you're well armed.$(li)It drops witherite, for laser weapons.",
+      "title": "Ancient Factory"
+    }
+  ],
+  "advancement": "accords:book/l_places_factory_lair"
+}

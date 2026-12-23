@@ -1,0 +1,6 @@
+{
+  "replace": false,
+  "values": [
+    {"id": "create_connected:wrapped_copycat_fence", "required": false}
+  ]
+}

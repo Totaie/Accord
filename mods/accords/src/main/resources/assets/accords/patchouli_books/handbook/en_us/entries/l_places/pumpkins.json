@@ -1,0 +1,14 @@
+{
+  "name": "Pumpkin country",
+  "icon": "minecraft:carved_pumpkin",
+  "category": "accords:l_places",
+  "sortnum": 43,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Orange as far as you can see.$(li)Pumpkin pie and pumpkin soup.$(li)Carve one with shears: safe eyes for Endermen.$(li)Carved pumpkin + 4 iron blocks = a golem.",
+      "title": "Pumpkin country"
+    }
+  ],
+  "advancement": "accords:book/l_places_pumpkins"
+}

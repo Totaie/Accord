@@ -1,0 +1,17 @@
+{
+  "name": "Peace by Default",
+  "icon": "minecraft:white_banner",
+  "category": "accords:x_politics",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Every division starts $(l)peaceful$(): nobody can besiege you, and you can't besiege anyone. Build, trade and ally without looking over your shoulder.$(br2)PvP in the wild and claim protection work as usual; only sieges need both sides to agree.",
+      "title": "Peace by Default"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(l)Opening to war$()$(br)$(l)/accords stance war$() (party owner) opens your division to war after a day's notice, told to everyone. Divisions open to war can besiege each other. Once open, you stay open for at least 3 days; then $(l)/accords stance peace$() closes it again (not mid-siege)."
+    }
+  ]
+}

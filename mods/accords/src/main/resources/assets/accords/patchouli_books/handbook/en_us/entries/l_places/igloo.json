@@ -1,0 +1,14 @@
+{
+  "name": "An igloo",
+  "icon": "minecraft:snow_block",
+  "category": "accords:l_places",
+  "sortnum": 17,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Warm, for a house made of snow.$(li)Look under the carpet.$(li)The Cold Eye may be here.",
+      "title": "An igloo"
+    }
+  ],
+  "advancement": "accords:book/l_places_igloo"
+}

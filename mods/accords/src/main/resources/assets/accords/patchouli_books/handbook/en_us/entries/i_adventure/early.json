@@ -1,0 +1,22 @@
+{
+  "name": "Early Bosses",
+  "icon": "mowziesmobs:wrought_helmet",
+  "category": "accords:i_adventure",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(li)$(l)Ferrous Wroughtnaut$(): sleeps in a Wrought Chamber underground (Y 20-50). Drops the Axe of a Thousand Metals and the Wrought Helm, which never break.",
+      "title": "Early Bosses"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)$(l)Naga$(): beaches and mountains. Its fang makes a dagger and blowgun darts."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Taverns' dungeons have minibosses: Spider Queen, Ancient Guardian, Freezing Breeze. The Evoker King rules the Kings Castle (Let The Adventure Begin) and drops Engineer's Goggles."
+    }
+  ],
+  "advancement": "accords:book/i_adventure_early"
+}

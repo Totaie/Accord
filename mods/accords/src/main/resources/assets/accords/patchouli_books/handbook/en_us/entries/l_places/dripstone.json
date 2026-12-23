@@ -1,0 +1,14 @@
+{
+  "name": "Dripstone cave",
+  "icon": "minecraft:pointed_dripstone",
+  "category": "accords:l_places",
+  "sortnum": 58,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Look up before you look around.$(li)Stalactites fall.$(li)Copper veins are bigger here.$(li)Hang dripstone under lava, cauldron below: slow, endless lava.",
+      "title": "Dripstone cave"
+    }
+  ],
+  "advancement": "accords:book/l_places_dripstone"
+}

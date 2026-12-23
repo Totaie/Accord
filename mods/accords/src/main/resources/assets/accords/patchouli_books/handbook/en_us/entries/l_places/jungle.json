@@ -1,0 +1,14 @@
+{
+  "name": "Jungle",
+  "icon": "minecraft:jungle_sapling",
+  "category": "accords:l_places",
+  "sortnum": 47,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Loud, green and easy to get lost in.$(li)Drop a waypoint before you go in.$(li)Bamboo, cocoa and melons grow wild.$(li)Temples hide under the vines.",
+      "title": "Jungle"
+    }
+  ],
+  "advancement": "accords:book/l_places_jungle"
+}

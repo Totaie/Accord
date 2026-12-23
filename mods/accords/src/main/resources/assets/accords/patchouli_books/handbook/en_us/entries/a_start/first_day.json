@@ -1,0 +1,29 @@
+{
+  "name": "Your First Day",
+  "icon": "minecraft:oak_sapling",
+  "category": "accords:a_start",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(li)Trees come down chop by chop (TreeChop): keep swinging at the base.$(li)VeinMiner takes a whole ore vein at once (ores only, with a pickaxe; costs extra hunger).",
+      "title": "Your First Day"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)Craft a Sleeping Bag early (3 wool in a column): sleep through the night anywhere."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Chests in structures are $(l)per player$() (Lootr): everyone gets their own loot, so nobody is too late."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)If you die, a $(l)gravestone$() keeps your items. Only you can open it.$(li)Cook! Farmer's Delight meals give Nourishment (no hunger drain) and Comfort (regeneration).$(li)Find a village: Towns & Towers makes them bigger and more varied."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)Pick a spot for a base, then read $(l)Divisions & the Accords$() before you claim it."
+    }
+  ]
+}

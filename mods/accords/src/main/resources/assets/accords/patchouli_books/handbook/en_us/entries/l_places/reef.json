@@ -1,0 +1,14 @@
+{
+  "name": "Coral reef",
+  "icon": "minecraft:brain_coral_block",
+  "category": "accords:l_places",
+  "sortnum": 54,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "The brightest water in the world.$(li)Take coral with Silk Touch, and keep it wet.$(li)A great view for a house with a glass floor.",
+      "title": "Coral reef"
+    }
+  ],
+  "advancement": "accords:book/l_places_reef"
+}

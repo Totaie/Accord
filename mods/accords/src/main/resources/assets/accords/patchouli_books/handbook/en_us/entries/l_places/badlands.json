@@ -1,0 +1,14 @@
+{
+  "name": "Badlands",
+  "icon": "minecraft:orange_terracotta",
+  "category": "accords:l_places",
+  "sortnum": 49,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Striped cliffs with gold in them.$(li)Gold ore is common here, even up high.$(li)Terracotta in every warm colour.$(li)Old mines open onto the cliffs.",
+      "title": "Badlands"
+    }
+  ],
+  "advancement": "accords:book/l_places_badlands"
+}

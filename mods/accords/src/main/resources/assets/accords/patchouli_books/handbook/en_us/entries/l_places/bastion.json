@@ -1,0 +1,14 @@
+{
+  "name": "A bastion",
+  "icon": "minecraft:gilded_blackstone",
+  "category": "accords:l_places",
+  "sortnum": 33,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Piglins, and all their gold.$(li)Wear gold, or they attack on sight.$(li)Opening chests makes them angry anyway.$(li)The Cursed Eye is in the treasure room.",
+      "title": "A bastion"
+    }
+  ],
+  "advancement": "accords:book/l_places_bastion"
+}

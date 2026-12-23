@@ -1,0 +1,14 @@
+{
+  "name": "A floating island",
+  "icon": "aeronautics:white_envelope",
+  "category": "accords:l_places",
+  "sortnum": 18,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Look up. Yes, really.$(li)Pillar, ladder or balloon: getting up there is the fun part.$(li)A very hard base to sneak up on.",
+      "title": "A floating island"
+    }
+  ],
+  "advancement": "accords:book/l_places_sky_island"
+}

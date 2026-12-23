@@ -1,0 +1,2507 @@
+diff --git a/build.gradle b/build.gradle
+index a83ba45..f6bb584 100644
+--- a/build.gradle
++++ b/build.gradle
+@@ -128,12 +128,23 @@ dependencies {
+     implementation "net.neoforged:neoforge:${neo_version}"
+     implementation "maven.modrinth:sophisticated-core:1.21.1-${sophisticated_core_version}"
+ 
++    testImplementation "org.junit.jupiter:junit-jupiter:5.12.1"
++    testRuntimeOnly "org.junit.platform:junit-platform-launcher:1.12.1"
++
+     jarJar(implementation("com.github.umjammer:jlayer")) {
+         version {
+             strictly '[1.0.0,)'
+         }
+     }
+     additionalRuntimeClasspath("com.github.umjammer:jlayer:1.0.3")
++
++    jarJar(implementation("com.tianscar.javasound:jaad")) {
++        version {
++            strictly '[0.9.4,1.0)'
++            prefer '0.9.4'
++        }
++    }
++    additionalRuntimeClasspath("com.tianscar.javasound:jaad:0.9.4")
+ }
+ 
+ // This block of code expands all declared replace properties in the specified resource targets.
+@@ -183,6 +194,10 @@ tasks.withType(JavaCompile).configureEach {
+     options.encoding = 'UTF-8' // Use the UTF-8 charset for Java compilation
+ }
+ 
++tasks.named('test', Test) {
++    useJUnitPlatform()
++}
++
+ publishMods {
+     def changelogFile = rootProject.file("CHANGELOG.md")
+ 
+@@ -231,4 +246,4 @@ publishMods {
+     }
+ 
+     dryRun = providers.environmentVariable("GITHUB_TOKEN").getOrNull() == null
+-}
+\ No newline at end of file
++}
+diff --git a/gradle.properties b/gradle.properties
+index 60617d0..f898dbd 100644
+--- a/gradle.properties
++++ b/gradle.properties
+@@ -1,8 +1,8 @@
+ org.gradle.jvmargs=-Xmx1G
+ org.gradle.daemon=true
+-org.gradle.parallel=true
++org.gradle.parallel=false
+ org.gradle.caching=true
+-org.gradle.configuration-cache=true
++org.gradle.configuration-cache=false
+ 
+ ## Minecraft
+ parchment_minecraft_version=1.21.1
+@@ -11,7 +11,7 @@ parchment_mappings_version=2024.11.17
+ # Environment Properties
+ minecraft_version=1.21.1
+ minecraft_version_range=[1.21.1]
+-neo_version=21.1.77
++neo_version=21.1.249
+ neo_version_range=[21.1.0,)
+ loader_version_range=[1,)
+ sophisticated_core_version=1.4.2.1467
+@@ -20,7 +20,7 @@ sophisticated_core_version=1.4.2.1467
+ mod_id=etched
+ mod_name=Etched
+ mod_license=GPLv3
+-mod_version=5.1.0
++mod_version=5.1.0+accord1
+ mod_authors=Ocelot, Jackson, Farcr (Art), AstraZoey (Sound Design)
+ mod_description=A new form of entertainment.
+ mod_group_id=gg.moonflower
+diff --git a/src/main/java/gg/moonflower/etched/api/sound/AbstractOnlineSoundInstance.java b/src/main/java/gg/moonflower/etched/api/sound/AbstractOnlineSoundInstance.java
+index 52d3080..6498f47 100644
+--- a/src/main/java/gg/moonflower/etched/api/sound/AbstractOnlineSoundInstance.java
++++ b/src/main/java/gg/moonflower/etched/api/sound/AbstractOnlineSoundInstance.java
+@@ -4,8 +4,12 @@ import gg.moonflower.etched.api.record.TrackData;
+ import gg.moonflower.etched.api.sound.source.AudioSource;
+ import gg.moonflower.etched.api.sound.stream.MonoWrapper;
+ import gg.moonflower.etched.api.sound.stream.RawAudioStream;
++import gg.moonflower.etched.api.util.AacInputStream;
++import gg.moonflower.etched.api.util.AsyncInputStream;
++import gg.moonflower.etched.api.util.AudioContentSniffer;
+ import gg.moonflower.etched.api.util.DownloadProgressListener;
+ import gg.moonflower.etched.api.util.Mp3InputStream;
++import gg.moonflower.etched.api.util.ReopeningInputStream;
+ import gg.moonflower.etched.api.util.WaveDataReader;
+ import gg.moonflower.etched.client.sound.EmptyAudioStream;
+ import gg.moonflower.etched.client.sound.SoundCache;
+@@ -27,8 +31,8 @@ import org.jetbrains.annotations.Nullable;
+ import javax.sound.sampled.AudioFormat;
+ import javax.sound.sampled.AudioInputStream;
+ import javax.sound.sampled.UnsupportedAudioFileException;
+-import java.io.BufferedInputStream;
+ import java.io.FileNotFoundException;
++import java.io.IOException;
+ import java.io.InputStream;
+ import java.nio.file.Files;
+ import java.nio.file.Paths;
+@@ -63,6 +67,14 @@ public class AbstractOnlineSoundInstance extends AbstractSoundInstance {
+         return sound instanceof SoundStreamModifier ? ((SoundStreamModifier) sound).modifyStream(stream) : new MonoWrapper(stream);
+     }
+ 
++    private static InputStream reopen(AudioSource source) throws IOException {
++        try {
++            return AudioContentSniffer.requireSupported(source.openStream().join());
++        } catch (CompletionException e) {
++            throw new IOException("Failed to repeat audio", e.getCause());
++        }
++    }
++
+     @Override
+     public WeighedSoundEvents resolve(SoundManager soundManager) {
+         WeighedSoundEvents weighedSoundEvents = new WeighedSoundEvents(this.getLocation(), this.subtitle);
+@@ -102,16 +114,18 @@ public class AbstractOnlineSoundInstance extends AbstractSoundInstance {
+             }
+         }
+ 
+-        return SoundCache.getAudioStream(onlineSound.getURL(), onlineSound.getProgressListener(), onlineSound.getAudioFileType()).thenCompose(AudioSource::openStream).thenApplyAsync(stream -> {
++        return SoundCache.getAudioStream(onlineSound.getURL(), onlineSound.getProgressListener(), onlineSound.getAudioFileType()).thenComposeAsync(source -> source.openStream().thenApplyAsync(stream -> {
++            // Accord: a live station never ends. Looping it would keep everything it ever played in memory
++            boolean loop = repeatInstantly && !(stream instanceof AsyncInputStream);
+             onlineSound.getProgressListener().progressStartLoading();
+             try {
+-                InputStream is = new BufferedInputStream(stream);
++                InputStream is = AudioContentSniffer.requireSupported(stream);
+                 assert is.markSupported();
+                 is.mark(8192);
+ 
+                 // Try loading as OGG
+                 try {
+-                    return getStream(repeatInstantly ? new LoopingAudioStream(JOrbisAudioStream::new, is) : new JOrbisAudioStream(is), sound);
++                    return getStream(loop ? new LoopingAudioStream(JOrbisAudioStream::new, is) : new JOrbisAudioStream(is), sound);
+                 } catch (Exception e) {
+                     is.reset();
+ 
+@@ -119,35 +133,43 @@ public class AbstractOnlineSoundInstance extends AbstractSoundInstance {
+                     try {
+                         AudioInputStream ais = WaveDataReader.getAudioInputStream(is);
+                         AudioFormat format = ais.getFormat();
+-                        return getStream(repeatInstantly ? new LoopingAudioStream(input -> new RawAudioStream(format, input), ais) : new RawAudioStream(format, ais), sound);
++                        return getStream(loop ? new LoopingAudioStream(input -> new RawAudioStream(format, input), ais) : new RawAudioStream(format, ais), sound);
+                     } catch (Exception e1) {
+                         is.reset();
+ 
+-                        // Try loading as MP3
++                        // Try loading as AAC or fragmented MP4 before MP3. The MP3 decoder can scan past the mark.
+                         try {
+-                            Mp3InputStream mp3InputStream = new Mp3InputStream(is);
+-                            return getStream(repeatInstantly ? new LoopingAudioStream(input -> new RawAudioStream(mp3InputStream.getFormat(), input), mp3InputStream) : new RawAudioStream(mp3InputStream.getFormat(), mp3InputStream), sound);
++                            AacInputStream aacInputStream = new AacInputStream(is);
++                            return getStream(new RawAudioStream(aacInputStream.getFormat(), loop ? new ReopeningInputStream(aacInputStream, () -> new AacInputStream(reopen(source))) : aacInputStream), sound);
+                         } catch (Exception e2) {
+-                            UnsupportedAudioFileException cause = new UnsupportedAudioFileException("Could not load as OGG, WAV, OR MP3");
++                            is.reset();
+ 
++                            // Try loading as MP3
+                             try {
+-                                is.close();
++                                Mp3InputStream mp3InputStream = new Mp3InputStream(is);
++                                return getStream(new RawAudioStream(mp3InputStream.getFormat(), loop ? new ReopeningInputStream(mp3InputStream, () -> new Mp3InputStream(reopen(source))) : mp3InputStream), sound);
+                             } catch (Exception e3) {
+-                                // Pass the exception along
++                                UnsupportedAudioFileException cause = new UnsupportedAudioFileException("Could not load as OGG, WAV, AAC, fMP4, or MP3");
++
++                                try {
++                                    is.close();
++                                } catch (Exception e4) {
++                                    cause.addSuppressed(e4);
++                                }
++
++                                cause.addSuppressed(e);
++                                cause.addSuppressed(e1);
++                                cause.addSuppressed(e2);
+                                 cause.addSuppressed(e3);
++                                throw new CompletionException(cause);
+                             }
+-
+-                            cause.addSuppressed(e);
+-                            cause.addSuppressed(e1);
+-                            cause.addSuppressed(e2);
+-                            throw new CompletionException(cause);
+                         }
+                     }
+                 }
+             } catch (Exception e) {
+                 throw new CompletionException(e);
+             }
+-        }, Util.nonCriticalIoPool()).handleAsync((stream, throwable) -> {
++        }, Util.nonCriticalIoPool()), Util.nonCriticalIoPool()).handleAsync((stream, throwable) -> {
+             if (throwable != null) {
+                 if (throwable instanceof CompletionException e) {
+                     throwable = e.getCause();
+@@ -194,4 +216,4 @@ public class AbstractOnlineSoundInstance extends AbstractSoundInstance {
+             return this.stereo ? stream : new MonoWrapper(stream);
+         }
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/src/main/java/gg/moonflower/etched/api/sound/download/ShareLinks.java b/src/main/java/gg/moonflower/etched/api/sound/download/ShareLinks.java
+new file mode 100644
+index 0000000..1f58cb4
+--- /dev/null
++++ b/src/main/java/gg/moonflower/etched/api/sound/download/ShareLinks.java
+@@ -0,0 +1,101 @@
++package gg.moonflower.etched.api.sound.download;
++
++import java.net.URI;
++import java.net.URLDecoder;
++import java.nio.charset.StandardCharsets;
++import java.util.ArrayList;
++import java.util.List;
++import java.util.Locale;
++
++/**
++ * Converts supported file-sharing links into direct download URLs.
++ */
++public final class ShareLinks {
++
++    private ShareLinks() {
++    }
++
++    public static String toDirectAudioUrl(String value) {
++        try {
++            URI uri = URI.create(value);
++            if (!"https".equalsIgnoreCase(uri.getScheme()) || uri.getHost() == null) {
++                return value;
++            }
++
++            String host = uri.getHost().toLowerCase(Locale.ROOT);
++            if ("drive.google.com".equals(host)) {
++                String fileId = getGoogleDriveFileId(uri);
++                if (fileId != null) {
++                    return "https://drive.usercontent.google.com/download?id=" + fileId + "&export=download&confirm=t";
++                }
++            }
++
++            if (("dropbox.com".equals(host) || "www.dropbox.com".equals(host)) && isDropboxSharePath(uri.getPath())) {
++                return getDropboxDownloadUrl(uri);
++            }
++        } catch (IllegalArgumentException ignored) {
++            // The regular URL handling will report malformed values to the caller.
++        }
++
++        return value;
++    }
++
++    private static String getGoogleDriveFileId(URI uri) {
++        String path = uri.getPath();
++        String prefix = "/file/d/";
++        if (path != null && path.startsWith(prefix)) {
++            int end = path.indexOf('/', prefix.length());
++            String id = end < 0 ? path.substring(prefix.length()) : path.substring(prefix.length(), end);
++            return isValidGoogleDriveId(id) ? id : null;
++        }
++
++        if ("/open".equals(path) || "/uc".equals(path)) {
++            String id = getQueryParameter(uri.getRawQuery(), "id");
++            return isValidGoogleDriveId(id) ? id : null;
++        }
++
++        return null;
++    }
++
++    private static boolean isValidGoogleDriveId(String id) {
++        return id != null && !id.isBlank() && id.matches("[A-Za-z0-9_-]+");
++    }
++
++    private static boolean isDropboxSharePath(String path) {
++        return path != null && (path.startsWith("/s/") || path.startsWith("/scl/fi/"));
++    }
++
++    private static String getDropboxDownloadUrl(URI uri) {
++        List<String> parameters = new ArrayList<>();
++        String rawQuery = uri.getRawQuery();
++        if (rawQuery != null && !rawQuery.isBlank()) {
++            for (String parameter : rawQuery.split("&")) {
++                String rawKey = parameter.contains("=") ? parameter.substring(0, parameter.indexOf('=')) : parameter;
++                String key = URLDecoder.decode(rawKey, StandardCharsets.UTF_8);
++                if (!"dl".equalsIgnoreCase(key) && !"raw".equalsIgnoreCase(key)) {
++                    parameters.add(parameter);
++                }
++            }
++        }
++        parameters.add("dl=1");
++
++        return uri.getScheme() + "://" + uri.getRawAuthority() + uri.getRawPath() + "?" + String.join("&", parameters);
++    }
++
++    private static String getQueryParameter(String rawQuery, String expectedKey) {
++        if (rawQuery == null || rawQuery.isBlank()) {
++            return null;
++        }
++
++        for (String parameter : rawQuery.split("&")) {
++            int separator = parameter.indexOf('=');
++            String rawKey = separator < 0 ? parameter : parameter.substring(0, separator);
++            String key = URLDecoder.decode(rawKey, StandardCharsets.UTF_8);
++            if (expectedKey.equals(key)) {
++                String rawValue = separator < 0 ? "" : parameter.substring(separator + 1);
++                return URLDecoder.decode(rawValue, StandardCharsets.UTF_8);
++            }
++        }
++        return null;
++    }
++}
+diff --git a/src/main/java/gg/moonflower/etched/api/sound/download/SoundSourceManager.java b/src/main/java/gg/moonflower/etched/api/sound/download/SoundSourceManager.java
+index 11e03df..4510159 100644
+--- a/src/main/java/gg/moonflower/etched/api/sound/download/SoundSourceManager.java
++++ b/src/main/java/gg/moonflower/etched/api/sound/download/SoundSourceManager.java
+@@ -61,7 +61,8 @@ public final class SoundSourceManager {
+         if (sourceOptional.isEmpty()) {
+             return CompletableFuture.supplyAsync(() -> {
+                 try {
+-                    return new RawAudioSource(new URI(url).toURL(), listener, false, type);
++                    String directUrl = ShareLinks.toDirectAudioUrl(url);
++                    return new RawAudioSource(new URI(directUrl).toURL(), listener, false, type);
+                 } catch (Throwable t) {
+                     throw new CompletionException("Failed to download audio: " + url, t);
+                 }
+diff --git a/src/main/java/gg/moonflower/etched/api/sound/metadata/IcyMetadataInputStream.java b/src/main/java/gg/moonflower/etched/api/sound/metadata/IcyMetadataInputStream.java
+new file mode 100644
+index 0000000..aa91b3d
+--- /dev/null
++++ b/src/main/java/gg/moonflower/etched/api/sound/metadata/IcyMetadataInputStream.java
+@@ -0,0 +1,102 @@
++package gg.moonflower.etched.api.sound.metadata;
++
++import java.io.FilterInputStream;
++import java.io.IOException;
++import java.io.InputStream;
++import java.nio.charset.StandardCharsets;
++import java.util.Objects;
++import java.util.function.Consumer;
++import java.util.regex.Matcher;
++import java.util.regex.Pattern;
++
++public final class IcyMetadataInputStream extends FilterInputStream {
++
++    private static final Pattern STREAM_TITLE = Pattern.compile("(?:^|;)StreamTitle='(.*?)';", Pattern.DOTALL);
++
++    private final int metadataInterval;
++    private final Consumer<String> titleListener;
++    private int audioRemaining;
++    private boolean ended;
++    private String lastTitle = "";
++
++    public IcyMetadataInputStream(InputStream input, int metadataInterval, Consumer<String> titleListener) {
++        super(input);
++        if (metadataInterval <= 0) {
++            throw new IllegalArgumentException("metadataInterval must be positive");
++        }
++        this.metadataInterval = metadataInterval;
++        this.audioRemaining = metadataInterval;
++        this.titleListener = titleListener;
++    }
++
++    @Override
++    public int read() throws IOException {
++        if (!this.prepareAudio()) {
++            return -1;
++        }
++        int value = super.read();
++        if (value < 0) {
++            this.ended = true;
++            return -1;
++        }
++        this.audioRemaining--;
++        return value;
++    }
++
++    @Override
++    public int read(byte[] bytes, int offset, int length) throws IOException {
++        Objects.checkFromIndexSize(offset, length, bytes.length);
++        if (length == 0) {
++            return 0;
++        }
++        if (!this.prepareAudio()) {
++            return -1;
++        }
++        int read = super.read(bytes, offset, Math.min(length, this.audioRemaining));
++        if (read < 0) {
++            this.ended = true;
++            return -1;
++        }
++        this.audioRemaining -= read;
++        return read;
++    }
++
++    private boolean prepareAudio() throws IOException {
++        if (this.ended) {
++            return false;
++        }
++        if (this.audioRemaining > 0) {
++            return true;
++        }
++
++        int lengthByte = super.read();
++        if (lengthByte < 0) {
++            this.ended = true;
++            return false;
++        }
++        int metadataLength = lengthByte * 16;
++        if (metadataLength > 0) {
++            byte[] metadata = this.in.readNBytes(metadataLength);
++            if (metadata.length < metadataLength) {
++                this.ended = true;
++                return false;
++            }
++            this.acceptMetadata(metadata);
++        }
++        this.audioRemaining = this.metadataInterval;
++        return true;
++    }
++
++    private void acceptMetadata(byte[] metadata) {
++        String value = new String(metadata, StandardCharsets.ISO_8859_1).replace("\0", "");
++        Matcher matcher = STREAM_TITLE.matcher(value);
++        if (!matcher.find()) {
++            return;
++        }
++        String title = matcher.group(1).strip();
++        if (!title.equals(this.lastTitle)) {
++            this.lastTitle = title;
++            this.titleListener.accept(title);
++        }
++    }
++}
+diff --git a/src/main/java/gg/moonflower/etched/api/sound/metadata/IcyMetadataRegistry.java b/src/main/java/gg/moonflower/etched/api/sound/metadata/IcyMetadataRegistry.java
+new file mode 100644
+index 0000000..5ecae20
+--- /dev/null
++++ b/src/main/java/gg/moonflower/etched/api/sound/metadata/IcyMetadataRegistry.java
+@@ -0,0 +1,49 @@
++package gg.moonflower.etched.api.sound.metadata;
++
++import java.util.concurrent.ConcurrentHashMap;
++import java.util.concurrent.ConcurrentLinkedQueue;
++
++public final class IcyMetadataRegistry {
++
++    private static final int MAX_ENTRIES = 256;
++    private static final ConcurrentHashMap<String, Metadata> ENTRIES = new ConcurrentHashMap<>();
++    private static final ConcurrentLinkedQueue<String> ORDER = new ConcurrentLinkedQueue<>();
++
++    private IcyMetadataRegistry() {
++    }
++
++    public static Metadata get(String url) {
++        return ENTRIES.getOrDefault(url, Metadata.EMPTY);
++    }
++
++    public static void begin(String url, String stationName) {
++        if (ENTRIES.put(url, new Metadata(clean(stationName, 128), "")) == null) {
++            ORDER.add(url);
++            trim();
++        }
++    }
++
++    public static void updateTitle(String url, String title) {
++        ENTRIES.computeIfPresent(url, (ignored, current) ->
++                new Metadata(current.stationName(), clean(title, 256)));
++    }
++
++    private static void trim() {
++        while (ENTRIES.size() > MAX_ENTRIES) {
++            String oldest = ORDER.poll();
++            if (oldest == null) {
++                return;
++            }
++            ENTRIES.remove(oldest);
++        }
++    }
++
++    private static String clean(String value, int maximumLength) {
++        String cleaned = value == null ? "" : value.strip();
++        return cleaned.length() <= maximumLength ? cleaned : cleaned.substring(0, maximumLength);
++    }
++
++    public record Metadata(String stationName, String streamTitle) {
++        private static final Metadata EMPTY = new Metadata("", "");
++    }
++}
+diff --git a/src/main/java/gg/moonflower/etched/api/sound/source/AudioSource.java b/src/main/java/gg/moonflower/etched/api/sound/source/AudioSource.java
+index 8b033a9..e4bf628 100644
+--- a/src/main/java/gg/moonflower/etched/api/sound/source/AudioSource.java
++++ b/src/main/java/gg/moonflower/etched/api/sound/source/AudioSource.java
+@@ -1,22 +1,24 @@
+ package gg.moonflower.etched.api.sound.source;
+ 
+-import com.mojang.util.UndashedUuid;
+ import gg.moonflower.etched.api.sound.download.SoundDownloadSource;
++import gg.moonflower.etched.api.sound.metadata.IcyMetadataInputStream;
++import gg.moonflower.etched.api.sound.metadata.IcyMetadataRegistry;
+ import gg.moonflower.etched.api.util.AsyncInputStream;
+ import gg.moonflower.etched.api.util.DownloadProgressListener;
+ import gg.moonflower.etched.api.util.ProgressTrackingInputStream;
++import gg.moonflower.etched.api.util.SafeHttpConnection;
+ import gg.moonflower.etched.client.sound.SoundCache;
+ import net.minecraft.Util;
+-import net.minecraft.client.Minecraft;
+-import net.minecraft.client.User;
+ import net.minecraft.network.chat.Component;
+ import org.apache.logging.log4j.LogManager;
+ import org.apache.logging.log4j.Logger;
+ import org.jetbrains.annotations.Nullable;
+ 
++import java.io.FilterInputStream;
+ import java.io.IOException;
+ import java.io.InputStream;
+ import java.net.HttpURLConnection;
++import java.net.Proxy;
+ import java.net.URL;
+ import java.nio.file.Files;
+ import java.nio.file.Path;
+@@ -34,16 +36,14 @@ public interface AudioSource {
+ 
+     Logger LOGGER = LogManager.getLogger();
+     long MAX_SIZE = 100 * 1024 * 1024; // 100MB
++    int CONNECT_TIMEOUT_MS = 10_000;
++    int READ_TIMEOUT_MS = 60_000;
+ 
+     /**
+-     * @return The vanilla Minecraft client download headers
++     * @return Generic download headers that do not identify the player
+      */
+     static Map<String, String> getDownloadHeaders() {
+-        Map<String, String> map = SoundDownloadSource.getDownloadHeaders();
+-        User user = Minecraft.getInstance().getUser();
+-        map.put("X-Minecraft-Username", user.getName());
+-        map.put("X-Minecraft-UUID", UndashedUuid.toString(user.getProfileId()));
+-        return map;
++        return SoundDownloadSource.getDownloadHeaders();
+     }
+ 
+     static AsyncInputStream.InputStreamSupplier downloadTo(URL url, boolean temporary, @Nullable DownloadProgressListener progressListener, AudioFileType type) {
+@@ -64,8 +64,8 @@ public interface AudioSource {
+             progressListener.progressStartRequest(Component.translatable("resourcepack.requesting"));
+         }
+         try {
+-            HttpURLConnection connection = (HttpURLConnection) url.openConnection();
+-            getDownloadHeaders().forEach(connection::setRequestProperty);
++            HttpURLConnection connection = SafeHttpConnection.open(url, Proxy.NO_PROXY, "GET", getDownloadHeaders(),
++                    CONNECT_TIMEOUT_MS, READ_TIMEOUT_MS);
+ 
+             int response = connection.getResponseCode();
+             if (response != 200) {
+@@ -152,7 +152,8 @@ public interface AudioSource {
+                     if (!type.isStream()) {
+                         throw new IOException("The provided URL is a stream, but that is not supported");
+                     }
+-                    return () -> new AsyncInputStream(url::openStream, 8192, 8, Util.nonCriticalIoPool());
++                    connection.disconnect();
++                    return () -> new AsyncInputStream(() -> openHttpStream(url), 8192, 8, Util.nonCriticalIoPool());
+                 }
+             }
+ 
+@@ -198,6 +199,52 @@ public interface AudioSource {
+         return () -> Files.newInputStream(path);
+     }
+ 
++    /**
++     * Opens a live HTTP stream with explicit timeouts and disconnects the underlying
++     * connection when the returned stream is closed.
++     */
++    static InputStream openHttpStream(URL url) throws IOException {
++        Map<String, String> headers = getDownloadHeaders();
++        headers.put("Icy-MetaData", "1");
++        HttpURLConnection connection = SafeHttpConnection.open(url, Proxy.NO_PROXY, "GET", headers,
++                CONNECT_TIMEOUT_MS, READ_TIMEOUT_MS);
++
++        int response = connection.getResponseCode();
++        if (response != HttpURLConnection.HTTP_OK) {
++            String message = connection.getResponseMessage();
++            connection.disconnect();
++            throw new IOException("Failed to connect to " + url + ": " + response + ". " + message);
++        }
++
++        String key = url.toString();
++        IcyMetadataRegistry.begin(key, connection.getHeaderField("icy-name"));
++        int metadataInterval = 0;
++        String intervalHeader = connection.getHeaderField("icy-metaint");
++        if (intervalHeader != null) {
++            try {
++                metadataInterval = Integer.parseInt(intervalHeader);
++            } catch (NumberFormatException exception) {
++                LOGGER.debug("Ignoring invalid icy-metaint from {}: {}", url, intervalHeader);
++            }
++        }
++
++        InputStream input = connection.getInputStream();
++        InputStream audio = metadataInterval > 0
++                ? new IcyMetadataInputStream(input, metadataInterval,
++                title -> IcyMetadataRegistry.updateTitle(key, title))
++                : input;
++        return new FilterInputStream(audio) {
++            @Override
++            public void close() throws IOException {
++                try {
++                    super.close();
++                } finally {
++                    connection.disconnect();
++                }
++            }
++        };
++    }
++
+     /**
+      * @return A future to a resource that will exist at some point in the future
+      */
+diff --git a/src/main/java/gg/moonflower/etched/api/sound/source/RawAudioSource.java b/src/main/java/gg/moonflower/etched/api/sound/source/RawAudioSource.java
+index 3c845c4..87af907 100644
+--- a/src/main/java/gg/moonflower/etched/api/sound/source/RawAudioSource.java
++++ b/src/main/java/gg/moonflower/etched/api/sound/source/RawAudioSource.java
+@@ -23,12 +23,12 @@ public class RawAudioSource implements AudioSource {
+ 
+     @Override
+     public CompletableFuture<InputStream> openStream() {
+-        return this.locationFuture.thenApply(stream -> {
++        return this.locationFuture.thenApplyAsync(stream -> {
+             try {
+                 return stream.open();
+             } catch (Exception e) {
+                 throw new CompletionException("Failed to open stream", e);
+             }
+-        });
++        }, Util.nonCriticalIoPool());
+     }
+ }
+diff --git a/src/main/java/gg/moonflower/etched/api/sound/source/StreamingAudioSource.java b/src/main/java/gg/moonflower/etched/api/sound/source/StreamingAudioSource.java
+index 74d7589..efc89d2 100644
+--- a/src/main/java/gg/moonflower/etched/api/sound/source/StreamingAudioSource.java
++++ b/src/main/java/gg/moonflower/etched/api/sound/source/StreamingAudioSource.java
+@@ -12,12 +12,29 @@ import java.net.URL;
+ import java.util.ArrayList;
+ import java.util.List;
+ import java.util.concurrent.CompletableFuture;
++import java.util.concurrent.Executor;
++import java.util.concurrent.LinkedBlockingQueue;
++import java.util.concurrent.ThreadPoolExecutor;
++import java.util.concurrent.TimeUnit;
+ 
+ /**
+  * @author Ocelot
+  */
+ public class StreamingAudioSource implements AudioSource {
+ 
++    // A long track has hundreds of segments. Without a limit each one would get its own thread and connection at once
++    private static final Executor DOWNLOADS = createDownloadPool();
++
++    private static Executor createDownloadPool() {
++        ThreadPoolExecutor pool = new ThreadPoolExecutor(8, 8, 30L, TimeUnit.SECONDS, new LinkedBlockingQueue<>(), task -> {
++            Thread thread = new Thread(task, "Etched-Download");
++            thread.setDaemon(true);
++            return thread;
++        });
++        pool.allowCoreThreadTimeOut(true);
++        return pool;
++    }
++
+     private final CompletableFuture<List<AsyncInputStream.InputStreamSupplier>> downloadFuture;
+ 
+     public StreamingAudioSource(URL[] urls, @Nullable DownloadProgressListener progressListener, boolean temporary, AudioFileType type) {
+@@ -25,7 +42,7 @@ public class StreamingAudioSource implements AudioSource {
+ 
+         List<CompletableFuture<AsyncInputStream.InputStreamSupplier>> list = new ArrayList<>(urls.length);
+         for (URL value : urls) {
+-            CompletableFuture<AsyncInputStream.InputStreamSupplier> future = CompletableFuture.supplyAsync(() -> AudioSource.downloadTo(value, temporary, accumulatingListener, type), Util.nonCriticalIoPool());
++            CompletableFuture<AsyncInputStream.InputStreamSupplier> future = CompletableFuture.supplyAsync(() -> AudioSource.downloadTo(value, temporary, accumulatingListener, type), DOWNLOADS);
+             list.add(future);
+         }
+ 
+@@ -34,6 +51,6 @@ public class StreamingAudioSource implements AudioSource {
+ 
+     @Override
+     public CompletableFuture<InputStream> openStream() {
+-        return this.downloadFuture.thenApply(StreamingInputStream::new);
++        return this.downloadFuture.thenApplyAsync(StreamingInputStream::new, Util.nonCriticalIoPool());
+     }
+ }
+diff --git a/src/main/java/gg/moonflower/etched/api/util/AacInputStream.java b/src/main/java/gg/moonflower/etched/api/util/AacInputStream.java
+new file mode 100644
+index 0000000..249b8ca
+--- /dev/null
++++ b/src/main/java/gg/moonflower/etched/api/util/AacInputStream.java
+@@ -0,0 +1,166 @@
++package gg.moonflower.etched.api.util;
++
++import net.sourceforge.jaad.SampleBuffer;
++import net.sourceforge.jaad.aac.Decoder;
++import net.sourceforge.jaad.adts.ADTSDemultiplexer;
++import org.jetbrains.annotations.NotNull;
++import org.jetbrains.annotations.Nullable;
++
++import javax.sound.sampled.AudioFormat;
++import java.io.ByteArrayInputStream;
++import java.io.EOFException;
++import java.io.IOException;
++import java.io.InputStream;
++import java.io.SequenceInputStream;
++import java.nio.ByteBuffer;
++
++/**
++ * Decodes ADTS AAC and AAC frames stored in a fragmented MP4 stream.
++ */
++public class AacInputStream extends InputStream {
++
++    private static final int PROBE_SIZE = 4096;
++    private static final int ADTS_HEADER_SIZE = 7;
++    private static final int MAX_CONSECUTIVE_CORRUPT_FRAMES = 10;
++
++    private final InputStream source;
++    private final FrameSource frames;
++    private final Decoder decoder;
++    private final SampleBuffer sampleBuffer;
++    private ByteBuffer buffer;
++    private AudioFormat format;
++
++    public AacInputStream(InputStream source) throws IOException {
++        byte[] probe = source.readNBytes(PROBE_SIZE);
++        InputStream replayableSource = new SequenceInputStream(new ByteArrayInputStream(probe), source);
++
++        if (FragmentedMp4Reader.isMp4(probe)) {
++            FragmentedMp4Reader reader = new FragmentedMp4Reader(replayableSource);
++            this.frames = reader::nextFrame;
++            this.decoder = Decoder.create(reader.getDecoderSpecificInfo());
++        } else if (isAdts(probe)) {
++            ADTSDemultiplexer demultiplexer = new ADTSDemultiplexer(replayableSource);
++            this.frames = () -> {
++                try {
++                    return demultiplexer.readNextFrame();
++                } catch (EOFException exception) {
++                    return null;
++                }
++            };
++            this.decoder = Decoder.create(demultiplexer.getDecoderInfo());
++        } else {
++            throw new IOException("Failed to find an ADTS or fragmented MP4 AAC header");
++        }
++
++        this.source = source;
++        this.sampleBuffer = new SampleBuffer();
++        this.sampleBuffer.setBigEndian(false);
++        this.buffer = ByteBuffer.allocate(0);
++
++        if (this.fillBuffer()) {
++            throw new IOException("Failed to find an AAC frame");
++        }
++    }
++
++    static boolean isAdts(byte[] data) {
++        for (int offset = 0; offset < data.length; offset++) {
++            int frameLength = getAdtsFrameLength(data, offset);
++            if (frameLength > 0 && getAdtsFrameLength(data, offset + frameLength) > 0) {
++                return true;
++            }
++        }
++        return false;
++    }
++
++    private static int getAdtsFrameLength(byte[] data, int offset) {
++        if (offset < 0 || offset + ADTS_HEADER_SIZE > data.length) {
++            return -1;
++        }
++        if (Byte.toUnsignedInt(data[offset]) != 0xFF || (Byte.toUnsignedInt(data[offset + 1]) & 0xF6) != 0xF0) {
++            return -1;
++        }
++        if (((Byte.toUnsignedInt(data[offset + 2]) >> 2) & 0x0F) > 12) {
++            return -1;
++        }
++
++        int frameLength = ((Byte.toUnsignedInt(data[offset + 3]) & 0x03) << 11)
++                | (Byte.toUnsignedInt(data[offset + 4]) << 3)
++                | (Byte.toUnsignedInt(data[offset + 5]) >> 5);
++        return frameLength >= ADTS_HEADER_SIZE ? frameLength : -1;
++    }
++
++    private boolean fillBuffer() throws IOException {
++        int corruptFrames = 0;
++        while (true) {
++            byte[] frame = this.frames.next();
++            if (frame == null) {
++                return true;
++            }
++
++            try {
++                this.decoder.decodeFrame(frame, this.sampleBuffer);
++            } catch (RuntimeException exception) {
++                if (this.format == null || ++corruptFrames > MAX_CONSECUTIVE_CORRUPT_FRAMES) {
++                    throw new IOException("Failed to decode AAC frame", exception);
++                }
++                continue;
++            }
++
++            if (this.format == null) {
++                this.format = new AudioFormat(
++                        this.sampleBuffer.getSampleRate(),
++                        this.sampleBuffer.getBitsPerSample(),
++                        this.sampleBuffer.getChannels(),
++                        true,
++                        false
++                );
++            }
++
++            this.buffer = ByteBuffer.wrap(this.sampleBuffer.getData());
++            return false;
++        }
++    }
++
++    @Override
++    public int read() throws IOException {
++        if (!this.buffer.hasRemaining() && this.fillBuffer()) {
++            return -1;
++        }
++        return Byte.toUnsignedInt(this.buffer.get());
++    }
++
++    @Override
++    public int read(byte @NotNull [] destination, int offset, int length) throws IOException {
++        int read = 0;
++        while (read < length) {
++            if (!this.buffer.hasRemaining() && this.fillBuffer()) {
++                return read > 0 ? read : -1;
++            }
++
++            int chunkLength = Math.min(this.buffer.remaining(), length - read);
++            this.buffer.get(destination, offset + read, chunkLength);
++            read += chunkLength;
++        }
++        return read;
++    }
++
++    @Override
++    public int available() {
++        return this.buffer.remaining();
++    }
++
++    @Override
++    public void close() throws IOException {
++        this.source.close();
++    }
++
++    public AudioFormat getFormat() {
++        return this.format;
++    }
++
++    @FunctionalInterface
++    private interface FrameSource {
++
++        byte @Nullable [] next() throws IOException;
++    }
++}
+diff --git a/src/main/java/gg/moonflower/etched/api/util/AsyncInputStream.java b/src/main/java/gg/moonflower/etched/api/util/AsyncInputStream.java
+index 7885b65..9dd2491 100644
+--- a/src/main/java/gg/moonflower/etched/api/util/AsyncInputStream.java
++++ b/src/main/java/gg/moonflower/etched/api/util/AsyncInputStream.java
+@@ -38,12 +38,16 @@ public class AsyncInputStream extends InputStream {
+         this.waitFuture = CompletableFuture.completedFuture(null); // Nothing to wait for initially
+         this.readFuture = CompletableFuture.runAsync(() -> {
+             try (InputStream stream = source.open()) { // Create stream off-thread to prevent threaded stream issues
+-                while (!this.closed) {
++                boolean eof = false;
++                while (!this.closed && !eof) {
+                     byte[] buffer = new byte[bufferSize];
+-                    int read, byteCount = 0;
++                    int read = 0, byteCount = 0;
+                     while (!this.closed && byteCount < buffer.length && (read = stream.read(buffer, byteCount, buffer.length - byteCount)) != -1) { // Read from stream until closed
+                         byteCount += read;
+                     }
++                    if (read == -1) {
++                        eof = true;
++                    }
+ 
+                     if (!this.closed && byteCount > 0) { // Only append buffers if data is read and not closed
+                         if (byteCount < buffer.length) {
+@@ -55,7 +59,7 @@ public class AsyncInputStream extends InputStream {
+                         }
+                     }
+ 
+-                    if (!initialWait.isDone() && (this.closed || this.readBytes.size() >= buffers)) { // Complete initial wait if enough is read or buffer is closed
++                    if (!initialWait.isDone() && (this.closed || eof || this.readBytes.size() >= buffers)) { // Complete initial wait if enough is read, EOF is reached, or buffer is closed
+                         initialWait.complete(null);
+                     }
+                 }
+@@ -64,6 +68,15 @@ public class AsyncInputStream extends InputStream {
+                     initialWait.completeExceptionally(e);
+                 }
+                 throw new CompletionException(e);
++            } catch (Throwable t) {
++                if (!initialWait.isDone()) {
++                    initialWait.completeExceptionally(t);
++                }
++                throw t;
++            } finally {
++                if (!initialWait.isDone()) {
++                    initialWait.complete(null);
++                }
+             }
+         }, readExecutor);
+ 
+diff --git a/src/main/java/gg/moonflower/etched/api/util/AudioContentSniffer.java b/src/main/java/gg/moonflower/etched/api/util/AudioContentSniffer.java
+new file mode 100644
+index 0000000..519bb1c
+--- /dev/null
++++ b/src/main/java/gg/moonflower/etched/api/util/AudioContentSniffer.java
+@@ -0,0 +1,101 @@
++package gg.moonflower.etched.api.util;
++
++import java.io.BufferedInputStream;
++import java.io.IOException;
++import java.io.InputStream;
++
++/**
++ * Rejects downloaded content that does not begin with a supported audio signature.
++ */
++public final class AudioContentSniffer {
++
++    private static final int PROBE_SIZE = 64;
++
++    private AudioContentSniffer() {
++    }
++
++    public static InputStream requireSupported(InputStream source) throws IOException {
++        BufferedInputStream input = source instanceof BufferedInputStream buffered ? buffered : new BufferedInputStream(source);
++        input.mark(PROBE_SIZE);
++        byte[] header = input.readNBytes(PROBE_SIZE);
++        input.reset();
++
++        if (!isSupportedAudio(header)) {
++            input.close();
++            throw new IOException("Downloaded content is not a supported MP3, OGG, WAV, AAC, or fMP4 audio file");
++        }
++        return input;
++    }
++
++    static boolean isSupportedAudio(byte[] header) {
++        return isOgg(header) || isWave(header) || isAdts(header) || isFragmentedMp4(header) || isMp3(header);
++    }
++
++    private static boolean isOgg(byte[] header) {
++        return header.length >= 4
++                && header[0] == 'O'
++                && header[1] == 'g'
++                && header[2] == 'g'
++                && header[3] == 'S';
++    }
++
++    private static boolean isWave(byte[] header) {
++        return header.length >= 12
++                && header[0] == 'R'
++                && header[1] == 'I'
++                && header[2] == 'F'
++                && header[3] == 'F'
++                && header[8] == 'W'
++                && header[9] == 'A'
++                && header[10] == 'V'
++                && header[11] == 'E';
++    }
++
++    private static boolean isAdts(byte[] header) {
++        if (header.length < 7) {
++            return false;
++        }
++        int second = Byte.toUnsignedInt(header[1]);
++        int sampleRateIndex = (Byte.toUnsignedInt(header[2]) >> 2) & 0x0F;
++        int frameLength = ((Byte.toUnsignedInt(header[3]) & 0x03) << 11)
++                | (Byte.toUnsignedInt(header[4]) << 3)
++                | (Byte.toUnsignedInt(header[5]) >> 5);
++        return Byte.toUnsignedInt(header[0]) == 0xFF
++                && (second & 0xF6) == 0xF0
++                && sampleRateIndex <= 12
++                && frameLength >= 7;
++    }
++
++    private static boolean isFragmentedMp4(byte[] header) {
++        return header.length >= 8
++                && header[4] == 'f'
++                && header[5] == 't'
++                && header[6] == 'y'
++                && header[7] == 'p';
++    }
++
++    private static boolean isMp3(byte[] header) {
++        if (header.length >= 3 && header[0] == 'I' && header[1] == 'D' && header[2] == '3') {
++            return true;
++        }
++        if (header.length < 4) {
++            return false;
++        }
++
++        int first = Byte.toUnsignedInt(header[0]);
++        int second = Byte.toUnsignedInt(header[1]);
++        int third = Byte.toUnsignedInt(header[2]);
++        int version = (second >> 3) & 0b11;
++        int layer = (second >> 1) & 0b11;
++        int bitrate = (third >> 4) & 0b1111;
++        int sampleRate = (third >> 2) & 0b11;
++
++        return first == 0xFF
++                && (second & 0xE0) == 0xE0
++                && version != 0b01
++                && layer != 0b00
++                && bitrate != 0b0000
++                && bitrate != 0b1111
++                && sampleRate != 0b11;
++    }
++}
+diff --git a/src/main/java/gg/moonflower/etched/api/util/FragmentedMp4Reader.java b/src/main/java/gg/moonflower/etched/api/util/FragmentedMp4Reader.java
+new file mode 100644
+index 0000000..8d34ae3
+--- /dev/null
++++ b/src/main/java/gg/moonflower/etched/api/util/FragmentedMp4Reader.java
+@@ -0,0 +1,378 @@
++package gg.moonflower.etched.api.util;
++
++import org.jetbrains.annotations.Nullable;
++
++import java.io.DataInputStream;
++import java.io.EOFException;
++import java.io.IOException;
++import java.io.InputStream;
++import java.nio.BufferUnderflowException;
++import java.nio.ByteBuffer;
++import java.nio.charset.StandardCharsets;
++import java.util.ArrayDeque;
++import java.util.Deque;
++
++/**
++ * Reads AAC samples from an audio-only fragmented MP4 stream in one forward pass.
++ */
++public final class FragmentedMp4Reader {
++
++    private static final int MAX_HEADER_BOX_SIZE = 1024 * 1024;
++    private static final int MAX_SAMPLES_PER_FRAGMENT = 65_536;
++    private static final int MAX_SAMPLE_SIZE = 1024 * 1024;
++
++    private final DataInputStream stream;
++    private final Deque<Integer> sampleSizes = new ArrayDeque<>();
++    private byte[] decoderSpecificInfo;
++    private long position;
++    private long moofStart;
++    private long sampleDataPosition = -1;
++    private long mdatRemaining;
++
++    public FragmentedMp4Reader(InputStream source) throws IOException {
++        this.stream = new DataInputStream(source);
++        while (this.decoderSpecificInfo == null) {
++            if (!this.readBox()) {
++                throw new IOException("Failed to find an AAC decoder configuration in fragmented MP4 data");
++            }
++        }
++    }
++
++    public static boolean isMp4(byte[] data) {
++        return data.length >= 8
++                && data[4] == 'f'
++                && data[5] == 't'
++                && data[6] == 'y'
++                && data[7] == 'p';
++    }
++
++    public byte[] getDecoderSpecificInfo() {
++        return this.decoderSpecificInfo.clone();
++    }
++
++    public byte @Nullable [] nextFrame() throws IOException {
++        while (true) {
++            if (this.mdatRemaining > 0 && !this.sampleSizes.isEmpty()) {
++                int size = this.sampleSizes.removeFirst();
++                if (size > this.mdatRemaining) {
++                    throw new IOException("AAC sample is larger than the remaining MP4 media data");
++                }
++                byte[] frame = new byte[size];
++                this.readFully(frame);
++                this.mdatRemaining -= size;
++                return frame;
++            }
++
++            if (this.mdatRemaining > 0) {
++                this.skip(this.mdatRemaining);
++                this.mdatRemaining = 0;
++            }
++
++            if (!this.readBox()) {
++                if (!this.sampleSizes.isEmpty()) {
++                    throw new IOException("Fragmented MP4 ended before all declared AAC samples were found");
++                }
++                return null;
++            }
++        }
++    }
++
++    private boolean readBox() throws IOException {
++        long boxStart = this.position;
++        int sizeField;
++        try {
++            sizeField = this.readInt();
++        } catch (EOFException exception) {
++            return false;
++        }
++
++        long size = Integer.toUnsignedLong(sizeField);
++        String type = this.readType();
++        int headerSize = 8;
++        if (size == 1) {
++            size = this.readLong();
++            headerSize = 16;
++        }
++        long payloadSize = size == 0 ? Long.MAX_VALUE : size - headerSize;
++        if (payloadSize < 0) {
++            throw new IOException("Invalid size for MP4 box '" + type + "': " + size);
++        }
++
++        switch (type) {
++            case "moov" -> {
++                if (this.decoderSpecificInfo == null) {
++                    this.decoderSpecificInfo = findDecoderSpecificInfo(ByteBuffer.wrap(this.readPayload(type, payloadSize)));
++                } else {
++                    this.skip(payloadSize);
++                }
++            }
++            case "moof" -> {
++                this.moofStart = boxStart;
++                this.readFragment(ByteBuffer.wrap(this.readPayload(type, payloadSize)));
++            }
++            case "mdat" -> this.beginMediaData(payloadSize);
++            default -> this.skip(payloadSize);
++        }
++        return true;
++    }
++
++    private void beginMediaData(long payloadSize) throws IOException {
++        this.mdatRemaining = payloadSize;
++        if (this.sampleDataPosition < 0) {
++            return;
++        }
++
++        long toSkip = this.sampleDataPosition - this.position;
++        if (toSkip < 0 || toSkip > this.mdatRemaining) {
++            throw new IOException("Invalid AAC sample offset in fragmented MP4 data");
++        }
++        this.skip(toSkip);
++        this.mdatRemaining -= toSkip;
++    }
++
++    private byte[] readPayload(String type, long size) throws IOException {
++        if (size > MAX_HEADER_BOX_SIZE) {
++            throw new IOException("MP4 box '" + type + "' is too large: " + size);
++        }
++        byte[] data = new byte[(int) size];
++        this.readFully(data);
++        return data;
++    }
++
++    private void readFragment(ByteBuffer moof) throws IOException {
++        this.sampleSizes.clear();
++        this.sampleDataPosition = -1;
++
++        try {
++            ByteBuffer traf = findBox(moof, "traf");
++            if (traf == null) {
++                throw new IOException("MP4 movie fragment has no track");
++            }
++
++            long baseDataOffset = this.moofStart;
++            int defaultSampleSize = 0;
++            ByteBuffer tfhd = findBox(traf.duplicate(), "tfhd");
++            if (tfhd != null) {
++                int flags = tfhd.getInt() & 0xFFFFFF;
++                tfhd.getInt(); // track_ID
++                if ((flags & 0x000001) != 0) {
++                    baseDataOffset = tfhd.getLong();
++                }
++                if ((flags & 0x000002) != 0) {
++                    tfhd.getInt(); // sample_description_index
++                }
++                if ((flags & 0x000008) != 0) {
++                    tfhd.getInt(); // default_sample_duration
++                }
++                if ((flags & 0x000010) != 0) {
++                    defaultSampleSize = tfhd.getInt();
++                }
++                if ((flags & 0x000020) != 0) {
++                    tfhd.getInt(); // default_sample_flags
++                }
++            }
++
++            ByteBuffer trun = findBox(traf.duplicate(), "trun");
++            if (trun == null) {
++                throw new IOException("MP4 track fragment has no samples");
++            }
++            int flags = trun.getInt() & 0xFFFFFF;
++            int sampleCount = trun.getInt();
++            if (sampleCount <= 0 || sampleCount > MAX_SAMPLES_PER_FRAGMENT) {
++                throw new IOException("Invalid MP4 sample count: " + sampleCount);
++            }
++            if ((flags & 0x000001) != 0) {
++                this.sampleDataPosition = baseDataOffset + trun.getInt();
++            }
++            if ((flags & 0x000004) != 0) {
++                trun.getInt(); // first_sample_flags
++            }
++
++            for (int index = 0; index < sampleCount; index++) {
++                if ((flags & 0x000100) != 0) {
++                    trun.getInt(); // sample_duration
++                }
++                int sampleSize = (flags & 0x000200) != 0 ? trun.getInt() : defaultSampleSize;
++                if (sampleSize <= 0 || sampleSize > MAX_SAMPLE_SIZE) {
++                    throw new IOException("Invalid AAC sample size in fragmented MP4 data: " + sampleSize);
++                }
++                this.sampleSizes.add(sampleSize);
++                if ((flags & 0x000400) != 0) {
++                    trun.getInt(); // sample_flags
++                }
++                if ((flags & 0x000800) != 0) {
++                    trun.getInt(); // sample_composition_time_offset
++                }
++            }
++        } catch (BufferUnderflowException | IndexOutOfBoundsException exception) {
++            throw new IOException("Truncated MP4 movie fragment", exception);
++        }
++    }
++
++    private static @Nullable ByteBuffer findBox(ByteBuffer parent, String expectedType) {
++        while (parent.remaining() >= 8) {
++            int start = parent.position();
++            long size = Integer.toUnsignedLong(parent.getInt());
++            byte[] name = new byte[4];
++            parent.get(name);
++            int headerSize = 8;
++            if (size == 1) {
++                if (parent.remaining() < 8) {
++                    return null;
++                }
++                size = parent.getLong();
++                headerSize = 16;
++            } else if (size == 0) {
++                size = parent.limit() - start;
++            }
++
++            long endLong = start + size;
++            if (size < headerSize || endLong > parent.limit() || endLong > Integer.MAX_VALUE) {
++                return null;
++            }
++            int end = (int) endLong;
++            int payloadStart = start + headerSize;
++            parent.position(end);
++
++            if (expectedType.equals(new String(name, StandardCharsets.ISO_8859_1))) {
++                ByteBuffer payload = parent.duplicate();
++                payload.position(payloadStart);
++                payload.limit(end);
++                return payload.slice();
++            }
++        }
++        return null;
++    }
++
++    private static byte[] findDecoderSpecificInfo(ByteBuffer moov) throws IOException {
++        ByteBuffer esds = findEsds(moov);
++        if (esds == null) {
++            throw new IOException("No AAC track was found in fragmented MP4 data");
++        }
++
++        try {
++            esds.getInt(); // version and flags
++            while (esds.hasRemaining()) {
++                int tag = Byte.toUnsignedInt(esds.get());
++                int length = readDescriptorLength(esds);
++                if (length < 0 || length > esds.remaining()) {
++                    throw new IOException("Invalid AAC descriptor length in fragmented MP4 data");
++                }
++
++                switch (tag) {
++                    case 0x03 -> {
++                        esds.getShort(); // ES_ID
++                        int flags = Byte.toUnsignedInt(esds.get());
++                        if ((flags & 0x80) != 0) {
++                            esds.getShort();
++                        }
++                        if ((flags & 0x40) != 0) {
++                            int urlLength = Byte.toUnsignedInt(esds.get());
++                            esds.position(esds.position() + urlLength);
++                        }
++                        if ((flags & 0x20) != 0) {
++                            esds.getShort();
++                        }
++                    }
++                    case 0x04 -> esds.position(esds.position() + 13);
++                    case 0x05 -> {
++                        byte[] config = new byte[length];
++                        esds.get(config);
++                        return config;
++                    }
++                    default -> esds.position(esds.position() + length);
++                }
++            }
++        } catch (BufferUnderflowException | IndexOutOfBoundsException exception) {
++            throw new IOException("Truncated AAC descriptor in fragmented MP4 data", exception);
++        }
++        throw new IOException("No AAC decoder configuration was found in fragmented MP4 data");
++    }
++
++    private static @Nullable ByteBuffer findEsds(ByteBuffer moov) {
++        ByteBuffer tracks = moov.duplicate();
++        ByteBuffer trak;
++        while ((trak = findBox(tracks, "trak")) != null) {
++            ByteBuffer stbl = path(trak.duplicate(), "mdia", "minf", "stbl");
++            ByteBuffer stsd = stbl != null ? findBox(stbl, "stsd") : null;
++            if (stsd == null || stsd.remaining() < 8) {
++                continue;
++            }
++
++            stsd.position(8); // version, flags and entry_count
++            ByteBuffer mp4a = findBox(stsd, "mp4a");
++            if (mp4a == null || mp4a.remaining() <= 28) {
++                continue;
++            }
++
++            mp4a.position(28);
++            ByteBuffer esds = findBox(mp4a, "esds");
++            if (esds != null) {
++                return esds;
++            }
++        }
++        return null;
++    }
++
++    private static @Nullable ByteBuffer path(ByteBuffer box, String... types) {
++        for (String type : types) {
++            box = findBox(box, type);
++            if (box == null) {
++                return null;
++            }
++        }
++        return box;
++    }
++
++    private static int readDescriptorLength(ByteBuffer buffer) throws IOException {
++        int length = 0;
++        for (int index = 0; index < 4; index++) {
++            if (!buffer.hasRemaining()) {
++                throw new IOException("Truncated AAC descriptor length");
++            }
++            int value = Byte.toUnsignedInt(buffer.get());
++            length = (length << 7) | (value & 0x7F);
++            if ((value & 0x80) == 0) {
++                return length;
++            }
++        }
++        throw new IOException("AAC descriptor length is too long");
++    }
++
++    private int readInt() throws IOException {
++        int value = this.stream.readInt();
++        this.position += Integer.BYTES;
++        return value;
++    }
++
++    private long readLong() throws IOException {
++        long value = this.stream.readLong();
++        this.position += Long.BYTES;
++        return value;
++    }
++
++    private String readType() throws IOException {
++        byte[] type = new byte[4];
++        this.readFully(type);
++        return new String(type, StandardCharsets.ISO_8859_1);
++    }
++
++    private void readFully(byte[] data) throws IOException {
++        this.stream.readFully(data);
++        this.position += data.length;
++    }
++
++    private void skip(long count) throws IOException {
++        while (count > 0) {
++            long skipped = this.stream.skip(count);
++            if (skipped <= 0) {
++                if (this.stream.read() == -1) {
++                    return;
++                }
++                skipped = 1;
++            }
++            count -= skipped;
++            this.position += skipped;
++        }
++    }
++}
+diff --git a/src/main/java/gg/moonflower/etched/api/util/M3uParser.java b/src/main/java/gg/moonflower/etched/api/util/M3uParser.java
+index d610eeb..e28b3db 100644
+--- a/src/main/java/gg/moonflower/etched/api/util/M3uParser.java
++++ b/src/main/java/gg/moonflower/etched/api/util/M3uParser.java
+@@ -1,8 +1,5 @@
+ package gg.moonflower.etched.api.util;
+ 
+-import org.apache.logging.log4j.LogManager;
+-import org.apache.logging.log4j.Logger;
+-
+ import java.io.BufferedReader;
+ import java.io.IOException;
+ import java.io.InputStream;
+@@ -21,8 +18,6 @@ import java.util.List;
+  */
+ public final class M3uParser {
+ 
+-    private static final Logger LOGGER = LogManager.getLogger();
+-
+     /**
+      * Parses a list of URLs from the specified reader.
+      *
+@@ -31,6 +26,16 @@ public final class M3uParser {
+      * @throws IOException If any error occurs reading the data
+      */
+     public static List<URL> parse(InputStream stream) throws IOException {
++        return parse(stream, null);
++    }
++
++    /**
++     * Parses URLs from a playlist and resolves relative entries against its location.
++     *
++     * @param stream      The playlist data
++     * @param playlistUri The playlist location, or {@code null} when entries must already be absolute
++     */
++    public static List<URL> parse(InputStream stream, URI playlistUri) throws IOException {
+         BufferedReader reader = new BufferedReader(new InputStreamReader(stream));
+ 
+         List<String> lines = new LinkedList<>();
+@@ -66,10 +71,10 @@ public final class M3uParser {
+                 continue;
+             }
+ 
+-            if (line.startsWith("#EXT-X-MAP:URI=")) {
+-                String url = line.substring(16, line.length() - 1);
++            if (line.startsWith("#EXT-X-MAP:")) {
++                String url = readAttribute(line, "URI");
+                 try {
+-                    entries.add(new URI(url).toURL());
++                    entries.add(resolve(playlistUri, url));
+                 } catch (Exception e) {
+                     throw new IOException("Failed to parse map URL: " + url, e);
+                 }
+@@ -82,8 +87,8 @@ public final class M3uParser {
+                 if (!extendedHeader) {
+                     throw new IOException("Invalid Header");
+                 }
+-                if (version != 6) {
+-                    throw new IOException("Invalid M3u Version, expected 6, got " + version);
++                if (version > 7) {
++                    throw new IOException("Invalid M3u Version, expected at most 7, got " + version);
+                 }
+                 break;
+             }
+@@ -102,12 +107,40 @@ public final class M3uParser {
+ 
+             // It's fine if these URLs have issues, just continue anyway
+             try {
+-                entries.add(new URI(line).toURL());
+-            } catch (Exception e) {
+-                LOGGER.warn("Could not parse as location: {}", line, e);
++                entries.add(resolve(playlistUri, line));
++            } catch (Exception ignored) {
++                // Ignore malformed segment locations and continue with the rest of the playlist.
+             }
+         }
+ 
+         return entries;
+     }
++
++    private static URL resolve(URI playlistUri, String value) throws Exception {
++        URI entry = new URI(value);
++        return (playlistUri == null ? entry : playlistUri.resolve(entry)).toURL();
++    }
++
++    private static String readAttribute(String line, String name) throws IOException {
++        String marker = name + "=";
++        int start = line.indexOf(marker);
++        if (start < 0) {
++            throw new IOException("Missing " + name + " attribute");
++        }
++        start += marker.length();
++        if (start >= line.length()) {
++            throw new IOException("Empty " + name + " attribute");
++        }
++
++        if (line.charAt(start) == '"') {
++            int end = line.indexOf('"', start + 1);
++            if (end < 0) {
++                throw new IOException("Unterminated " + name + " attribute");
++            }
++            return line.substring(start + 1, end);
++        }
++
++        int end = line.indexOf(',', start);
++        return line.substring(start, end < 0 ? line.length() : end);
++    }
+ }
+diff --git a/src/main/java/gg/moonflower/etched/api/util/Mp3InputStream.java b/src/main/java/gg/moonflower/etched/api/util/Mp3InputStream.java
+index 46e6e3a..b091e46 100644
+--- a/src/main/java/gg/moonflower/etched/api/util/Mp3InputStream.java
++++ b/src/main/java/gg/moonflower/etched/api/util/Mp3InputStream.java
+@@ -25,7 +25,7 @@ public class Mp3InputStream extends InputStream {
+     public Mp3InputStream(InputStream source) throws IOException {
+         this.stream = new Bitstream(source);
+         this.decoder = new Decoder();
+-        this.buffer = ByteBuffer.allocate(Short.BYTES * Obuffer.OBUFFERSIZE).order(ByteOrder.LITTLE_ENDIAN);
++        this.buffer = ByteBuffer.allocate(Short.BYTES * OBuffer.O_BUFFER_SIZE).order(ByteOrder.LITTLE_ENDIAN);
+ 
+         if (this.fillBuffer()) {
+             throw new IOException("Failed to find header");
+@@ -55,8 +55,9 @@ public class Mp3InputStream extends InputStream {
+ 
+             SampleBuffer decoderOutput = (SampleBuffer) this.decoder.decodeFrame(header, this.stream);
+             short[] data = decoderOutput.getBuffer();
+-            this.buffer.asShortBuffer().put(data);
+-            this.buffer.position(data.length * Short.BYTES);
++            int length = decoderOutput.getBufferLength(); // Mono fills only half of the array
++            this.buffer.asShortBuffer().put(data, 0, length);
++            this.buffer.position(length * Short.BYTES);
+             this.buffer.flip();
+         } catch (Throwable t) {
+             throw new IOException(t);
+diff --git a/src/main/java/gg/moonflower/etched/api/util/ReopeningInputStream.java b/src/main/java/gg/moonflower/etched/api/util/ReopeningInputStream.java
+new file mode 100644
+index 0000000..75bc2b2
+--- /dev/null
++++ b/src/main/java/gg/moonflower/etched/api/util/ReopeningInputStream.java
+@@ -0,0 +1,55 @@
++package gg.moonflower.etched.api.util;
++
++import org.jetbrains.annotations.NotNull;
++
++import java.io.IOException;
++import java.io.InputStream;
++
++/**
++ * Repeats decoded audio by opening the source again when it ends, so a long track does not have to be kept in memory.
++ */
++public class ReopeningInputStream extends InputStream {
++
++    private final AsyncInputStream.InputStreamSupplier source;
++    private InputStream stream;
++    private boolean closed;
++
++    public ReopeningInputStream(InputStream first, AsyncInputStream.InputStreamSupplier source) {
++        this.stream = first;
++        this.source = source;
++    }
++
++    private void reopen() throws IOException {
++        this.stream.close();
++        this.stream = this.source.open();
++    }
++
++    @Override
++    public int read() throws IOException {
++        byte[] data = new byte[1];
++        return this.read(data, 0, 1) == -1 ? -1 : data[0] & 0xFF;
++    }
++
++    @Override
++    public int read(byte @NotNull [] b, int off, int len) throws IOException {
++        if (this.closed) {
++            return -1;
++        }
++        if (len == 0) {
++            return 0;
++        }
++        int read = this.stream.read(b, off, len);
++        if (read > 0) {
++            return read;
++        }
++        this.reopen();
++        read = this.stream.read(b, off, len);
++        return read > 0 ? read : -1; // An empty source must not be retried forever
++    }
++
++    @Override
++    public void close() throws IOException {
++        this.closed = true;
++        this.stream.close();
++    }
++}
+diff --git a/src/main/java/gg/moonflower/etched/api/util/SafeHttpConnection.java b/src/main/java/gg/moonflower/etched/api/util/SafeHttpConnection.java
+new file mode 100644
+index 0000000..aa73907
+--- /dev/null
++++ b/src/main/java/gg/moonflower/etched/api/util/SafeHttpConnection.java
+@@ -0,0 +1,113 @@
++package gg.moonflower.etched.api.util;
++
++import java.io.IOException;
++import java.net.HttpURLConnection;
++import java.net.Inet6Address;
++import java.net.InetAddress;
++import java.net.Proxy;
++import java.net.URI;
++import java.net.URL;
++import java.net.URLConnection;
++import java.util.Map;
++
++/**
++ * Opens player-provided HTTP URLs without allowing access to the local network.
++ */
++public final class SafeHttpConnection {
++
++    private static final int MAX_REDIRECTS = 5;
++
++    private SafeHttpConnection() {
++    }
++
++    public static HttpURLConnection open(URL initialUrl, Proxy proxy, String method,
++                                         Map<String, String> headers, int connectTimeout, int readTimeout) throws IOException {
++        URL currentUrl = initialUrl;
++        for (int redirect = 0; redirect <= MAX_REDIRECTS; redirect++) {
++            validatePublicHttpUrl(currentUrl);
++            URLConnection rawConnection = currentUrl.openConnection(proxy != null ? proxy : Proxy.NO_PROXY);
++            if (!(rawConnection instanceof HttpURLConnection connection)) {
++                throw new IOException("Only HTTP and HTTPS URLs are supported");
++            }
++
++            connection.setInstanceFollowRedirects(false);
++            connection.setConnectTimeout(connectTimeout);
++            connection.setReadTimeout(readTimeout);
++            connection.setRequestMethod(method);
++            headers.forEach(connection::setRequestProperty);
++
++            int response = connection.getResponseCode();
++            if (!isRedirect(response)) {
++                return connection;
++            }
++
++            String location = connection.getHeaderField("Location");
++            connection.disconnect();
++            if (location == null || location.isBlank()) {
++                throw new IOException("HTTP redirect has no destination");
++            }
++            if (redirect == MAX_REDIRECTS) {
++                throw new IOException("Too many HTTP redirects");
++            }
++            try {
++                currentUrl = URI.create(currentUrl.toExternalForm()).resolve(location).toURL();
++            } catch (IllegalArgumentException e) {
++                throw new IOException("Invalid HTTP redirect destination", e);
++            }
++        }
++        throw new IOException("Too many HTTP redirects");
++    }
++
++    static void validatePublicHttpUrl(URL url) throws IOException {
++        String protocol = url.getProtocol();
++        if (!"http".equalsIgnoreCase(protocol) && !"https".equalsIgnoreCase(protocol)) {
++            throw new IOException("Only HTTP and HTTPS URLs are supported");
++        }
++
++        String host = url.getHost();
++        if (host == null || host.isBlank()) {
++            throw new IOException("URL has no host");
++        }
++        if (host.startsWith("[") && host.endsWith("]")) {
++            host = host.substring(1, host.length() - 1);
++        }
++
++        InetAddress[] addresses = InetAddress.getAllByName(host);
++        if (addresses.length == 0) {
++            throw new IOException("URL host has no address");
++        }
++        for (InetAddress address : addresses) {
++            if (isPrivate(address)) {
++                throw new IOException("Local and private network addresses are not allowed");
++            }
++        }
++        // shortcut: DNS is checked immediately before connecting; pin addresses if URLs become public untrusted content.
++    }
++
++    private static boolean isRedirect(int response) {
++        return response == HttpURLConnection.HTTP_MOVED_PERM
++                || response == HttpURLConnection.HTTP_MOVED_TEMP
++                || response == HttpURLConnection.HTTP_SEE_OTHER
++                || response == 307
++                || response == 308;
++    }
++
++    private static boolean isPrivate(InetAddress address) {
++        if (address.isAnyLocalAddress() || address.isLoopbackAddress() || address.isLinkLocalAddress()
++                || address.isSiteLocalAddress() || address.isMulticastAddress()) {
++            return true;
++        }
++
++        byte[] bytes = address.getAddress();
++        if (address instanceof Inet6Address) {
++            return (bytes[0] & 0xFE) == 0xFC;
++        }
++
++        int first = Byte.toUnsignedInt(bytes[0]);
++        int second = Byte.toUnsignedInt(bytes[1]);
++        return first == 0
++                || first >= 224
++                || first == 100 && second >= 64 && second <= 127
++                || first == 198 && (second == 18 || second == 19);
++    }
++}
+diff --git a/src/main/java/gg/moonflower/etched/client/screen/RadioScreen.java b/src/main/java/gg/moonflower/etched/client/screen/RadioScreen.java
+index 83795dd..f76bc5f 100644
+--- a/src/main/java/gg/moonflower/etched/client/screen/RadioScreen.java
++++ b/src/main/java/gg/moonflower/etched/client/screen/RadioScreen.java
+@@ -1,5 +1,6 @@
+ package gg.moonflower.etched.client.screen;
+ 
++import gg.moonflower.etched.api.sound.metadata.IcyMetadataRegistry;
+ import gg.moonflower.etched.common.menu.RadioMenu;
+ import gg.moonflower.etched.common.menu.UrlMenu;
+ import gg.moonflower.etched.common.network.play.SetUrlPacket;
+@@ -28,7 +29,7 @@ public class RadioScreen extends AbstractContainerScreen<RadioMenu> implements U
+ 
+     public RadioScreen(RadioMenu menu, Inventory inventory, Component component) {
+         super(menu, inventory, component);
+-        this.imageHeight = 39;
++        this.imageHeight = 61;
+     }
+ 
+     @Override
+@@ -46,18 +47,25 @@ public class RadioScreen extends AbstractContainerScreen<RadioMenu> implements U
+         this.addRenderableWidget(Button.builder(CommonComponents.GUI_DONE, button -> {
+             PacketDistributor.sendToServer(new SetUrlPacket(this.url.getValue()));
+             Minecraft.getInstance().player.closeContainer();
+-        }).bounds((this.width - this.imageWidth) / 2, (this.height - this.imageHeight) / 2 + this.imageHeight + 5, this.imageWidth, 20).build());
++        }).bounds(this.leftPos, this.topPos + this.imageHeight + 5, this.imageWidth, 20).build());
+     }
+ 
+     @Override
+     protected void renderBg(GuiGraphics guiGraphics, float f, int mouseX, int mouseY) {
+-        guiGraphics.blit(TEXTURE, this.leftPos, this.topPos, 0, 0, this.imageWidth, this.imageHeight);
++        guiGraphics.blit(TEXTURE, this.leftPos, this.topPos, 0, 0, this.imageWidth, 39);
+         guiGraphics.blit(TEXTURE, this.leftPos + 8, this.topPos + 18, 0, 39, 160, 14);
+     }
+ 
+     @Override
+     protected void renderLabels(GuiGraphics guiGraphics, int mouseX, int mouseY) {
+         guiGraphics.drawString(this.font, this.title, this.titleLabelX, this.titleLabelY, 4210752, false);
++        IcyMetadataRegistry.Metadata metadata = IcyMetadataRegistry.get(this.url.getValue());
++        if (!metadata.stationName().isEmpty()) {
++            guiGraphics.drawString(this.font, this.font.plainSubstrByWidth(metadata.stationName(), this.imageWidth), 0, 43, 0xFFFFFF, false);
++        }
++        if (!metadata.streamTitle().isEmpty()) {
++            guiGraphics.drawString(this.font, this.font.plainSubstrByWidth(metadata.streamTitle(), this.imageWidth), 0, 53, 0xFFA0A0A0, false);
++        }
+     }
+ 
+     @Override
+diff --git a/src/main/java/gg/moonflower/etched/common/menu/EtchingMenu.java b/src/main/java/gg/moonflower/etched/common/menu/EtchingMenu.java
+index 24f6f37..9b33be0 100644
+--- a/src/main/java/gg/moonflower/etched/common/menu/EtchingMenu.java
++++ b/src/main/java/gg/moonflower/etched/common/menu/EtchingMenu.java
+@@ -8,6 +8,7 @@ import gg.moonflower.etched.api.record.PlayableRecord;
+ import gg.moonflower.etched.api.record.TrackData;
+ import gg.moonflower.etched.api.sound.download.SoundDownloadSource;
+ import gg.moonflower.etched.api.sound.download.SoundSourceManager;
++import gg.moonflower.etched.api.util.SafeHttpConnection;
+ import gg.moonflower.etched.common.component.DiscAppearanceComponent;
+ import gg.moonflower.etched.common.component.MusicLabelComponent;
+ import gg.moonflower.etched.common.component.MusicTrackComponent;
+@@ -157,24 +158,21 @@ public class EtchingMenu extends AbstractContainerMenu implements UrlMenu {
+ 
+     private static void checkStatus(String url) throws IOException, URISyntaxException {
+         URL uri = new URI(url).toURL();
+-        HttpURLConnection httpURLConnection = (HttpURLConnection) uri.openConnection(Proxy.NO_PROXY);
+-        if (!uri.getHost().equals("www.dropbox.com")) { // Hack for dropbox returning the wrong content type for head requests
+-            httpURLConnection.setRequestMethod("HEAD");
+-        }
+-        httpURLConnection.setInstanceFollowRedirects(true);
+-        Map<String, String> map = SoundDownloadSource.getDownloadHeaders();
+-
+-        for (Map.Entry<String, String> entry : map.entrySet()) {
+-            httpURLConnection.setRequestProperty(entry.getKey(), entry.getValue());
+-        }
+-
+-        if (httpURLConnection.getResponseCode() != HttpURLConnection.HTTP_OK) {
+-            throw new IOException(httpURLConnection.getResponseCode() + " " + httpURLConnection.getResponseMessage());
+-        }
++        String method = "www.dropbox.com".equalsIgnoreCase(uri.getHost()) ? "GET" : "HEAD";
++        HttpURLConnection connection = SafeHttpConnection.open(uri, Proxy.NO_PROXY, method,
++                SoundDownloadSource.getDownloadHeaders(), 10_000, 15_000);
++        try {
++            if (connection.getResponseCode() != HttpURLConnection.HTTP_OK) {
++                throw new IOException(connection.getResponseCode() + " " + connection.getResponseMessage());
++            }
+ 
+-        String contentType = httpURLConnection.getContentType();
+-        if (!VALID_FORMATS.contains(CONTENT_TYPE_PATTERN.split(contentType.toLowerCase(Locale.ROOT))[0])) {
+-            throw new IOException("Unsupported Content-Type: " + contentType);
++            String contentType = connection.getContentType();
++            if (contentType == null || !VALID_FORMATS.contains(CONTENT_TYPE_PATTERN.split(
++                    contentType.toLowerCase(Locale.ROOT))[0])) {
++                throw new IOException("Unsupported Content-Type: " + contentType);
++            }
++        } finally {
++            connection.disconnect();
+         }
+     }
+ 
+@@ -284,6 +282,7 @@ public class EtchingMenu extends AbstractContainerMenu implements UrlMenu {
+                 }
+ 
+                 TrackData album = recordData;
++                String requestedUrl = this.url;
+                 int currentId = this.currentRequestId = this.urlId;
+                 this.currentRequest = CompletableFuture.supplyAsync(() -> {
+                     ItemStack resultStack;
+@@ -312,12 +311,12 @@ public class EtchingMenu extends AbstractContainerMenu implements UrlMenu {
+ 
+                     TrackData[] data = new TrackData[]{album};
+ 
+-                    if (SoundSourceManager.isValidUrl(this.url)) {
++                    if (SoundSourceManager.isValidUrl(requestedUrl)) {
+                         try {
+                             if (IGNORE_CACHE) {
+                                 DATA_CACHE.invalidateAll();
+                             }
+-                            TrackData[] tracks = DATA_CACHE.get(this.url, () -> SoundSourceManager.resolveTracks(this.url, null, Proxy.NO_PROXY)).join();
++                            TrackData[] tracks = DATA_CACHE.get(requestedUrl, () -> SoundSourceManager.resolveTracks(requestedUrl, null, Proxy.NO_PROXY)).join();
+                             if (tracks.length == 1) {
+                                 data = tracks;
+                             } else {
+@@ -331,12 +330,12 @@ public class EtchingMenu extends AbstractContainerMenu implements UrlMenu {
+                             }
+                             throw new CompletionException(e);
+                         }
+-                    } else if (!TrackData.isLocalSound(this.url)) {
++                    } else if (!TrackData.isLocalSound(requestedUrl)) {
+                         try {
+-                            checkStatus(this.url);
+-                            data[0] = data[0].withUrl(this.url);
++                            checkStatus(requestedUrl);
++                            data[0] = data[0].withUrl(requestedUrl);
+                         } catch (UnknownHostException e) {
+-                            PacketDistributor.sendToPlayer((ServerPlayer) this.player, new ClientboundInvalidEtchUrlPacket("Unknown host: " + this.url));
++                            PacketDistributor.sendToPlayer((ServerPlayer) this.player, new ClientboundInvalidEtchUrlPacket("Unknown host: " + requestedUrl));
+                             throw new CompletionException("Invalid URL", e);
+                         } catch (Exception e) {
+                             PacketDistributor.sendToPlayer((ServerPlayer) this.player, new ClientboundInvalidEtchUrlPacket(e.getMessage()));
+@@ -344,7 +343,7 @@ public class EtchingMenu extends AbstractContainerMenu implements UrlMenu {
+                         }
+                     } else {
+                         try {
+-                            data[0] = data[0].withUrl(ResourceLocation.parse(this.url).toString());
++                            data[0] = data[0].withUrl(ResourceLocation.parse(requestedUrl).toString());
+                         } catch (ResourceLocationException e) {
+                             PacketDistributor.sendToPlayer((ServerPlayer) this.player, new ClientboundInvalidEtchUrlPacket(e.getMessage()));
+                             throw new CompletionException("Invalid Location", e);
+@@ -399,4 +398,4 @@ public class EtchingMenu extends AbstractContainerMenu implements UrlMenu {
+             this.setupResultSlot();
+         }
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/src/main/java/gg/moonflower/etched/common/sound/download/SoundCloudSource.java b/src/main/java/gg/moonflower/etched/common/sound/download/SoundCloudSource.java
+index 7b5f622..24c374f 100644
+--- a/src/main/java/gg/moonflower/etched/common/sound/download/SoundCloudSource.java
++++ b/src/main/java/gg/moonflower/etched/common/sound/download/SoundCloudSource.java
+@@ -6,6 +6,7 @@ import gg.moonflower.etched.api.sound.download.SoundDownloadSource;
+ import gg.moonflower.etched.api.util.DownloadProgressListener;
+ import gg.moonflower.etched.api.util.M3uParser;
+ import gg.moonflower.etched.api.util.ProgressTrackingInputStream;
++import gg.moonflower.etched.api.util.SafeHttpConnection;
+ import gg.moonflower.etched.core.Etched;
+ import net.minecraft.network.chat.Component;
+ import net.minecraft.network.chat.TextColor;
+@@ -16,6 +17,7 @@ import org.apache.logging.log4j.Logger;
+ import org.jetbrains.annotations.Nullable;
+ 
+ import java.io.IOException;
++import java.io.FilterInputStream;
+ import java.io.InputStream;
+ import java.io.InputStreamReader;
+ import java.net.*;
+@@ -29,6 +31,8 @@ public class SoundCloudSource implements SoundDownloadSource {
+ 
+     static final Logger LOGGER = LogManager.getLogger();
+     private static final Component BRAND = Component.translatable("sound_source." + Etched.MOD_ID + ".sound_cloud").withStyle(style -> style.withColor(TextColor.fromRgb(0xFF5500)));
++    private static final int CONNECT_TIMEOUT_MS = 10_000;
++    private static final int READ_TIMEOUT_MS = 60_000;
+ 
+     private final Map<String, Boolean> validCache = new WeakHashMap<>();
+ 
+@@ -38,37 +42,56 @@ public class SoundCloudSource implements SoundDownloadSource {
+     }
+ 
+     private InputStream get(String url, @Nullable DownloadProgressListener progressListener, Proxy proxy, int attempt, boolean requiresId) throws IOException {
+-        HttpURLConnection httpURLConnection;
++        HttpURLConnection connection = null;
+         if (progressListener != null) {
+             progressListener.progressStartRequest(Component.translatable("sound_source." + Etched.MOD_ID + ".requesting", this.getApiName()));
+         }
+ 
+         try {
+             URL uRL = requiresId ? appendUri(url, "client_id=" + SoundCloudIdTracker.fetch(proxy)) : new URI(url).toURL();
+-            httpURLConnection = (HttpURLConnection) uRL.openConnection(proxy);
+-            httpURLConnection.setInstanceFollowRedirects(true);
+             Map<String, String> map = SoundDownloadSource.getDownloadHeaders();
+-
+-            for (Map.Entry<String, String> entry : map.entrySet()) {
+-                httpURLConnection.setRequestProperty(entry.getKey(), entry.getValue());
+-            }
+-
+-            int response = httpURLConnection.getResponseCode();
++            connection = SafeHttpConnection.open(uRL, proxy, "GET", map, CONNECT_TIMEOUT_MS, READ_TIMEOUT_MS);
++            int response = connection.getResponseCode();
+             if (requiresId && attempt == 0 && (response == 401 || response == 403)) { // Authenticate if required and bad auth response
+                 LOGGER.info("Attempting to authenticate");
+                 SoundCloudIdTracker.invalidate();
++                connection.disconnect();
++                connection = null;
+                 return this.get(url, progressListener, proxy, 1, true);
+             }
+ 
+-            long size = httpURLConnection.getContentLengthLong();
++            long size = connection.getContentLengthLong();
+             if (response != 200) {
+-                throw new IOException(response + " " + httpURLConnection.getResponseMessage());
++                String message = connection.getResponseMessage();
++                connection.disconnect();
++                connection = null;
++                throw new IOException(response + " " + message);
+             }
+ 
+-            return size != -1 && progressListener != null ? new ProgressTrackingInputStream(httpURLConnection.getInputStream(), size, progressListener) : httpURLConnection.getInputStream();
++            InputStream input = connection.getInputStream();
++            InputStream stream = size != -1 && progressListener != null
++                    ? new ProgressTrackingInputStream(input, size, progressListener)
++                    : input;
++            HttpURLConnection openConnection = connection;
++            return new FilterInputStream(stream) {
++                @Override
++                public void close() throws IOException {
++                    try {
++                        super.close();
++                    } finally {
++                        openConnection.disconnect();
++                    }
++                }
++            };
+         } catch (IOException e) {
++            if (connection != null) {
++                connection.disconnect();
++            }
+             throw e;
+         } catch (Throwable e) {
++            if (connection != null) {
++                connection.disconnect();
++            }
+             throw new IOException(e);
+         }
+     }
+@@ -122,7 +145,7 @@ public class SoundCloudSource implements SoundDownloadSource {
+                     JsonObject urlJson = JsonParser.parseReader(reader).getAsJsonObject();
+                     if (format.isHls()) {
+                         try (InputStream stream = this.get(GsonHelper.getAsString(urlJson, "url"), null, proxy, 0, false)) {
+-                            return M3uParser.parse(stream);
++                            return M3uParser.parse(stream, new URI(GsonHelper.getAsString(urlJson, "url")));
+                         }
+                     } else {
+                         return Collections.singletonList(new URI(GsonHelper.getAsString(urlJson, "url")).toURL());
+@@ -135,10 +158,10 @@ public class SoundCloudSource implements SoundDownloadSource {
+     }
+ 
+     public enum Format {
+-        OGG_PROGRESSIVE, MP3_PROGRESSIVE, OGG_HLS, MP3_HLS;
++        OGG_PROGRESSIVE, MP3_PROGRESSIVE, OGG_HLS, AAC_HLS, MP3_HLS;
+ 
+         public boolean isHls() {
+-            return this == OGG_HLS || this == MP3_HLS;
++            return this == OGG_HLS || this == AAC_HLS || this == MP3_HLS;
+         }
+ 
+         private static final Format[] FORMATS = values();
+@@ -149,13 +172,16 @@ public class SoundCloudSource implements SoundDownloadSource {
+                 return null;
+             }
+ 
+-            boolean mp3;
++            boolean mp3 = false;
++            boolean aac = false;
+             String typeString = type.getAsString().toLowerCase(Locale.ROOT);
+             if (typeString.startsWith("audio/ogg")) {
+ //                mp3 = false;
+                 return null;
+             } else if (typeString.startsWith("audio/mpeg")) {
+                 mp3 = true;
++            } else if (typeString.startsWith("audio/mp4") && typeString.contains("mp4a.40")) {
++                aac = true;
+             } else {
+                 return null;
+             }
+@@ -167,8 +193,8 @@ public class SoundCloudSource implements SoundDownloadSource {
+ 
+             String protocolString = protocol.getAsString().toLowerCase(Locale.ROOT);
+             return switch (protocolString) {
+-                case "hls" -> mp3 ? MP3_HLS : OGG_HLS;
+-                case "progressive" -> mp3 ? MP3_PROGRESSIVE : OGG_PROGRESSIVE;
++                case "hls" -> aac ? AAC_HLS : mp3 ? MP3_HLS : OGG_HLS;
++                case "progressive" -> aac ? null : mp3 ? MP3_PROGRESSIVE : OGG_PROGRESSIVE;
+                 default -> null;
+             };
+         }
+@@ -221,14 +247,7 @@ public class SoundCloudSource implements SoundDownloadSource {
+ 
+     @Override
+     public boolean isValidUrl(String url) {
+-        return this.validCache.computeIfAbsent(url, key -> {
+-            try {
+-                String host = new URI(key).getHost();
+-                return host != null && host.endsWith("soundcloud.com");
+-            } catch (URISyntaxException e) {
+-                return false;
+-            }
+-        });
++        return this.validCache.computeIfAbsent(url, SoundCloudUrl::isValid);
+     }
+ 
+     @Override
+diff --git a/src/main/java/gg/moonflower/etched/common/sound/download/SoundCloudUrl.java b/src/main/java/gg/moonflower/etched/common/sound/download/SoundCloudUrl.java
+new file mode 100644
+index 0000000..5d948c0
+--- /dev/null
++++ b/src/main/java/gg/moonflower/etched/common/sound/download/SoundCloudUrl.java
+@@ -0,0 +1,21 @@
++package gg.moonflower.etched.common.sound.download;
++
++import java.net.URI;
++import java.net.URISyntaxException;
++import java.util.Locale;
++
++final class SoundCloudUrl {
++
++    private SoundCloudUrl() {
++    }
++
++    static boolean isValid(String url) {
++        try {
++            String host = new URI(url).getHost();
++            return host != null && (host.equalsIgnoreCase("soundcloud.com")
++                    || host.toLowerCase(Locale.ROOT).endsWith(".soundcloud.com"));
++        } catch (URISyntaxException exception) {
++            return false;
++        }
++    }
++}
+diff --git a/src/test/java/gg/moonflower/etched/api/sound/download/ShareLinksTest.java b/src/test/java/gg/moonflower/etched/api/sound/download/ShareLinksTest.java
+new file mode 100644
+index 0000000..39356f8
+--- /dev/null
++++ b/src/test/java/gg/moonflower/etched/api/sound/download/ShareLinksTest.java
+@@ -0,0 +1,41 @@
++package gg.moonflower.etched.api.sound.download;
++
++import org.junit.jupiter.api.Test;
++
++import static org.junit.jupiter.api.Assertions.assertEquals;
++
++class ShareLinksTest {
++
++    @Test
++    void convertsGoogleDriveFileLink() {
++        assertEquals(
++                "https://drive.usercontent.google.com/download?id=abc_DEF-123&export=download&confirm=t",
++                ShareLinks.toDirectAudioUrl("https://drive.google.com/file/d/abc_DEF-123/view?usp=sharing")
++        );
++    }
++
++    @Test
++    void convertsGoogleDriveQueryLink() {
++        assertEquals(
++                "https://drive.usercontent.google.com/download?id=abc_DEF-123&export=download&confirm=t",
++                ShareLinks.toDirectAudioUrl("https://drive.google.com/open?id=abc_DEF-123")
++        );
++    }
++
++    @Test
++    void convertsDropboxShareLinkAndKeepsItsToken() {
++        assertEquals(
++                "https://www.dropbox.com/scl/fi/example/song.mp3?rlkey=secret&dl=1",
++                ShareLinks.toDirectAudioUrl("https://www.dropbox.com/scl/fi/example/song.mp3?rlkey=secret&dl=0")
++        );
++    }
++
++    @Test
++    void leavesUnknownOrInsecureHostsUntouched() {
++        String insecure = "http://drive.google.com/file/d/abc/view";
++        String lookalike = "https://drive.google.com.evil.test/file/d/abc/view";
++
++        assertEquals(insecure, ShareLinks.toDirectAudioUrl(insecure));
++        assertEquals(lookalike, ShareLinks.toDirectAudioUrl(lookalike));
++    }
++}
+diff --git a/src/test/java/gg/moonflower/etched/api/sound/metadata/IcyMetadataInputStreamTest.java b/src/test/java/gg/moonflower/etched/api/sound/metadata/IcyMetadataInputStreamTest.java
+new file mode 100644
+index 0000000..fc6ae06
+--- /dev/null
++++ b/src/test/java/gg/moonflower/etched/api/sound/metadata/IcyMetadataInputStreamTest.java
+@@ -0,0 +1,58 @@
++package gg.moonflower.etched.api.sound.metadata;
++
++import org.junit.jupiter.api.Test;
++
++import java.io.ByteArrayInputStream;
++import java.io.ByteArrayOutputStream;
++import java.nio.charset.StandardCharsets;
++import java.util.ArrayList;
++import java.util.List;
++
++import static org.junit.jupiter.api.Assertions.assertArrayEquals;
++import static org.junit.jupiter.api.Assertions.assertEquals;
++
++class IcyMetadataInputStreamTest {
++
++    @Test
++    void stripsMetadataAndReportsTitle() throws Exception {
++        byte[] source = stream("abcde", "StreamTitle='Bob Marley - Exodus';", "fghij");
++        List<String> titles = new ArrayList<>();
++
++        try (IcyMetadataInputStream input = new IcyMetadataInputStream(
++                new ByteArrayInputStream(source), 5, titles::add)) {
++            assertArrayEquals("abcdefghij".getBytes(StandardCharsets.US_ASCII), input.readAllBytes());
++        }
++
++        assertEquals(List.of("Bob Marley - Exodus"), titles);
++    }
++
++    @Test
++    void worksAcrossSmallReads() throws Exception {
++        byte[] source = stream("abcde", "StreamTitle='First';", "fghij");
++        ByteArrayOutputStream audio = new ByteArrayOutputStream();
++
++        try (IcyMetadataInputStream input = new IcyMetadataInputStream(
++                new ByteArrayInputStream(source), 5, ignored -> {
++                })) {
++            byte[] buffer = new byte[3];
++            int read;
++            while ((read = input.read(buffer)) >= 0) {
++                audio.write(buffer, 0, read);
++            }
++        }
++
++        assertEquals("abcdefghij", audio.toString(StandardCharsets.US_ASCII));
++    }
++
++    private static byte[] stream(String firstAudio, String metadata, String secondAudio) throws Exception {
++        ByteArrayOutputStream output = new ByteArrayOutputStream();
++        output.write(firstAudio.getBytes(StandardCharsets.US_ASCII));
++        byte[] value = metadata.getBytes(StandardCharsets.ISO_8859_1);
++        int blocks = (value.length + 15) / 16;
++        output.write(blocks);
++        output.write(value);
++        output.write(new byte[blocks * 16 - value.length]);
++        output.write(secondAudio.getBytes(StandardCharsets.US_ASCII));
++        return output.toByteArray();
++    }
++}
+diff --git a/src/test/java/gg/moonflower/etched/api/util/AacInputStreamTest.java b/src/test/java/gg/moonflower/etched/api/util/AacInputStreamTest.java
+new file mode 100644
+index 0000000..88aef1f
+--- /dev/null
++++ b/src/test/java/gg/moonflower/etched/api/util/AacInputStreamTest.java
+@@ -0,0 +1,29 @@
++package gg.moonflower.etched.api.util;
++
++import org.junit.jupiter.api.Test;
++
++import java.io.ByteArrayInputStream;
++
++import static org.junit.jupiter.api.Assertions.assertEquals;
++import static org.junit.jupiter.api.Assertions.assertTrue;
++
++class AacInputStreamTest {
++
++    @Test
++    void decodesAdtsAacToPcm() throws Exception {
++        try (AacInputStream input = new AacInputStream(new ByteArrayInputStream(AacTestFixtures.adts()))) {
++            assertEquals(44_100, input.getFormat().getSampleRate());
++            assertTrue(input.getFormat().getChannels() > 0);
++            assertTrue(input.readAllBytes().length > 0);
++        }
++    }
++
++    @Test
++    void decodesFragmentedMp4AacToPcm() throws Exception {
++        try (AacInputStream input = new AacInputStream(new ByteArrayInputStream(AacTestFixtures.fragmentedMp4()))) {
++            assertEquals(44_100, input.getFormat().getSampleRate());
++            assertTrue(input.getFormat().getChannels() > 0);
++            assertTrue(input.readAllBytes().length > 0);
++        }
++    }
++}
+diff --git a/src/test/java/gg/moonflower/etched/api/util/AacTestFixtures.java b/src/test/java/gg/moonflower/etched/api/util/AacTestFixtures.java
+new file mode 100644
+index 0000000..979926e
+--- /dev/null
++++ b/src/test/java/gg/moonflower/etched/api/util/AacTestFixtures.java
+@@ -0,0 +1,20 @@
++package gg.moonflower.etched.api.util;
++
++import java.util.Base64;
++
++final class AacTestFixtures {
++
++    private static final String ADTS = "//FQQBu//NwATGF2YzYzLjEuMTAwAAJEqlsojFSeifnxxz9+6qvXt9SXunF5KmskJEhDzDY2xUyUYU8lGFg0FTLKZZTMK05V85fefN8SRHk4/kzbLa9Ya1Iv0i/NX6Njo1tJjJjJM8zs7OztJNJNJNhNhNJMDAwMDAwMDAwMDIkUps2bllBgYGBgYGlllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllVLLLLLLLLLLLLLLLLz/8VBAGv/8AQqY2spd1lIPFlOxNoutL/+x/v7dae+rvVv/7H/t561xxOL1/b/+x/168661rVz+//9z/r7da641d2MxfgfCOTHDi5u8liX/1Q4fW92uVumSt1gJusfyw65n8vhrmfy/lr1n8v5S1zD+Xw/lr1zH8o4dcw+Hw+EvHOUjGfPE7Z9exG0hV6vc9TsbKpWZZQaVzagZ5VAxsGJSqBpQYGlU4MDIgYGNy4uDAwMDDqClODUCQMDRQHt1aWm+rTEeimQTzzzqnn2T7Oaf5fLm+XGrgP/xUEAOn/wBAvUtZN1Ah0Ii0Ij0Ihc/xc59d+O/j+P3+OL1d6XLf9ri330u5uasQLcWJZiGGAVKwpUooAYAwDMUZScHIYFAh8NtjPohHx8GDvvCMnwYZ/eEH+DB33IBiF8hioXsrSJcojW6yIECaSBXOQOA//FQQA+//AEOVSlWGjMNCbBA6F1/Hx/X791vn9vv+NX1VcZC3ytLWjVLn+Q2vK+tw6AmcdUAAUOA2cnZ5+zt5Mcs/LQM+VmzfW+N5XP2NWWAwaNGlgjCETbNu3yngFXx8emahEZXRDYAAACh4eHrgAABUYeHp24DAAq0P4D/8VBAGF/8AQqZsswy5swx5vaUWsPX/1/54X1rWrv9v/7f/lpriXriv2/8f6cEEOrB0fX5h5e0jgwbHvg7+orswvQv2pRAyTkiii+RCIvkRCKL5fICIvl8gBxiL5fLKCHEovl8soCOJQ5eJIAHyiB1fKaLt20mZZnxcTyALxC8REq9cpU0M8hESahm9297t+8e7fdr17x4/5XB/LZsuDZF/O9AlrANevXsIrhEi0HuG7wp/NFVx4+nCtMKL7tvoSVu8P/xUEABn/wBGIG0cA==";
++    private static final String FMP4 = "AAAAHGZ0eXBpc281AAACAGlzbzVpc282bXA0MQAAArxtb292AAAAbG12aGQAAAAAAAAAAAAAAAAAAKxEAAAAAAABAAABAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAABv3RyYWsAAABcdGtoZAAAAAMAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAQEAAAAAAQAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAVttZGlhAAAAIG1kaGQAAAAAAAAAAAAAAAAAAKxEAAAAAFXEAAAAAAAtaGRscgAAAAAAAAAAc291bgAAAAAAAAAAAAAAAFNvdW5kSGFuZGxlcgAAAAEGbWluZgAAABBzbWhkAAAAAAAAAAAAAAAkZGluZgAAABxkcmVmAAAAAAAAAAEAAAAMdXJsIAAAAAEAAADKc3RibAAAAH5zdHNkAAAAAAAAAAEAAABubXA0YQAAAAAAAAABAAAAAAAAAAAAAQAQAAAAAKxEAAAAAAA2ZXNkcwAAAAADgICAJQABAASAgIAXQBUAAAAAALuAAAC7gAWAgIAFEghW5QAGgICAAQIAAAAUYnRydAAAAAAAALuAAAC7gAAAABBzdHRzAAAAAAAAAAAAAAAQc3RzYwAAAAAAAAAAAAAAFHN0c3oAAAAAAAAAAAAAAAAAAAAQc3RjbwAAAAAAAAAAAAAAKG12ZXgAAAAgdHJleAAAAAAAAAABAAAAAQAAAAAAAAAAAAAAAAAAAGF1ZHRhAAAAWW1ldGEAAAAAAAAAIWhkbHIAAAAAAAAAAG1kaXJhcHBsAAAAAAAAAAAAAAAALGlsc3QAAAAkqXRvbwAAABxkYXRhAAAAAQAAAABMYXZmNjMuMS4xMDAAAACUbW9vZgAAABBtZmhkAAAAAAAAAAEAAAB8dHJhZgAAABx0ZmhkAAIAOAAAAAEAAAQAAAAA1gIAAAAAAAAUdGZkdAEAAAAAAAAAAAAAAAAAAER0cnVuAAADAQAAAAYAAACcAAAEAAAAANYAAAQAAAAA0AAABAAAAABtAAAEAAAAAHYAAAQAAAAAuwAAAToAAAAFAAADUW1kYXTcAExhdmM2My4xLjEwMAACRKpbKIxUnon58cc/fuqr17fUl7pxeSprJCRIQ8w2NsVMlGFPJRhYNBUyymWUzCtOVfOX3nzfEkR5OP5M2y2vWGtSL9IvzV+jY6NbSYyYyTPM7Ozs7STSTSTYTYTSTAwMDAwMDAwMDAyJFKbNm5ZQYGBgYGBpZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZVSyyyyyyyyyyyyyyy8AQqY2spd1lIPFlOxNoutL/+x/v7dae+rvVv/7H/t561xxOL1/b/+x/168661rVz+//9z/r7da641d2MxfgfCOTHDi5u8liX/1Q4fW92uVumSt1gJusfyw65n8vhrmfy/lr1n8v5S1zD+Xw/lr1zH8o4dcw+Hw+EvHOUjGfPE7Z9exG0hV6vc9TsbKpWZZQaVzagZ5VAxsGJSqBpQYGlU4MDIgYGNy4uDAwMDDqClODUCQMDRQHt1aWm+rTEeimQTzzzqnn2T7Oaf5fLm+XGrgAEC9S1k3UCHQiLQiPQiFz/Fzn1347+P4/f44vV3pct/2uLffS7m5qxAtxYlmIYYBUrClSigBgDAMxRlJwchgUCHw22M+iEfHwYO+8IyfBhn94Qf4MHfcgGIXyGKheytIlyiNbrIgQJpIFc5A4ABDlUpVhozDQmwQOhdfx8f1+/db5/b7/jV9VXGQt8rS1o1S5/kNryvrcOgJnHVAAFDgNnJ2efs7eTHLPy0DPlZs31vjeVz9jVlgMGjRpYIwhE2zbt8p4BV8fHpmoRGV0Q2AAAAoeHh64AAAVGHh6duAwAKtD+AAQqZsswy5swx5vaUWsPX/1/54X1rWrv9v/7f/lpriXriv2/8f6cEEOrB0fX5h5e0jgwbHvg7+orswvQv2pRAyTkiii+RCIvkRCKL5fICIvl8gBxiL5fLKCHEovl8soCOJQ5eJIAHyiB1fKaLt20mZZnxcTyALxC8REq9cpU0M8hESahm9297t+8e7fdr17x4/5XB/LZsuDZF/O9AlrANevXsIrhEi0HuG7wp/NFVx4+nCtMKL7tvoSVu8AEYgbRwAAAAQ21mcmEAAAArdGZyYQEAAAAAAAABAAAAAAAAAAEAAAAAAAAAAAAAAAAAAALYAQEBAAAAEG1mcm8AAAAAAAAAQw==";
++
++    private AacTestFixtures() {
++    }
++
++    static byte[] adts() {
++        return Base64.getDecoder().decode(ADTS);
++    }
++
++    static byte[] fragmentedMp4() {
++        return Base64.getDecoder().decode(FMP4);
++    }
++}
+diff --git a/src/test/java/gg/moonflower/etched/api/util/AudioContentSnifferTest.java b/src/test/java/gg/moonflower/etched/api/util/AudioContentSnifferTest.java
+new file mode 100644
+index 0000000..db0d3cf
+--- /dev/null
++++ b/src/test/java/gg/moonflower/etched/api/util/AudioContentSnifferTest.java
+@@ -0,0 +1,47 @@
++package gg.moonflower.etched.api.util;
++
++import org.junit.jupiter.api.Test;
++
++import java.io.ByteArrayInputStream;
++import java.io.IOException;
++import java.io.InputStream;
++
++import static org.junit.jupiter.api.Assertions.assertArrayEquals;
++import static org.junit.jupiter.api.Assertions.assertFalse;
++import static org.junit.jupiter.api.Assertions.assertThrows;
++import static org.junit.jupiter.api.Assertions.assertTrue;
++
++class AudioContentSnifferTest {
++
++    @Test
++    void recognizesCurrentAudioFormats() {
++        assertTrue(AudioContentSniffer.isSupportedAudio(new byte[]{'O', 'g', 'g', 'S'}));
++        assertTrue(AudioContentSniffer.isSupportedAudio(new byte[]{'R', 'I', 'F', 'F', 0, 0, 0, 0, 'W', 'A', 'V', 'E'}));
++        assertTrue(AudioContentSniffer.isSupportedAudio(new byte[]{(byte) 0xFF, (byte) 0xF1, 0x50, (byte) 0x80, 0x01, 0x1F, (byte) 0xFC}));
++        assertTrue(AudioContentSniffer.isSupportedAudio(new byte[]{0, 0, 0, 24, 'f', 't', 'y', 'p'}));
++        assertTrue(AudioContentSniffer.isSupportedAudio(new byte[]{'I', 'D', '3'}));
++        assertTrue(AudioContentSniffer.isSupportedAudio(new byte[]{(byte) 0xFF, (byte) 0xFB, (byte) 0x90, 0x00}));
++    }
++
++    @Test
++    void rejectsExecutablesScriptsAndRandomData() {
++        assertFalse(AudioContentSniffer.isSupportedAudio(new byte[]{'M', 'Z', 0, 0}));
++        assertFalse(AudioContentSniffer.isSupportedAudio("@echo off\r\ncalc.exe".getBytes()));
++        assertFalse(AudioContentSniffer.isSupportedAudio(new byte[]{1, 2, 3, 4}));
++    }
++
++    @Test
++    void preservesTheStreamAfterInspection() throws IOException {
++        byte[] audio = new byte[]{'I', 'D', '3', 4, 5, 6};
++        try (InputStream input = AudioContentSniffer.requireSupported(new ByteArrayInputStream(audio))) {
++            assertArrayEquals(audio, input.readAllBytes());
++        }
++    }
++
++    @Test
++    void closesAndRejectsUnsupportedContent() {
++        assertThrows(IOException.class, () -> AudioContentSniffer.requireSupported(
++                new ByteArrayInputStream(new byte[]{'M', 'Z', 0, 0})
++        ));
++    }
++}
+diff --git a/src/test/java/gg/moonflower/etched/api/util/FragmentedMp4ReaderTest.java b/src/test/java/gg/moonflower/etched/api/util/FragmentedMp4ReaderTest.java
+new file mode 100644
+index 0000000..da79fda
+--- /dev/null
++++ b/src/test/java/gg/moonflower/etched/api/util/FragmentedMp4ReaderTest.java
+@@ -0,0 +1,47 @@
++package gg.moonflower.etched.api.util;
++
++import org.junit.jupiter.api.Test;
++
++import java.io.ByteArrayInputStream;
++import java.io.IOException;
++import java.util.Arrays;
++
++import static org.junit.jupiter.api.Assertions.assertFalse;
++import static org.junit.jupiter.api.Assertions.assertThrows;
++import static org.junit.jupiter.api.Assertions.assertTrue;
++
++class FragmentedMp4ReaderTest {
++
++    @Test
++    void readsAacFramesFromFragmentedMp4() throws Exception {
++        byte[] data = AacTestFixtures.fragmentedMp4();
++        assertTrue(FragmentedMp4Reader.isMp4(data));
++
++        FragmentedMp4Reader reader = new FragmentedMp4Reader(new ByteArrayInputStream(data));
++        assertTrue(reader.getDecoderSpecificInfo().length > 0);
++
++        int frameCount = 0;
++        while (reader.nextFrame() != null) {
++            frameCount++;
++        }
++        assertTrue(frameCount > 1);
++    }
++
++    @Test
++    void rejectsTruncatedMediaData() throws Exception {
++        byte[] data = AacTestFixtures.fragmentedMp4();
++        FragmentedMp4Reader reader = new FragmentedMp4Reader(new ByteArrayInputStream(Arrays.copyOf(data, data.length - 300)));
++
++        assertThrows(IOException.class, () -> {
++            while (reader.nextFrame() != null) {
++                // Consume all declared frames.
++            }
++        });
++    }
++
++    @Test
++    void rejectsNonMp4Data() {
++        assertFalse(FragmentedMp4Reader.isMp4(new byte[]{'M', 'Z', 0, 0}));
++        assertThrows(IOException.class, () -> new FragmentedMp4Reader(new ByteArrayInputStream(new byte[]{0, 0, 0, 8, 'f', 'r', 'e', 'e'})));
++    }
++}
+diff --git a/src/test/java/gg/moonflower/etched/api/util/M3uParserTest.java b/src/test/java/gg/moonflower/etched/api/util/M3uParserTest.java
+new file mode 100644
+index 0000000..9e0a7f9
+--- /dev/null
++++ b/src/test/java/gg/moonflower/etched/api/util/M3uParserTest.java
+@@ -0,0 +1,48 @@
++package gg.moonflower.etched.api.util;
++
++import org.junit.jupiter.api.Test;
++
++import java.io.ByteArrayInputStream;
++import java.io.IOException;
++import java.net.URI;
++import java.nio.charset.StandardCharsets;
++import java.util.List;
++
++import static org.junit.jupiter.api.Assertions.assertEquals;
++import static org.junit.jupiter.api.Assertions.assertThrows;
++
++class M3uParserTest {
++
++    @Test
++    void resolvesRelativeFmp4Segments() throws Exception {
++        String playlist = """
++                #EXTM3U
++                #EXT-X-VERSION:7
++                #EXT-X-MAP:BYTERANGE="720@0",URI="init.mp4"
++                #EXTINF:2.0,
++                segment-1.m4s
++                #EXTINF:2.0,
++                ../segment-2.m4s
++                """;
++
++        List<String> urls = M3uParser.parse(
++                new ByteArrayInputStream(playlist.getBytes(StandardCharsets.UTF_8)),
++                URI.create("https://audio.example.test/live/playlist.m3u8")
++        ).stream().map(Object::toString).toList();
++
++        assertEquals(List.of(
++                "https://audio.example.test/live/init.mp4",
++                "https://audio.example.test/live/segment-1.m4s",
++                "https://audio.example.test/segment-2.m4s"
++        ), urls);
++    }
++
++    @Test
++    void rejectsUnsupportedPlaylistVersions() {
++        String playlist = "#EXTM3U\n#EXT-X-VERSION:8\n#EXTINF:2.0,\nsegment.m4s\n";
++        assertThrows(IOException.class, () -> M3uParser.parse(
++                new ByteArrayInputStream(playlist.getBytes(StandardCharsets.UTF_8)),
++                URI.create("https://audio.example.test/playlist.m3u8")
++        ));
++    }
++}
+diff --git a/src/test/java/gg/moonflower/etched/api/util/SafeHttpConnectionTest.java b/src/test/java/gg/moonflower/etched/api/util/SafeHttpConnectionTest.java
+new file mode 100644
+index 0000000..800c280
+--- /dev/null
++++ b/src/test/java/gg/moonflower/etched/api/util/SafeHttpConnectionTest.java
+@@ -0,0 +1,87 @@
++package gg.moonflower.etched.api.util;
++
++import com.sun.net.httpserver.HttpServer;
++import org.junit.jupiter.api.Test;
++
++import java.io.IOException;
++import java.net.InetAddress;
++import java.net.InetSocketAddress;
++import java.net.Proxy;
++import java.net.URI;
++import java.util.Map;
++import java.util.concurrent.atomic.AtomicInteger;
++
++import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
++import static org.junit.jupiter.api.Assertions.assertEquals;
++import static org.junit.jupiter.api.Assertions.assertThrows;
++
++class SafeHttpConnectionTest {
++
++    @Test
++    void acceptsPublicHttpAddresses() {
++        assertDoesNotThrow(() -> SafeHttpConnection.validatePublicHttpUrl(
++                URI.create("https://8.8.8.8/radio.mp3").toURL()));
++    }
++
++    @Test
++    void rejectsLocalAndPrivateAddresses() {
++        for (String value : new String[]{
++                "http://127.0.0.1/audio",
++                "http://10.0.0.1/audio",
++                "http://172.16.0.1/audio",
++                "http://192.168.1.1/audio",
++                "http://169.254.1.1/audio",
++                "http://100.64.0.1/audio",
++                "http://[::1]/audio",
++                "http://[fc00::1]/audio"
++        }) {
++            assertThrows(IOException.class, () -> SafeHttpConnection.validatePublicHttpUrl(
++                    URI.create(value).toURL()), value);
++        }
++    }
++
++    @Test
++    void rejectsNonHttpProtocols() {
++        assertThrows(IOException.class, () -> SafeHttpConnection.validatePublicHttpUrl(
++                URI.create("file:///tmp/audio.mp3").toURL()));
++    }
++
++    @Test
++    void rejectsRedirectsToPrivateAddresses() throws Exception {
++        HttpServer proxyServer = redirectingProxy("http://127.0.0.1/audio", new AtomicInteger());
++        try {
++            Proxy proxy = new Proxy(Proxy.Type.HTTP, proxyServer.getAddress());
++            assertThrows(IOException.class, () -> SafeHttpConnection.open(
++                    URI.create("http://8.8.8.8/radio").toURL(), proxy, "GET", Map.of(), 1_000, 1_000));
++        } finally {
++            proxyServer.stop(0);
++        }
++    }
++
++    @Test
++    void rejectsRedirectLoopsAfterTheConfiguredLimit() throws Exception {
++        AtomicInteger requests = new AtomicInteger();
++        HttpServer proxyServer = redirectingProxy("/loop", requests);
++        try {
++            Proxy proxy = new Proxy(Proxy.Type.HTTP, proxyServer.getAddress());
++            IOException exception = assertThrows(IOException.class, () -> SafeHttpConnection.open(
++                    URI.create("http://8.8.8.8/loop").toURL(), proxy, "GET", Map.of(), 1_000, 1_000));
++            assertEquals("Too many HTTP redirects", exception.getMessage());
++            assertEquals(6, requests.get());
++        } finally {
++            proxyServer.stop(0);
++        }
++    }
++
++    private static HttpServer redirectingProxy(String location, AtomicInteger requests) throws IOException {
++        HttpServer server = HttpServer.create(new InetSocketAddress(InetAddress.getLoopbackAddress(), 0), 0);
++        server.createContext("/", exchange -> {
++            requests.incrementAndGet();
++            exchange.getResponseHeaders().add("Location", location);
++            exchange.sendResponseHeaders(302, -1);
++            exchange.close();
++        });
++        server.start();
++        return server;
++    }
++}
+diff --git a/src/test/java/gg/moonflower/etched/common/sound/download/SoundCloudUrlTest.java b/src/test/java/gg/moonflower/etched/common/sound/download/SoundCloudUrlTest.java
+new file mode 100644
+index 0000000..31f5289
+--- /dev/null
++++ b/src/test/java/gg/moonflower/etched/common/sound/download/SoundCloudUrlTest.java
+@@ -0,0 +1,17 @@
++package gg.moonflower.etched.common.sound.download;
++
++import org.junit.jupiter.api.Test;
++
++import static org.junit.jupiter.api.Assertions.assertFalse;
++import static org.junit.jupiter.api.Assertions.assertTrue;
++
++class SoundCloudUrlTest {
++
++    @Test
++    void recognizesOnlySoundCloudHosts() {
++        assertTrue(SoundCloudUrl.isValid("https://soundcloud.com/artist/track"));
++        assertTrue(SoundCloudUrl.isValid("https://m.soundcloud.com/artist/track"));
++        assertFalse(SoundCloudUrl.isValid("https://fakesoundcloud.com/artist/track"));
++        assertFalse(SoundCloudUrl.isValid("https://soundcloud.com.example.org/artist/track"));
++    }
++}

@@ -1,0 +1,14 @@
+{
+  "name": "Swamp",
+  "icon": "minecraft:slime_ball",
+  "category": "accords:l_places",
+  "sortnum": 48,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Slow water, strange lights.$(li)Slimes come out at night, most at full moon.$(li)Good clay and lily pads.$(li)A hut on stilts means a witch.",
+      "title": "Swamp"
+    }
+  ],
+  "advancement": "accords:book/l_places_swamp"
+}

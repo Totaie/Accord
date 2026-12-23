@@ -1,0 +1,14 @@
+{
+  "name": "A mansion",
+  "icon": "minecraft:totem_of_undying",
+  "category": "accords:l_places",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Far too many rooms, and none of them friendly.$(li)Evokers drop Totems of Undying.$(li)Knock on walls: some rooms have no door.$(li)Bring a friend and torches.",
+      "title": "A mansion"
+    }
+  ],
+  "advancement": "accords:book/l_places_mansion"
+}

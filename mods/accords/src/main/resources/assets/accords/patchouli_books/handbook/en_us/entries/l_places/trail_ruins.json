@@ -1,0 +1,14 @@
+{
+  "name": "Buried ruins",
+  "icon": "minecraft:brush",
+  "category": "accords:l_places",
+  "sortnum": 15,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Most of it is still under your feet.$(li)Brush the suspicious gravel gently.$(li)Collect pottery sherds and armour trims.",
+      "title": "Buried ruins"
+    }
+  ],
+  "advancement": "accords:book/l_places_trail_ruins"
+}

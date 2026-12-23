@@ -1,0 +1,14 @@
+{
+  "name": "Andesite Alloy",
+  "icon": "create:andesite_alloy",
+  "category": "accords:c_andesite",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Everything starts with $(l)Andesite Alloy$(): andesite + an iron (or zinc) nugget, in a 2x2 grid.$(br2)Apply it to a stripped log to make $(l)Andesite Casing$().$(br2)Zinc ore is new to this pack's world: you will want lots of it soon.",
+      "title": "Andesite Alloy"
+    }
+  ],
+  "advancement": "accords:book/c_andesite_alloy"
+}

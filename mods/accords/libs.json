@@ -1,0 +1,78 @@
+[
+ {
+  "file": "Patchouli-1.21.1-93-NEOFORGE.jar",
+  "sha1": "5413bb9b8fc35ebe46b06b48bf9afafbd8471140",
+  "url": "https://cdn.modrinth.com/data/nU0bVIaL/versions/BIogJv2D/Patchouli-1.21.1-93-NEOFORGE.jar"
+ },
+ {
+  "file": "cc-tweaked-1.21.1-forge-1.122.0.jar",
+  "sha1": "19fcf36b45d5927c8e5785bbf08c8a58fac4ee6a",
+  "url": "https://cdn.modrinth.com/data/gu7yAYhd/versions/2jhB1Ii4/cc-tweaked-1.21.1-forge-1.122.0.jar"
+ },
+ {
+  "file": "chunksmith-5.1.8+1.21.1-neoforge.jar",
+  "sha1": "6354ae9169c907298c5869290d4068e22ef78709",
+  "url": "https://cdn.modrinth.com/data/4BeAEBIb/versions/He1EeNLS/chunksmith-5.1.8%2B1.21.1-neoforge.jar"
+ },
+ {
+  "file": "cosmonautics-26.12.310.jar",
+  "sha1": "859c70dd421563fbb894d405f559115da84448f4",
+  "url": "https://cdn.modrinth.com/data/micg1iTH/versions/ra9FEsE4/cosmonautics-26.12.310.jar",
+  "drop": "META-INF/services/com.sun.source.util.Plugin"
+ },
+ {
+  "file": "create-1.21.1-6.0.10.jar",
+  "sha1": "0e97e49837bed766e6f28a4c95b04885d6acc353",
+  "url": "https://cdn.modrinth.com/data/LNytGWDc/versions/UjX6dr61/create-1.21.1-6.0.10.jar"
+ },
+ {
+  "file": "heracles-neoforge-1.21.1-2.0.3.jar",
+  "sha1": "43d0b1c4530fd0fc12addbce9892a8f85ebc3b7e",
+  "url": "https://cdn.modrinth.com/data/lo90fZoB/versions/DYaRmc9w/heracles-neoforge-1.21.1-2.0.3.jar"
+ },
+ {
+  "file": "open-parties-and-claims-neoforge-1.21.1-0.33.0.jar",
+  "sha1": "6075cf36ac8d70bd1fd870e0eb9ac84685388df7",
+  "url": "https://cdn.modrinth.com/data/gF3BGWvG/versions/yWmXD7GW/open-parties-and-claims-neoforge-1.21.1-0.33.0.jar"
+ },
+ {
+  "file": "ponder.jar",
+  "sha1": "b10a04f40b9d6d33c346fb38df33f10f7e51b713",
+  "inside": "create-1.21.1-6.0.10.jar"
+ },
+ {
+  "file": "reactivemusic-neoforge-1.3.5+1.21.1.jar",
+  "sha1": "97626925107054b11c658f9cc59e17f60fda6f4a",
+  "url": "https://cdn.modrinth.com/data/Bqnfeesx/versions/bqvWqBAp/reactivemusic-neoforge-1.3.5%2B1.21.1.jar"
+ },
+ {
+  "file": "sable-companion-common-1.21.1-1.6.0.jar",
+  "sha1": "370be7db705926176e05c0215ed676150c45daae",
+  "inside": "sable-neoforge-1.21.1-2.0.7.jar"
+ },
+ {
+  "file": "sable-neoforge-1.21.1-2.0.7.jar",
+  "sha1": "862dac46490b223a6fa1b3034a4689161a02a44c",
+  "url": "https://cdn.modrinth.com/data/T9PomCSv/versions/vmXpTRHT/sable-neoforge-1.21.1-2.0.7.jar"
+ },
+ {
+  "file": "simulated-1.3.3.jar",
+  "sha1": "ba8b22d1a923a2638b246dd8ab52a21a0cb85b7a",
+  "inside": "create-aeronautics-bundled-1.21.1-1.3.3.jar"
+ },
+ {
+  "file": "veil-neoforge-1.21.1-4.6.0.jar",
+  "sha1": "c5e0f33f0e49d3838331b12cbbee167474fddca8",
+  "url": "https://cdn.modrinth.com/data/3KUWeVhG/versions/MI5M3dWo/veil-neoforge-1.21.1-4.6.0.jar"
+ },
+ {
+  "file": "voicechat-neoforge-1.21.1-2.6.28.jar",
+  "sha1": "b2c7af178ff79546e4f4eb6aab2883189c4c99be",
+  "url": "https://cdn.modrinth.com/data/9eGKb6K1/versions/1xbK8gcD/voicechat-neoforge-1.21.1-2.6.28.jar"
+ },
+ {
+  "file": "xaerominimap-neoforge-1.21.1-26.6.0.jar",
+  "sha1": "551e8e2aa3498b506cc949a74606cdc0380e5e00",
+  "url": "https://cdn.modrinth.com/data/1bokaNcj/versions/irjR7dHk/xaerominimap-neoforge-1.21.1-26.6.0.jar"
+ }
+]

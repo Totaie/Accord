@@ -1,0 +1,22 @@
+{
+  "name": "Schematics",
+  "icon": "create:schematic_table",
+  "category": "accords:k_build",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Create can save a build and rebuild it. Draw a box with $(l)Schematic and Quill$() to save, load it in a $(l)Schematic Table$(), then a $(l)Schematicannon$() places it from a chest of materials.",
+      "title": "Schematics"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Pattern Schematics repeat a pattern over an area: walls, roads, fields."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Share designs: schematic files can be passed between friends, so a good house design can become a whole street.$(br2)The Schematicannon uses real blocks and gunpowder - nothing is free."
+    }
+  ],
+  "advancement": "accords:book/k_build_schematics"
+}

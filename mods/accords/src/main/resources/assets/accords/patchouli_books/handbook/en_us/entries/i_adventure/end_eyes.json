@@ -1,0 +1,34 @@
+{
+  "name": "Opening the End",
+  "icon": "minecraft:end_portal_frame",
+  "category": "accords:i_adventure",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Ordinary Eyes of Ender do nothing here (End Remastered). The portal needs $(l)12 different special eyes$(), one per frame, and each eye can be thrown to find the stronghold (it may break).$(li)Old: desert pyramids$(li)Lost: mineshafts",
+      "title": "Opening the End"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)Rogue: jungle temples"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)Cold: igloos"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)Nether: fortresses$(li)Cursed: bastion treasure$(li)Corrupted: pillager outposts$(li)Black: buried treasure$(li)Guardian: elder guardians$(li)Magical: evokers$(li)Wither: the Wither"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Crafted: Witch (witch pupil), Undead, Exotic (coral and a conduit). Traded: Evil (cleric). "
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Found by enchanting: Cryptic."
+    }
+  ],
+  "advancement": "accords:book/i_adventure_end_eyes"
+}

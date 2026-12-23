@@ -1,0 +1,14 @@
+{
+  "name": "Lush cave",
+  "icon": "minecraft:glow_berries",
+  "category": "accords:l_places",
+  "sortnum": 57,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "A garden nobody planted.$(li)Glow berries are food and light.$(li)Clay and moss by the shovelful.$(li)Axolotls live in the pools.",
+      "title": "Lush cave"
+    }
+  ],
+  "advancement": "accords:book/l_places_lush_cave"
+}

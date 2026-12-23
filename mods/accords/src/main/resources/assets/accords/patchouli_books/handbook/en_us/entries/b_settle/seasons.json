@@ -1,0 +1,26 @@
+{
+  "name": "Seasons",
+  "icon": "minecraft:wheat",
+  "category": "accords:b_settle",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Serene Seasons: each sub-season lasts 5 days, so a year is 60. The world starts in early spring.$(li)A crop's tooltip lists its seasons. Out of season it grows slowly, but it still grows.$(li)Crops underground (below Y 48) ignore the seasons.",
+      "title": "Seasons"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)Summer days are longer and winter days shorter."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Craft a Calendar to keep track. "
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Seasons change the weather too: thunderstorms in summer, long rain fronts in autumn."
+    }
+  ],
+  "advancement": "accords:book/b_settle_seasons"
+}

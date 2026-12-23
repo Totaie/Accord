@@ -1,0 +1,18 @@
+{
+  "name": "Food That Fights For You",
+  "icon": "farmersdelight:cutting_board",
+  "category": "accords:b_settle",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Farmer's Delight is the kitchen: a $(l)Cutting Board$(), knives, a $(l)Cooking Pot$() on a $(l)Stove$() (or campfire) and a $(l)Skillet$().$(li)$(l)Comfort$(): you regenerate health even when hungry.$(li)$(l)Nourishment$(): your hunger bar stops dropping.",
+      "title": "Food That Fights For You"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Add-ons: Miner's Delight (cave food, Copper Pot), My Nether's Delight (Nether Stove, Bullet Pepper), End's Delight (dragon and shulker food) and Create: Factory (jams, waffles, candied apples).$(br2)Later, Slice & Dice and Central Kitchen let Create machines do the cooking."
+    }
+  ],
+  "advancement": "accords:book/b_settle_food"
+}

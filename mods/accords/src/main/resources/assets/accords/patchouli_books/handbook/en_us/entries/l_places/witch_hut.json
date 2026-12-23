@@ -1,0 +1,14 @@
+{
+  "name": "A witch's hut",
+  "icon": "minecraft:cauldron",
+  "category": "accords:l_places",
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Something is bubbling, and it isn't soup.$(li)Witches drop redstone, glowstone and bottles.$(li)Milk clears any potion they throw.",
+      "title": "A witch's hut"
+    }
+  ],
+  "advancement": "accords:book/l_places_witch_hut"
+}

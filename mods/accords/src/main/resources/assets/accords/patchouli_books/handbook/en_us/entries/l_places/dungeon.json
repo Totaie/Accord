@@ -1,0 +1,14 @@
+{
+  "name": "A dungeon",
+  "icon": "minecraft:spawner",
+  "category": "accords:l_places",
+  "sortnum": 10,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Monsters keep coming until you deal with the spawner.$(li)Torches around the spawner calm it down.$(li)Or keep it: spawners make good XP farms.$(li)Your loot is yours alone.",
+      "title": "A dungeon"
+    }
+  ],
+  "advancement": "accords:book/l_places_dungeon"
+}

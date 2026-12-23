@@ -1,0 +1,14 @@
+{
+  "name": "End city",
+  "icon": "minecraft:shulker_shell",
+  "category": "accords:l_places",
+  "sortnum": 37,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Purple towers and floating locksmiths.$(li)Shulker shells make chests you can carry.$(li)Shulker hits lift you: keep a water bucket ready.",
+      "title": "End city"
+    }
+  ],
+  "advancement": "accords:book/l_places_end_city"
+}

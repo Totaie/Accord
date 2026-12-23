@@ -1,0 +1,14 @@
+{
+  "name": "A broken portal",
+  "icon": "minecraft:crying_obsidian",
+  "category": "accords:l_places",
+  "sortnum": 14,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Someone never came back through it.$(li)Finish the frame with obsidian and light it: your way into the Nether.$(li)Crying obsidian doesn't count for the frame.$(li)The gold is yours to take.",
+      "title": "A broken portal"
+    }
+  ],
+  "advancement": "accords:book/l_places_ruined_portal"
+}

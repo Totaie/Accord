@@ -1,0 +1,1141 @@
+{
+ "notes": [
+  {
+   "id": "welcome",
+   "trigger": "login:1",
+   "title": "Take your time",
+   "text": "There's no rush and no wrong way to play. When you reach somewhere interesting, a small card like this says what you can do there. {key} opens the journal that keeps them.",
+   "icon": "minecraft:writable_book",
+   "entry": "a_start_what",
+   "priority": false
+  },
+  {
+   "id": "treechop",
+   "trigger": "item:#minecraft:logs",
+   "title": "Chop chop",
+   "text": "Trees come down a piece at a time: keep swinging at the base and the whole tree follows.",
+   "icon": "minecraft:iron_axe",
+   "entry": "a_start_first_day",
+   "priority": false
+  },
+  {
+   "id": "recipes",
+   "trigger": "played:5",
+   "title": "How do I make that?",
+   "text": "Open your inventory, hover any item and press R for its recipe or U for what it's used in. The search box under the item list finds anything.",
+   "icon": "minecraft:crafting_table",
+   "entry": "a_start_tools",
+   "priority": false
+  },
+  {
+   "id": "voice",
+   "trigger": "played:14",
+   "title": "Say hi",
+   "text": "Hold V to talk to players nearby. J opens voice groups: a private channel for you and your friends, wherever they are.",
+   "icon": "simpleradio:walkie_talkie",
+   "entry": "a_start_tools",
+   "priority": false
+  },
+  {
+   "id": "veinminer",
+   "trigger": "item:minecraft:coal|#c:raw_materials",
+   "title": "Whole veins",
+   "text": "Mine one ore with a pickaxe and the rest of the vein comes with it. It costs a little extra hunger.",
+   "icon": "minecraft:iron_pickaxe",
+   "entry": "a_start_first_day",
+   "priority": false
+  },
+  {
+   "id": "night",
+   "trigger": "night",
+   "title": "Night falls",
+   "text": "Mobs come out. Sleep in a bed, or in a Sleeping Bag (3 wool in a column) anywhere, to skip the night. Or light the place up and keep working.",
+   "icon": "comforts:sleeping_bag_white",
+   "entry": "b_settle_sleep",
+   "priority": false
+  },
+  {
+   "id": "death",
+   "trigger": "death",
+   "title": "Not the end",
+   "text": "A gravestone kept your things where you fell, and only you can open it. Your minimap marks the spot.",
+   "icon": "gravestone:gravestone",
+   "entry": "a_start_first_day",
+   "priority": true
+  },
+  {
+   "id": "claim",
+   "trigger": "place:minecraft:white_bed|minecraft:orange_bed|minecraft:magenta_bed|minecraft:light_blue_bed|minecraft:yellow_bed|minecraft:lime_bed|minecraft:pink_bed|minecraft:gray_bed|minecraft:light_gray_bed|minecraft:cyan_bed|minecraft:purple_bed|minecraft:blue_bed|minecraft:brown_bed|minecraft:green_bed|minecraft:red_bed|minecraft:black_bed",
+   "title": "Make it yours",
+   "text": "Claim your land from the world map (M, right-click a chunk). Blocks, chests and animals in your claim are safe from everyone else.",
+   "icon": "minecraft:white_banner",
+   "entry": "y_rules_land",
+   "priority": false
+  },
+  {
+   "id": "claim_other",
+   "trigger": "claim",
+   "title": "Someone's land",
+   "text": "This chunk belongs to another division. You can look around, but not build or open things here.",
+   "icon": "minecraft:white_banner",
+   "entry": "y_rules_land",
+   "priority": false
+  },
+  {
+   "id": "party",
+   "trigger": "played:75",
+   "title": "Better together",
+   "text": "Start a division with /oparties create and invite friends from the party menu. You share claims, see each other on the map, and pool chunk loaders.",
+   "icon": "supplementaries:flag_white",
+   "entry": "x_politics_divisions",
+   "priority": false
+  },
+  {
+   "id": "peace",
+   "trigger": "played:150",
+   "title": "You're safe here",
+   "text": "Every division starts peaceful: nobody can besiege you unless your party chooses to open to war. Build without looking over your shoulder.",
+   "icon": "minecraft:white_banner",
+   "entry": "x_politics_peace",
+   "priority": false
+  },
+  {
+   "id": "explore",
+   "trigger": "played:35",
+   "title": "The world is big",
+   "text": "Mountains, lakes and strange biomes in every direction. Your map (M) remembers where you've been; drop a waypoint on anything you want to find again.",
+   "icon": "map_atlases:atlas",
+   "entry": "a_start_tools",
+   "priority": false
+  },
+  {
+   "id": "long_haul",
+   "trigger": "played:600",
+   "title": "In it for the long haul",
+   "text": "The Legacy chapter in your quests ({quests}) holds goals worth weeks: every boss, a Moon base, a grand build. Pick them up whenever you like.",
+   "icon": "minecraft:nether_star",
+   "entry": "a_start_paths",
+   "priority": false
+  },
+  {
+   "id": "seasons",
+   "trigger": "item:minecraft:wheat_seeds|farmersdelight:tomato_seeds|farmersdelight:cabbage_seeds|farmersdelight:rice",
+   "title": "Seasons",
+   "text": "Crops grow slowly out of season. A Calendar shows the date, and farms deep underground (below y 48) grow all year.",
+   "icon": "sereneseasons:calendar",
+   "entry": "b_settle_seasons",
+   "priority": false
+  },
+  {
+   "id": "food",
+   "trigger": "place:minecraft:campfire|minecraft:furnace|minecraft:smoker",
+   "title": "Eat well",
+   "text": "Cooked meals give Nourishment (no hunger loss) and Comfort (healing). A Cooking Pot over a campfire or stove is the place to start.",
+   "icon": "farmersdelight:cooking_pot",
+   "entry": "b_settle_food",
+   "priority": false
+  },
+  {
+   "id": "cooking",
+   "trigger": "item:farmersdelight:cooking_pot|farmersdelight:skillet|farmersdelight:cutting_board",
+   "title": "A real kitchen",
+   "text": "The Cutting Board slices, the Skillet fries, the Cooking Pot makes meals. EMI's uses (U) on any crop shows what it can become.",
+   "icon": "farmersdelight:skillet",
+   "entry": "b_settle_food",
+   "priority": false
+  },
+  {
+   "id": "backpack",
+   "trigger": "item:travelersbackpack:standard",
+   "title": "Carry more",
+   "text": "Wear the backpack and press B to open it. It holds two fluid tanks and tools; upgrades add crafting and more.",
+   "icon": "travelersbackpack:standard",
+   "entry": "b_settle_backpack",
+   "priority": false
+  },
+  {
+   "id": "mimic",
+   "trigger": "hurt_by:artifacts:mimic",
+   "title": "That chest bit you",
+   "text": "Mimics hide among loot chests. Beat it for an artifact: they go in your accessory slots and stack nicely.",
+   "icon": "lootr:lootr_chest",
+   "entry": "b_settle_loot",
+   "priority": true
+  },
+  {
+   "id": "ponder",
+   "trigger": "place:create:*",
+   "title": "Watch first",
+   "text": "Hold W over any Create item for an animated how-to. It's the fastest way to learn a machine.",
+   "icon": "create:cogwheel",
+   "entry": "c_andesite_first_machines",
+   "priority": false
+  },
+  {
+   "id": "alloy",
+   "trigger": "item:create:andesite_alloy",
+   "title": "Andesite Alloy",
+   "text": "The base of almost every early Create part: shafts, cogs, casings. Press R on it to see how it's made.",
+   "icon": "create:andesite_alloy",
+   "entry": "c_andesite_alloy",
+   "priority": false
+  },
+  {
+   "id": "stress",
+   "trigger": "place:create:water_wheel|create:large_water_wheel|create:windmill_bearing|create:hand_crank",
+   "title": "Power and stress",
+   "text": "Sources give stress capacity, machines use it. Engineer's Goggles show both; if a network stops, add power or slow it down.",
+   "icon": "create:goggles",
+   "entry": "c_andesite_first_machines",
+   "priority": false
+  },
+  {
+   "id": "balloon",
+   "trigger": "item:aeronautics:white_envelope|aeronautics:adjustable_burner",
+   "title": "Lighter than air",
+   "text": "A burner under an envelope lifts whatever it's part of. Start small and low; the Field Notes page has the first build.",
+   "icon": "aeronautics:white_envelope",
+   "entry": "c_andesite_balloon",
+   "priority": false
+  },
+  {
+   "id": "blaze",
+   "trigger": "item:create:empty_blaze_burner|create:blaze_burner",
+   "title": "Heat",
+   "text": "A Blaze Burner under a Basin heats it, which brass and many mixes need. Catch a blaze in the Nether with the empty burner.",
+   "icon": "create:blaze_burner",
+   "entry": "d_brass_blaze",
+   "priority": false
+  },
+  {
+   "id": "brass",
+   "trigger": "item:create:brass_ingot",
+   "title": "Brass",
+   "text": "Brass opens automation: Mechanical Arms, Deployers, smart logistics and Precision Mechanisms.",
+   "icon": "create:brass_ingot",
+   "entry": "d_brass_brass",
+   "priority": false
+  },
+  {
+   "id": "electricity",
+   "trigger": "item:createaddition:alternator|createaddition:electric_motor|createaddition:copper_wire",
+   "title": "Electricity",
+   "text": "An Alternator turns rotation into power and an Electric Motor turns it back. Wires carry it across your base.",
+   "icon": "createaddition:alternator",
+   "entry": "e_power_electric",
+   "priority": false
+  },
+  {
+   "id": "ore_veins",
+   "trigger": "item:createoreexcavation:vein_finder",
+   "title": "Infinite ore",
+   "text": "Use the Vein Finder on the ground to find a deep vein. A Drilling Machine on top of it mines forever.",
+   "icon": "createoreexcavation:vein_finder",
+   "entry": "e_power_ore",
+   "priority": false
+  },
+  {
+   "id": "chunks",
+   "trigger": "item:create:mechanical_arm|chunkloaders:single_chunk_loader|chunkloaders:basic_chunk_loader",
+   "title": "Keep it running",
+   "text": "Machines stop when nobody's near. A Chunk Loader keeps them going: 25 chunks each, paused after 3 days offline.",
+   "icon": "chunkloaders:basic_chunk_loader",
+   "entry": "e_power_automation",
+   "priority": false
+  },
+  {
+   "id": "oil",
+   "trigger": "item:createdieselgenerators:oil_scanner|tfmg:crude_oil_bucket",
+   "title": "Oil",
+   "text": "Oil runs diesel engines and, refined, makes plastic and fuel. The Oil Scanner shows which chunks have it underground.",
+   "icon": "createdieselgenerators:oil_scanner",
+   "entry": "e_power_oil_early",
+   "priority": false
+  },
+  {
+   "id": "steel",
+   "trigger": "item:tfmg:steel_ingot|alloyed:steel_ingot",
+   "title": "Steel",
+   "text": "Steel is the backbone of heavy industry and the later aircraft. A blast furnace makes it in bulk.",
+   "icon": "tfmg:steel_ingot",
+   "entry": "f_steel_blast",
+   "priority": false
+  },
+  {
+   "id": "cannons",
+   "trigger": "item:createbigcannons:cannon_mount|createbigcannons:cast_iron_cannon_barrel",
+   "title": "Cannons",
+   "text": "Cannons can defend a base or clear a mountain. Claimed land is safe from them except during a siege.",
+   "icon": "createbigcannons:cannon_mount",
+   "entry": "f_steel_cannons",
+   "priority": false
+  },
+  {
+   "id": "aircraft",
+   "trigger": "item:aeronautics:smart_propeller",
+   "title": "Real aircraft",
+   "text": "Propellers push anything you build. Balance the weight around the centre and test over water.",
+   "icon": "aeronautics:smart_propeller",
+   "entry": "g_wings_aircraft",
+   "priority": false
+  },
+  {
+   "id": "jetpack",
+   "trigger": "item:create_jetpack:jetpack",
+   "title": "Jetpack",
+   "text": "Like a backtank, it fills with air when placed and turned by a shaft. Wear it and hover while you build.",
+   "icon": "create_jetpack:jetpack",
+   "entry": "g_wings_personal",
+   "priority": false
+  },
+  {
+   "id": "elytra",
+   "trigger": "item:minecraft:elytra",
+   "title": "Wings",
+   "text": "An elytra glides from any height. Fireworks boost it; a jetpack and an elytra together go a long way.",
+   "icon": "minecraft:elytra",
+   "entry": "g_wings_personal",
+   "priority": false
+  },
+  {
+   "id": "titanium",
+   "trigger": "item:rocketnautics:titanium_ingot",
+   "title": "Titanium",
+   "text": "Titanium is the rocket metal. Your first rocket is a big project: read the Orbit pages before you build.",
+   "icon": "rocketnautics:titanium_ingot",
+   "entry": "h_orbit_titanium",
+   "priority": false
+  },
+  {
+   "id": "space",
+   "trigger": "dim:rocketnautics:deep_space",
+   "title": "Space",
+   "text": "No air and no way down but your rocket. Bring a way to breathe and enough fuel to get home.",
+   "icon": "rocketnautics:rocket_thruster",
+   "entry": "h_orbit_moon",
+   "priority": true
+  },
+  {
+   "id": "moon",
+   "trigger": "dim:rocketnautics:moon",
+   "title": "The Moon",
+   "text": "You made it. Low gravity, new materials, and the first base up here is a legacy goal.",
+   "icon": "rocketnautics:rocket_thruster",
+   "entry": "h_orbit_moon",
+   "priority": true
+  },
+  {
+   "id": "nether",
+   "trigger": "dim:minecraft:the_nether",
+   "title": "The Nether",
+   "text": "Hot and full of castles. Beds explode here; bring fire resistance. Blazes fill your first Blaze Burner.",
+   "icon": "minecraft:netherrack",
+   "entry": "d_brass_nether",
+   "priority": true
+  },
+  {
+   "id": "bosses",
+   "trigger": "hurt_by:cataclysm:ignis|cataclysm:the_harbinger|cataclysm:the_leviathan|cataclysm:maledictus|cataclysm:scylla|cataclysm:ender_guardian|cataclysm:netherite_monstrosity|cataclysm:ancient_remnant|cataclysm:coralssus|mowziesmobs:frostmaw|mowziesmobs:umvuthi|mowziesmobs:naga|mowziesmobs:sculptor|minecraft:warden|minecraft:wither|minecraft:ender_dragon",
+   "title": "Boss fight",
+   "text": "Bosses hit hard, but no hit takes more than half your health at once. Back off, eat, and come back with friends; there's no timer.",
+   "icon": "minecraft:wither_skeleton_skull",
+   "entry": "i_adventure_early",
+   "priority": true
+  },
+  {
+   "id": "wroughtnaut",
+   "trigger": "hurt_by:mowziesmobs:ferrous_wroughtnaut",
+   "title": "Ferrous Wroughtnaut",
+   "text": "Its armour is weak only at the back. Dodge the big swing, then hit it from behind while its axe is stuck.",
+   "icon": "mowziesmobs:wrought_axe",
+   "entry": "i_adventure_early",
+   "priority": true
+  },
+  {
+   "id": "compasses",
+   "trigger": "item:naturescompass:naturescompass|explorerscompass:explorerscompass",
+   "title": "Finding things",
+   "text": "Nature's Compass points to biomes, Explorer's Compass to structures. They show the way; you make the trip.",
+   "icon": "naturescompass:naturescompass",
+   "entry": "i_adventure_finding",
+   "priority": false
+  },
+  {
+   "id": "end_eyes",
+   "trigger": "item:minecraft:ender_eye|endrem:old_eye|endrem:nether_eye|endrem:cursed_eye",
+   "title": "Opening the End",
+   "text": "The End portal needs special eyes here, each from a different dungeon or boss. Field Notes lists where.",
+   "icon": "endrem:old_eye",
+   "entry": "i_adventure_end_eyes",
+   "priority": false
+  },
+  {
+   "id": "otherside",
+   "trigger": "dim:deeperdarker:otherside",
+   "title": "The Otherside",
+   "text": "A whole dimension of sculk. Its temple guards the best loot in the deep dark.",
+   "icon": "deeperdarker:heart_of_the_deep",
+   "entry": "i_adventure_otherside",
+   "priority": true
+  },
+  {
+   "id": "end",
+   "trigger": "dim:minecraft:the_end",
+   "title": "The End",
+   "text": "The dragon waits on the main island, and new structures lie far beyond it.",
+   "icon": "minecraft:end_stone",
+   "entry": "i_adventure_end",
+   "priority": true
+  },
+  {
+   "id": "chisel",
+   "trigger": "item:rechiseled:chisel",
+   "title": "Chisel",
+   "text": "Put blocks in the Chisel to pick from dozens of patterns of the same block. A Mechanical Saw can chisel in bulk.",
+   "icon": "rechiseled:chisel",
+   "entry": "k_build_blocks",
+   "priority": false
+  },
+  {
+   "id": "copycats",
+   "trigger": "item:copycats:copycat_block|copycats:copycat_slab",
+   "title": "Copycats",
+   "text": "Right-click a Copycat with any block and it takes that look: slabs, steps and panels in any material.",
+   "icon": "copycats:copycat_block",
+   "entry": "k_build_blocks",
+   "priority": false
+  },
+  {
+   "id": "furniture",
+   "trigger": "place:another_furniture:*|interiors:*",
+   "title": "Make it home",
+   "text": "Chairs you can sit on, shelves, lamps and tables. Supplementaries adds jars, globes and flags too.",
+   "icon": "another_furniture:oak_chair",
+   "entry": "k_build_decor",
+   "priority": false
+  },
+  {
+   "id": "paintings",
+   "trigger": "item:immersive_paintings:painting|etched:etching_table",
+   "title": "Your own art",
+   "text": "Paint your own pictures with Immersive Paintings, and burn your own music discs at an Etching Table.",
+   "icon": "immersive_paintings:painting",
+   "entry": "k_build_decor",
+   "priority": false
+  },
+  {
+   "id": "schematics",
+   "trigger": "item:create:schematic_table|create:empty_schematic|create:schematic_and_quill",
+   "title": "Schematics",
+   "text": "Save a build with the Schematic and Quill and rebuild it with a Schematicannon. Share good designs with friends.",
+   "icon": "create:schematic_table",
+   "entry": "k_build_schematics",
+   "priority": false
+  },
+  {
+   "id": "trains",
+   "trigger": "item:create:track|create:track_station",
+   "title": "Trains",
+   "text": "There are no teleporters here; rails are how bases connect. Hold W on a Train Station for the whole setup.",
+   "icon": "create:track_station",
+   "entry": "k_build_travel",
+   "priority": false
+  },
+  {
+   "id": "coins",
+   "trigger": "item:numismatics:spur|numismatics:cog",
+   "title": "Money",
+   "text": "Numismatics coins are real money between players. A Vendor block sells for you while you're away.",
+   "icon": "numismatics:spur",
+   "entry": "j_social_money",
+   "priority": false
+  },
+  {
+   "id": "radio",
+   "trigger": "item:simpleradio:walkie_talkie",
+   "title": "Radio",
+   "text": "Walkie-talkies on the same frequency hear each other across the map. Great for a division far apart.",
+   "icon": "simpleradio:walkie_talkie",
+   "entry": "j_social_radio",
+   "priority": false
+  },
+  {
+   "id": "standard",
+   "trigger": "item:accords:siege_standard",
+   "title": "Siege Standard",
+   "text": "This starts a siege, and only between divisions that are both open to war. Read Sieges in Field Notes first.",
+   "icon": "accords:siege_standard",
+   "entry": "x_politics_sieges",
+   "priority": false
+  },
+  {
+   "id": "siege_target",
+   "trigger": "event:siege_target",
+   "title": "You are besieged",
+   "text": "A siege against your division was declared. /accords status shows when and where. Friends can join your side.",
+   "icon": "accords:siege_standard",
+   "entry": "x_politics_sieges",
+   "priority": true
+  },
+  {
+   "id": "village",
+   "trigger": "structure:#minecraft:village",
+   "title": "A village",
+   "text": "Lights on, someone's home.\n- Chests are per player: everyone gets their own loot\n- Trade for emeralds, food and tools\n- Settle next door if you like the company",
+   "icon": "lootr:lootr_chest",
+   "entry": "l_places_village",
+   "priority": false,
+   "place": true
+  },
+  {
+   "id": "tavern",
+   "trigger": "structure:explorify:tavern|nova_structures:tavern_acacia|nova_structures:tavern_birch|nova_structures:tavern_cherry|nova_structures:tavern_dark_oak|nova_structures:tavern_desert|nova_structures:tavern_jungle|nova_structures:tavern_mangrove|nova_structures:tavern_oak|nova_structures:tavern_snowy|nova_structures:tavern_spruce|nova_structures:tavern_swamp",
+   "title": "A tavern",
+   "text": "A roof, a fire and somebody behind the bar.\n- Trade with the innkeeper\n- There's food in the chests\n- Make it a meeting point for your friends",
+   "icon": "minecraft:barrel",
+   "entry": "l_places_tavern",
+   "priority": false,
+   "place": true
+  },
+  {
+   "id": "outpost",
+   "trigger": "structure:minecraft:pillager_outpost|towns_and_towers:pillager_outpost_badlands|towns_and_towers:pillager_outpost_beach|towns_and_towers:pillager_outpost_birch_forest|towns_and_towers:pillager_outpost_desert|towns_and_towers:pillager_outpost_flower_forest|towns_and_towers:pillager_outpost_forest|towns_and_towers:pillager_outpost_grove|towns_and_towers:pillager_outpost_jungle|towns_and_towers:pillager_outpost_meadow|towns_and_towers:pillager_outpost_mushroom_fields|towns_and_towers:pillager_outpost_ocean|towns_and_towers:pillager_outpost_old_growth_taiga|towns_and_towers:pillager_outpost_savanna|towns_and_towers:pillager_outpost_savanna_plateau|towns_and_towers:pillager_outpost_snowy_beach|towns_and_towers:pillager_outpost_snowy_plains|towns_and_towers:pillager_outpost_snowy_slopes|towns_and_towers:pillager_outpost_snowy_taiga|towns_and_towers:pillager_outpost_sparse_jungle|towns_and_towers:pillager_outpost_sunflower_plains|towns_and_towers:pillager_outpost_swamp|towns_and_towers:pillager_outpost_taiga|towns_and_towers:pillager_outpost_wooded_badlands|towns_and_towers:exclusives/pillager_outpost_classic|towns_and_towers:exclusives/pillager_outpost_iberian|towns_and_towers:exclusives/pillager_outpost_mediterranean|towns_and_towers:exclusives/pillager_outpost_nilotic|towns_and_towers:exclusives/pillager_outpost_oriental|towns_and_towers:exclusives/pillager_outpost_rustic|towns_and_towers:exclusives/pillager_outpost_swedish|towns_and_towers:exclusives/pillager_outpost_tudor",
+   "title": "Pillager outpost",
+   "text": "Crossbows, and more of them if you wait.\n- Free the golem or allays from their cages\n- Look for the Corrupted Eye in the tower chest\n- No hurry: mark it and come back in armour",
+   "icon": "minecraft:crossbow",
+   "entry": "l_places_outpost",
+   "priority": false,
+   "place": true
+  },
+  {
+   "id": "mansion",
+   "trigger": "structure:minecraft:mansion|nova_structures:illager_manor",
+   "title": "A mansion",
+   "text": "Far too many rooms, and none of them friendly.\n- Evokers drop Totems of Undying\n- Knock on walls: some rooms have no door\n- Bring a friend and torches",
+   "icon": "minecraft:totem_of_undying",
+   "entry": "l_places_mansion",
+   "priority": false,
+   "place": true
+  },
+  {
+   "id": "witch_hut",
+   "trigger": "structure:minecraft:swamp_hut|betterwitchhuts:witch_hut|betterwitchhuts:witch_circle|terralith:witch_hut|terralith:underground/witch_hut|nova_structures:mangrove_witch_hut",
+   "title": "A witch's hut",
+   "text": "Something is bubbling, and it isn't soup.\n- Witches drop redstone, glowstone and bottles\n- Milk clears any potion they throw",
+   "icon": "minecraft:cauldron",
+   "entry": "l_places_witch_hut",
+   "priority": false,
+   "place": true
+  },
+  {
+   "id": "machines",
+   "trigger": "structure:create_structures_arise:createlosttrainstation|create_structures_arise:minetrain|create_structures_arise:windmill|create_structures_arise:createfluidtank|create_structures_arise:createcushercrane|create_structures_arise:createcontainer|create_structures_arise:createairdrop|create_structures_arise:createmonsterroom|create_structures_arise:create_dungeon_base|create_structures_arise:create_ruined_castle|create_structures_arise:createhouse|create_structures_arise:createminiskyvillage|create_structures_arise:createoldruine|create_structures_arise:crimsite_tower|create_structures_arise:towerofochrum|create_ltab:oil_rig|create_ltab:big_windmill|create_ltab:railroad",
+   "title": "Abandoned machines",
+   "text": "Somebody engineered here before you.\n- Sneak + right-click with a Wrench picks up Create parts whole\n- See how it was built, then do it better\n- Check the chests; watch for squatters",
+   "icon": "create:cogwheel",
+   "entry": "l_places_machines",
+   "priority": false,
+   "place": true
+  },
+  {
+   "id": "ancient_city",
+   "trigger": "structure:#minecraft:ancient_city",
+   "title": "Ancient City",
+   "text": "Quiet. The Warden hears everything.\n- Sneak, and lay wool where you walk\n- Great loot, if you leave quietly\n- The Warden's heart opens the Otherside",
+   "icon": "minecraft:sculk_shrieker",
+   "entry": "l_places_ancient_city",
+   "priority": true,
+   "place": true
+  },
+  {
+   "id": "trial",
+   "trigger": "structure:minecraft:trial_chambers",
+   "title": "Trial Chambers",
+   "text": "Spawners here pay you for beating them.\n- Vaults open once per player: everyone gets loot\n- More friends, more monsters, more rewards\n- Breezes bat arrows away: use a sword",
+   "icon": "minecraft:trial_key",
+   "entry": "l_places_trial",
+   "priority": false,
+   "place": true
+  },
+  {
+   "id": "stronghold",
+   "trigger": "structure:minecraft:stronghold|betterstrongholds:stronghold",
+   "title": "The stronghold",
+   "text": "Old halls around the only way to the End.\n- The portal takes 12 different eyes, each from its own place\n- Raid the library\n- Mark it: you'll be back",
+   "icon": "endrem:old_eye",
+   "entry": "l_places_stronghold",
+   "priority": false,
+   "place": true
+  },
+  {
+   "id": "mineshaft",
+   "trigger": "structure:minecraft:mineshaft|minecraft:mineshaft_mesa|bettermineshafts:mineshaft_acacia|bettermineshafts:mineshaft_desert|bettermineshafts:mineshaft_dripstone|bettermineshafts:mineshaft_ice|bettermineshafts:mineshaft_jungle|bettermineshafts:mineshaft_lush|bettermineshafts:mineshaft_mesa|bettermineshafts:mineshaft_mushroom|bettermineshafts:mineshaft_oak|bettermineshafts:mineshaft_overgrown|bettermineshafts:mineshaft_red_desert|bettermineshafts:mineshaft_spruce|bettermineshafts:mineshaft_spruce_snowy",
+   "title": "Old mineshaft",
+   "text": "Miles of tunnels somebody else dug for you.\n- Take the rails, planks and chest carts\n- Break cave spider spawners first; milk cures the poison\n- The Lost Eye turns up in these chests",
+   "icon": "minecraft:rail",
+   "entry": "l_places_mineshaft",
+   "priority": false,
+   "place": true
+  },
+  {
+   "id": "dungeon",
+   "trigger": "structure:betterdungeons:small_dungeon|betterdungeons:zombie_dungeon|betterdungeons:skeleton_dungeon|betterdungeons:spider_dungeon",
+   "title": "A dungeon",
+   "text": "Monsters keep coming until you deal with the spawner.\n- Torches around the spawner calm it down\n- Or keep it: spawners make good XP farms\n- Your loot is yours alone",
+   "icon": "minecraft:spawner",
+   "entry": "l_places_dungeon",
+   "priority": false,
+   "place": true
+  },
+  {
+   "id": "shrine",
+   "trigger": "structure:nova_structures:shrine_tower|nova_structures:shrine_combat_tier_1|nova_structures:shrine_combat_tier_2|nova_structures:shrine_combat_tier_3|nova_structures:shrine_combat_tier_4|nova_structures:shrine_combat_tier_5",
+   "title": "Combat shrine",
+   "text": "Step in, fight the waves, open the vault.\n- Some shrines are much harder than others\n- Bring food and a shield\n- Better with friends",
+   "icon": "minecraft:shield",
+   "entry": "l_places_shrine",
+   "priority": false,
+   "place": true
+  },
+  {
+   "id": "desert_temple",
+   "trigger": "structure:minecraft:desert_pyramid|betterdeserttemples:desert_temple",
+   "title": "Desert temple",
+   "text": "Much bigger below than above.\n- Mining is slow in here until the Pharaoh falls\n- Mind the floor: there are traps\n- The Old Eye may be in its chests",
+   "icon": "minecraft:chiseled_sandstone",
+   "entry": "l_places_desert_temple",
+   "priority": false,
+   "place": true
+  },
+  {
+   "id": "jungle_temple",
+   "trigger": "structure:minecraft:jungle_pyramid|betterjungletemples:jungle_temple",
+   "title": "Jungle temple",
+   "text": "Moss, levers and bad intentions.\n- Go slowly: arrows and tripwires\n- The Rogue Eye may be in its chests",
+   "icon": "minecraft:mossy_cobblestone",
+   "entry": "l_places_jungle_temple",
+   "priority": false,
+   "place": true
+  },
+  {
+   "id": "ruined_portal",
+   "trigger": "structure:#minecraft:ruined_portal",
+   "title": "A broken portal",
+   "text": "Someone never came back through it.\n- Finish the frame with obsidian and light it: your way into the Nether\n- Crying obsidian doesn't count for the frame\n- The gold is yours to take",
+   "icon": "minecraft:crying_obsidian",
+   "entry": "l_places_ruined_portal",
+   "priority": false,
+   "place": true
+  },
+  {
+   "id": "trail_ruins",
+   "trigger": "structure:minecraft:trail_ruins",
+   "title": "Buried ruins",
+   "text": "Most of it is still under your feet.\n- Brush the suspicious gravel gently\n- Collect pottery sherds and armour trims",
+   "icon": "minecraft:brush",
+   "entry": "l_places_trail_ruins",
+   "priority": false,
+   "place": true
+  },
+  {
+   "id": "ruin_town",
+   "trigger": "structure:nova_structures:ruin_town|nova_structures:undead_crypt|nova_structures:creeping_crypt|nova_structures:lone_citadel|nova_structures:toxic_lair",
+   "title": "Old ruins",
+   "text": "Whoever lived here didn't lock up.\n- Search it room by room\n- Save this one for daylight",
+   "icon": "minecraft:cracked_stone_bricks",
+   "entry": "l_places_ruin_town",
+   "priority": false,
+   "place": true
+  },
+  {
+   "id": "igloo",
+   "trigger": "structure:minecraft:igloo|terralith:igloo",
+   "title": "An igloo",
+   "text": "Warm, for a house made of snow.\n- Look under the carpet\n- The Cold Eye may be here",
+   "icon": "minecraft:snow_block",
+   "entry": "l_places_igloo",
+   "priority": false,
+   "place": true
+  },
+  {
+   "id": "sky_island",
+   "trigger": "structure:mvs:large_floating_island|mvs:floating_islands",
+   "title": "A floating island",
+   "text": "Look up. Yes, really.\n- Pillar, ladder or balloon: getting up there is the fun part\n- A very hard base to sneak up on",
+   "icon": "aeronautics:white_envelope",
+   "entry": "l_places_sky_island",
+   "priority": false,
+   "place": true
+  },
+  {
+   "id": "monument",
+   "trigger": "structure:minecraft:monument|betteroceanmonuments:ocean_monument",
+   "title": "Ocean monument",
+   "text": "The guardians saw you first.\n- Bring a way to breathe, and milk for the mining curse\n- Sponges and prismarine to take home\n- Elder guardians carry the Guardian Eye",
+   "icon": "minecraft:prismarine_bricks",
+   "entry": "l_places_monument",
+   "priority": false,
+   "place": true
+  },
+  {
+   "id": "shipwreck",
+   "trigger": "structure:minecraft:shipwreck|minecraft:shipwreck_beached|towns_and_towers:wreckage_ocean",
+   "title": "A shipwreck",
+   "text": "Lost with all hands, and most of its cargo.\n- Look for a map: it leads to buried treasure\n- Buried chests can hold the Black Eye",
+   "icon": "minecraft:filled_map",
+   "entry": "l_places_shipwreck",
+   "priority": false,
+   "place": true
+  },
+  {
+   "id": "ocean_ruin",
+   "trigger": "structure:minecraft:ocean_ruin_cold|minecraft:ocean_ruin_warm",
+   "title": "Sunken ruins",
+   "text": "A town the sea kept.\n- Brush the suspicious sand and gravel\n- Drowned sometimes carry a trident\n- Sniffer eggs hide in warm water",
+   "icon": "minecraft:trident",
+   "entry": "l_places_ocean_ruin",
+   "priority": false,
+   "place": true
+  },
+  {
+   "id": "wroughtnaut_lair",
+   "trigger": "structure:mowziesmobs:wrought_chamber",
+   "title": "Wrought Chamber",
+   "text": "The suit of armour is not empty.\n- Walk on by, or fight the Ferrous Wroughtnaut\n- Hit its back while the axe is stuck\n- Its axe never breaks",
+   "icon": "mowziesmobs:wrought_axe",
+   "entry": "l_places_wroughtnaut_lair",
+   "priority": false,
+   "place": true
+  },
+  {
+   "id": "umvuthana",
+   "trigger": "structure:mowziesmobs:umvuthana_grove",
+   "title": "Umvuthana Grove",
+   "text": "Masks, drums and a small sun god.\n- Offer Umvuthi 7 gold blocks for the Sun's Blessing\n- Or fight him for the mask",
+   "icon": "minecraft:gold_block",
+   "entry": "l_places_umvuthana",
+   "priority": false,
+   "place": true
+  },
+  {
+   "id": "frostmaw",
+   "trigger": "structure:mowziesmobs:frostmaw_spawn",
+   "title": "Something is sleeping",
+   "text": "That white hill is breathing.\n- Sneak up and take the Ice Crystal without a fight\n- Or wake the Frostmaw, with friends",
+   "icon": "minecraft:blue_ice",
+   "entry": "l_places_frostmaw",
+   "priority": false,
+   "place": true
+  },
+  {
+   "id": "monastery",
+   "trigger": "structure:mowziesmobs:monastery",
+   "title": "The monastery",
+   "text": "Tongbi has been waiting for a student.\n- Bring a Bluff Rod to take the climbing test\n- Pass for the Earthrend Gauntlet",
+   "icon": "minecraft:pointed_dripstone",
+   "entry": "l_places_monastery",
+   "priority": false,
+   "place": true
+  },
+  {
+   "id": "factory_lair",
+   "trigger": "structure:cataclysm:ancient_factory",
+   "title": "Ancient Factory",
+   "text": "The machine at the end still works.\n- Loot the halls\n- Wake the Harbinger only when you're well armed\n- It drops witherite, for laser weapons",
+   "icon": "minecraft:wither_skeleton_skull",
+   "entry": "l_places_factory_lair",
+   "priority": false,
+   "place": true
+  },
+  {
+   "id": "sunken_city",
+   "trigger": "structure:cataclysm:sunken_city",
+   "title": "Sunken City",
+   "text": "Deeper than the light goes.\n- Bring a way to breathe for a long time\n- The Leviathan guards the Tidal Claws",
+   "icon": "minecraft:dark_prismarine",
+   "entry": "l_places_sunken_city",
+   "priority": false,
+   "place": true
+  },
+  {
+   "id": "cursed_pyramid",
+   "trigger": "structure:cataclysm:cursed_pyramid",
+   "title": "Cursed Pyramid",
+   "text": "What's buried here isn't dead.\n- Brush the suspicious sand\n- Doing so wakes the Ancient Remnant: gear up first",
+   "icon": "minecraft:suspicious_sand",
+   "entry": "l_places_cursed_pyramid",
+   "priority": false,
+   "place": true
+  },
+  {
+   "id": "frosted_prison",
+   "trigger": "structure:cataclysm:frosted_prison",
+   "title": "Frosted Prison",
+   "text": "The cold keeps something in.\n- Its Draugr drop Black Steel\n- Maledictus waits below, for late-game gear",
+   "icon": "minecraft:packed_ice",
+   "entry": "l_places_frosted_prison",
+   "priority": false,
+   "place": true
+  },
+  {
+   "id": "acropolis",
+   "trigger": "structure:cataclysm:acropolis",
+   "title": "The Acropolis",
+   "text": "Marble, thunder and a storm empress.\n- Worth a look from the water\n- Scylla is a late-game fight: bring friends",
+   "icon": "minecraft:quartz_pillar",
+   "entry": "l_places_acropolis",
+   "priority": false,
+   "place": true
+  },
+  {
+   "id": "amethyst_nest",
+   "trigger": "structure:cataclysm:amethyst_nest",
+   "title": "Amethyst nest",
+   "text": "Pretty. Also occupied.\n- Mind the giant crab\n- Loot chest and amethyst for the taking",
+   "icon": "minecraft:amethyst_cluster",
+   "entry": "l_places_amethyst_nest",
+   "priority": false,
+   "place": true
+  },
+  {
+   "id": "fortress",
+   "trigger": "structure:minecraft:fortress|betterfortresses:fortress|mns:mega_fortress",
+   "title": "Nether fortress",
+   "text": "Blazes above, wither skeletons below.\n- Catch a blaze with an empty Blaze Burner\n- Take nether wart home: brewing starts here\n- The Nether Eye may be in its chests",
+   "icon": "minecraft:nether_wart",
+   "entry": "l_places_fortress",
+   "priority": false,
+   "place": true
+  },
+  {
+   "id": "bastion",
+   "trigger": "structure:minecraft:bastion_remnant",
+   "title": "A bastion",
+   "text": "Piglins, and all their gold.\n- Wear gold, or they attack on sight\n- Opening chests makes them angry anyway\n- The Cursed Eye is in the treasure room",
+   "icon": "minecraft:gilded_blackstone",
+   "entry": "l_places_bastion",
+   "priority": false,
+   "place": true
+  },
+  {
+   "id": "burning_arena",
+   "trigger": "structure:cataclysm:burning_arena",
+   "title": "Burning Arena",
+   "text": "Ignis doesn't do warm-ups.\n- Fire resistance, always\n- A late-game fight, for Ignitium armour",
+   "icon": "minecraft:blaze_powder",
+   "entry": "l_places_burning_arena",
+   "priority": false,
+   "place": true
+  },
+  {
+   "id": "soul_forge",
+   "trigger": "structure:cataclysm:soul_black_smith",
+   "title": "The Soul Forge",
+   "text": "The smith is still at work.\n- The Netherite Monstrosity guards the Infernal Forge\n- Bring friends",
+   "icon": "minecraft:soul_lantern",
+   "entry": "l_places_soul_forge",
+   "priority": false,
+   "place": true
+  },
+  {
+   "id": "citadel",
+   "trigger": "structure:cataclysm:ruined_citadel",
+   "title": "Ruined Citadel",
+   "text": "The End's own fortress.\n- Explore the outer halls first\n- The Ender Guardian holds the centre",
+   "icon": "minecraft:end_stone_bricks",
+   "entry": "l_places_citadel",
+   "priority": false,
+   "place": true
+  },
+  {
+   "id": "end_city",
+   "trigger": "structure:minecraft:end_city",
+   "title": "End city",
+   "text": "Purple towers and floating locksmiths.\n- Shulker shells make chests you can carry\n- Shulker hits lift you: keep a water bucket ready",
+   "icon": "minecraft:shulker_shell",
+   "entry": "l_places_end_city",
+   "priority": false,
+   "place": true
+  },
+  {
+   "id": "skylands",
+   "trigger": "biome:terralith:skylands_autumn|terralith:skylands_spring|terralith:skylands_summer|terralith:skylands_winter|terralith:alpha_islands|terralith:alpha_islands_winter",
+   "title": "Skylands",
+   "text": "There's land up there.\n- Build your way up: stairs, an elevator or a balloon\n- Sky ground is a fine place to be left alone",
+   "icon": "aeronautics:white_envelope",
+   "entry": "l_places_skylands",
+   "priority": false,
+   "place": true
+  },
+  {
+   "id": "volcano",
+   "trigger": "biome:terralith:volcanic_peaks|terralith:volcanic_crater|terralith:caldera|biomesoplenty:volcano|biomesoplenty:volcanic_plains|biomeswevegone:basalt_barrera",
+   "title": "Volcano",
+   "text": "Black rock with the fire still in it.\n- Fill buckets with lava: a very strong furnace fuel\n- Dark stone for dramatic builds\n- Sneak across magma blocks",
+   "icon": "minecraft:magma_block",
+   "entry": "l_places_volcano",
+   "priority": false,
+   "place": true
+  },
+  {
+   "id": "mushroom",
+   "trigger": "biome:minecraft:mushroom_fields",
+   "title": "Mushroom fields",
+   "text": "Monsters don't spawn on this ground.\n- One of the safest places to live\n- Milk a mooshroom with a bowl for stew",
+   "icon": "minecraft:red_mushroom_block",
+   "entry": "l_places_mushroom",
+   "priority": false,
+   "place": true
+  },
+  {
+   "id": "ice_spikes",
+   "trigger": "biome:minecraft:ice_spikes|biomeswevegone:shattered_glacier",
+   "title": "Ice country",
+   "text": "Towers of old ice.\n- Packed ice makes the fastest boat road there is\n- Mine it with Silk Touch",
+   "icon": "minecraft:packed_ice",
+   "entry": "l_places_ice_spikes",
+   "priority": false,
+   "place": true
+  },
+  {
+   "id": "blossom",
+   "trigger": "biome:minecraft:cherry_grove|terralith:sakura_grove|terralith:sakura_valley|terralith:snowy_cherry_grove|biomeswevegone:sakura_grove|biomesoplenty:snowblossom_grove",
+   "title": "Blossom country",
+   "text": "It's always raining petals.\n- Pink planks for soft-coloured builds\n- Plant a sapling back home\n- A quiet spot for a garden",
+   "icon": "minecraft:cherry_sapling",
+   "entry": "l_places_blossom",
+   "priority": false,
+   "place": true
+  },
+  {
+   "id": "pumpkins",
+   "trigger": "biome:biomeswevegone:pumpkin_valley|biomesoplenty:pumpkin_patch",
+   "title": "Pumpkin country",
+   "text": "Orange as far as you can see.\n- Pumpkin pie and pumpkin soup\n- Carve one with shears: safe eyes for Endermen\n- Carved pumpkin + 4 iron blocks = a golem",
+   "icon": "minecraft:carved_pumpkin",
+   "entry": "l_places_pumpkins",
+   "priority": false,
+   "place": true
+  },
+  {
+   "id": "flowers",
+   "trigger": "biome:minecraft:flower_forest|minecraft:sunflower_plains|biomesoplenty:lavender_field|biomeswevegone:allium_shrubland|biomeswevegone:rose_fields|biomeswevegone:amaranth_grassland|terralith:lavender_forest|terralith:lavender_valley|terralith:blooming_valley|terralith:blooming_plateau",
+   "title": "Flower fields",
+   "text": "Every colour at once.\n- Flowers make dye for wool, glass and concrete\n- Listen for bees: honey and wax\n- Take a few home for the garden",
+   "icon": "minecraft:allium",
+   "entry": "l_places_flowers",
+   "priority": false,
+   "place": true
+  },
+  {
+   "id": "giant_trees",
+   "trigger": "biome:minecraft:old_growth_pine_taiga|minecraft:old_growth_spruce_taiga|biomesoplenty:redwood_forest|biomeswevegone:redwood_thicket",
+   "title": "Giant trees",
+   "text": "You could live inside one.\n- One tree is a whole house of wood\n- Sturdy beams for a big hall\n- Wolves live around here",
+   "icon": "minecraft:spruce_log",
+   "entry": "l_places_giant_trees",
+   "priority": false,
+   "place": true
+  },
+  {
+   "id": "dark_forest",
+   "trigger": "biome:minecraft:dark_forest|biomeswevegone:black_forest|biomeswevegone:ebony_woods|biomesoplenty:ominous_woods|biomeswevegone:weeping_witch_forest",
+   "title": "Dark woods",
+   "text": "Shady enough for monsters at noon.\n- Carry torches, even by day\n- Dark wood for moody builds\n- Mansions like to hide out here",
+   "icon": "minecraft:dark_oak_sapling",
+   "entry": "l_places_dark_forest",
+   "priority": false,
+   "place": true
+  },
+  {
+   "id": "jungle",
+   "trigger": "biome:#minecraft:is_jungle|biomesoplenty:rainforest|biomesoplenty:rocky_rainforest|biomesoplenty:fungal_jungle|biomeswevegone:jacaranda_jungle|biomeswevegone:tropical_rainforest|terralith:rocky_jungle|terralith:tropical_jungle|terralith:amethyst_rainforest",
+   "title": "Jungle",
+   "text": "Loud, green and easy to get lost in.\n- Drop a waypoint before you go in\n- Bamboo, cocoa and melons grow wild\n- Temples hide under the vines",
+   "icon": "minecraft:jungle_sapling",
+   "entry": "l_places_jungle",
+   "priority": false,
+   "place": true
+  },
+  {
+   "id": "swamp",
+   "trigger": "biome:minecraft:swamp|minecraft:mangrove_swamp|biomesoplenty:bayou|biomesoplenty:bog|biomesoplenty:marsh|biomesoplenty:wetland|biomesoplenty:muskeg|biomeswevegone:bayou|biomeswevegone:cypress_swamplands|biomeswevegone:cypress_wetlands|terralith:orchid_swamp|terralith:ice_marsh",
+   "title": "Swamp",
+   "text": "Slow water, strange lights.\n- Slimes come out at night, most at full moon\n- Good clay and lily pads\n- A hut on stilts means a witch",
+   "icon": "minecraft:slime_ball",
+   "entry": "l_places_swamp",
+   "priority": false,
+   "place": true
+  },
+  {
+   "id": "badlands",
+   "trigger": "biome:#minecraft:is_badlands|biomeswevegone:red_rock_valley|biomeswevegone:red_rock_peaks|biomeswevegone:sierra_badlands|biomeswevegone:rugged_badlands|terralith:bryce_canyon|terralith:painted_mountains",
+   "title": "Badlands",
+   "text": "Striped cliffs with gold in them.\n- Gold ore is common here, even up high\n- Terracotta in every warm colour\n- Old mines open onto the cliffs",
+   "icon": "minecraft:orange_terracotta",
+   "entry": "l_places_badlands",
+   "priority": false,
+   "place": true
+  },
+  {
+   "id": "desert",
+   "trigger": "biome:minecraft:desert|biomeswevegone:windswept_desert|biomeswevegone:atacama_outback|biomeswevegone:mojave_desert|biomesoplenty:lush_desert|terralith:gravel_desert|terralith:lush_desert|terralith:ancient_sands|terralith:desert_canyon|terralith:desert_spires|terralith:desert_oasis|terralith:red_oasis",
+   "title": "Desert",
+   "text": "Hot by day, husks by night.\n- All the sand you need for glass\n- Temples and pyramids hide under the dunes\n- Crops want water within 4 blocks",
+   "icon": "minecraft:cactus",
+   "entry": "l_places_desert",
+   "priority": false,
+   "place": true
+  },
+  {
+   "id": "savanna",
+   "trigger": "biome:#minecraft:is_savanna|biomeswevegone:baobab_savanna|biomeswevegone:araucaria_savanna|biomesoplenty:lush_savanna|terralith:ashen_savanna|terralith:fractured_savanna",
+   "title": "Savanna",
+   "text": "Warm grass and wide horizons.\n- Horses roam here: tame one for the road\n- Flat ground for farms, roads and rails\n- The masked tribe trades for gold",
+   "icon": "minecraft:saddle",
+   "entry": "l_places_savanna",
+   "priority": false,
+   "place": true
+  },
+  {
+   "id": "peaks",
+   "trigger": "biome:minecraft:frozen_peaks|minecraft:jagged_peaks|minecraft:stony_peaks|minecraft:snowy_slopes|biomeswevegone:howling_peaks|biomeswevegone:canadian_shield|biomesoplenty:jade_cliffs|terralith:rocky_mountains|terralith:emerald_peaks|terralith:scarlet_mountains|terralith:stony_spires|terralith:windswept_spires",
+   "title": "High peaks",
+   "text": "You can see your house from here.\n- Look for emeralds in the stone\n- A natural spot for an airship dock\n- Powder snow swallows you: leather boots help",
+   "icon": "minecraft:emerald_ore",
+   "entry": "l_places_peaks",
+   "priority": false,
+   "place": true
+  },
+  {
+   "id": "snow",
+   "trigger": "biome:minecraft:snowy_plains|minecraft:snowy_taiga|minecraft:grove|biomesoplenty:tundra|biomeswevegone:frosted_coniferous_forest|biomeswevegone:frosted_taiga|biomeswevegone:crimson_tundra|terralith:snowy_shield|terralith:snowy_maple_forest|terralith:wintry_forest|terralith:wintry_lowlands|terralith:siberian_taiga|terralith:siberian_grove",
+   "title": "Snow country",
+   "text": "Cold, bright and very quiet.\n- Crops struggle up here: farm underground\n- Look for igloos\n- If a white hill breathes, step back",
+   "icon": "minecraft:snowball",
+   "entry": "l_places_snow",
+   "priority": false,
+   "place": true
+  },
+  {
+   "id": "reef",
+   "trigger": "biome:minecraft:warm_ocean|terralith:deep_warm_ocean",
+   "title": "Coral reef",
+   "text": "The brightest water in the world.\n- Take coral with Silk Touch, and keep it wet\n- A great view for a house with a glass floor",
+   "icon": "minecraft:brain_coral_block",
+   "entry": "l_places_reef",
+   "priority": false,
+   "place": true
+  },
+  {
+   "id": "deep_sea",
+   "trigger": "biome:#minecraft:is_deep_ocean",
+   "title": "Open sea",
+   "text": "It's a long way down.\n- Wrecks and monuments wait below\n- Room to test a ship: nothing to crash into",
+   "icon": "minecraft:oak_boat",
+   "entry": "l_places_deep_sea",
+   "priority": false,
+   "place": true
+  },
+  {
+   "id": "deep_dark",
+   "trigger": "biome:minecraft:deep_dark",
+   "title": "Deep Dark",
+   "text": "Quiet. Something is listening.\n- Sneak near sculk sensors\n- Wool underfoot muffles your steps\n- Dig sculk with a hoe for XP",
+   "icon": "minecraft:sculk_sensor",
+   "entry": "l_places_deep_dark",
+   "priority": false,
+   "place": true
+  },
+  {
+   "id": "lush_cave",
+   "trigger": "biome:minecraft:lush_caves|terralith:cave/underground_jungle",
+   "title": "Lush cave",
+   "text": "A garden nobody planted.\n- Glow berries are food and light\n- Clay and moss by the shovelful\n- Axolotls live in the pools",
+   "icon": "minecraft:glow_berries",
+   "entry": "l_places_lush_cave",
+   "priority": false,
+   "place": true
+  },
+  {
+   "id": "dripstone",
+   "trigger": "biome:minecraft:dripstone_caves",
+   "title": "Dripstone cave",
+   "text": "Look up before you look around.\n- Stalactites fall\n- Copper veins are bigger here\n- Hang dripstone under lava, cauldron below: slow, endless lava",
+   "icon": "minecraft:pointed_dripstone",
+   "entry": "l_places_dripstone",
+   "priority": false,
+   "place": true
+  },
+  {
+   "id": "spider_nest",
+   "trigger": "biome:biomesoplenty:spider_nest",
+   "title": "Spider nest",
+   "text": "Webs, and what made them.\n- Shears or a sword clear cobwebs\n- String for beds, wool and bows\n- Light it as you go",
+   "icon": "minecraft:cobweb",
+   "entry": "l_places_spider_nest",
+   "priority": false,
+   "place": true
+  },
+  {
+   "id": "grotto",
+   "trigger": "biome:biomesoplenty:glowing_grotto",
+   "title": "Glowing grotto",
+   "text": "It glows by itself.\n- Glowing blocks to take home\n- Already lit: a good start for a cave base",
+   "icon": "minecraft:glow_lichen",
+   "entry": "l_places_grotto",
+   "priority": false,
+   "place": true
+  },
+  {
+   "id": "hot_depths",
+   "trigger": "biome:terralith:cave/mantle_caves|terralith:cave/thermal_caves",
+   "title": "The hot depths",
+   "text": "Close to the bottom, closer to the lava.\n- Diamonds are most common this deep\n- Keep a water bucket in your hand",
+   "icon": "minecraft:diamond_ore",
+   "entry": "l_places_hot_depths",
+   "priority": false,
+   "place": true
+  },
+  {
+   "id": "crimson",
+   "trigger": "biome:minecraft:crimson_forest",
+   "title": "Crimson forest",
+   "text": "Red, warm and full of teeth.\n- Wear one piece of gold and piglins let you be\n- Hoglins are food; warped fungus scares them\n- This wood never burns",
+   "icon": "minecraft:crimson_fungus",
+   "entry": "l_places_crimson",
+   "priority": false,
+   "place": true
+  },
+  {
+   "id": "warped",
+   "trigger": "biome:minecraft:warped_forest",
+   "title": "Warped forest",
+   "text": "The calmest corner of the Nether.\n- Mostly Endermen: ender pearls, if you're polite\n- A good place for an outpost",
+   "icon": "minecraft:warped_fungus",
+   "entry": "l_places_warped",
+   "priority": false,
+   "place": true
+  },
+  {
+   "id": "soul_valley",
+   "trigger": "biome:minecraft:soul_sand_valley",
+   "title": "Soul Sand Valley",
+   "text": "The wind here has voices.\n- Stay near cover: ghasts and skeletons shoot far\n- Old bones lie around: bone meal",
+   "icon": "minecraft:soul_sand",
+   "entry": "l_places_soul_valley",
+   "priority": false,
+   "place": true
+  },
+  {
+   "id": "deltas",
+   "trigger": "biome:minecraft:basalt_deltas|incendium:volcanic_deltas",
+   "title": "Basalt deltas",
+   "text": "Bad footing over worse lava.\n- Magma cubes drop magma cream\n- Bridge it: don't jump it\n- Basalt and blackstone for building",
+   "icon": "minecraft:basalt",
+   "entry": "l_places_deltas",
+   "priority": false,
+   "place": true
+  }
+ ]
+}

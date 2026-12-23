@@ -1,0 +1,33 @@
+{
+  "name": "Sieges",
+  "icon": "accords:siege_standard",
+  "category": "accords:x_politics",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Craft a $(l)Siege Standard$() (2 gold blocks, a diamond, 2 TNT, any banner, polished blackstone) and plant it in $(l)wilderness$() within 2 chunks of a rival's claims.",
+      "title": "Sieges"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "The whole server is told. "
+    },
+    {
+      "type": "patchouli:text",
+      "text": "The siege starts after the notice period, and only while at least one defender is online."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "For one hour the attackers may enter, break and blast the defender's claims within 4 chunks of the standard. Cannons and TNT work there, and attackers and defenders can fight inside the claims; nowhere else.$(li)Topple the standard and the siege ends at once."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)Afterwards the defenders are immune for 3 days and the attackers rest for 2."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(l)If nobody defends$()$(br)If no defender comes online within a day of the start time, the siege lapses and the standard can be picked up again. Nobody loses their base while asleep.$(br2)$(l)Joining$()$(br)Right-click a standard to join the attack. Every division that joins widens the zone by a chunk (up to 3)."
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+{
+  "values": [{"id": "brass_accord:endfight_tick", "required": false}],
+  "remove": ["endfight:tick"]
+}

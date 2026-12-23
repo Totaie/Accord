@@ -1,0 +1,14 @@
+{
+  "name": "Amethyst nest",
+  "icon": "minecraft:amethyst_cluster",
+  "category": "accords:l_places",
+  "sortnum": 31,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Pretty. Also occupied.$(li)Mind the giant crab.$(li)Loot chest and amethyst for the taking.",
+      "title": "Amethyst nest"
+    }
+  ],
+  "advancement": "accords:book/l_places_amethyst_nest"
+}

@@ -1,0 +1,14 @@
+{
+  "name": "Trial Chambers",
+  "icon": "minecraft:trial_key",
+  "category": "accords:l_places",
+  "sortnum": 7,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Spawners here pay you for beating them.$(li)Vaults open once per player: everyone gets loot.$(li)More friends, more monsters, more rewards.$(li)Breezes bat arrows away: use a sword.",
+      "title": "Trial Chambers"
+    }
+  ],
+  "advancement": "accords:book/l_places_trial"
+}

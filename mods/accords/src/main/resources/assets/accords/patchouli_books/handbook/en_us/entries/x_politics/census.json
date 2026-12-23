@@ -1,0 +1,17 @@
+{
+  "name": "The Census and the Hegemon",
+  "icon": "minecraft:gold_ingot",
+  "category": "accords:x_politics",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(l)/accords census$() ranks every division by power: claimed chunks plus 40 per member.$(br2)A division with at least 1.5 times the runner-up's power (and 150 or more) is the $(l)Hegemon$(). Everyone is told when that changes.",
+      "title": "The Census and the Hegemon"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(l)Being the Hegemon$()$(li)Sieges against you: 6 h notice instead of 12, a wider zone, 90 minutes long.$(li)Your own sieges: 24 h notice and a narrower zone.$(li)Your immunity after a siege is 1 day instead of 3.$(li)Small divisions are never shielded from you... but you are never shielded from them."
+    }
+  ]
+}

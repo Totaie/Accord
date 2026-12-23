@@ -1,0 +1,14 @@
+{
+  "name": "Blossom country",
+  "icon": "minecraft:cherry_sapling",
+  "category": "accords:l_places",
+  "sortnum": 42,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "It's always raining petals.$(li)Pink planks for soft-coloured builds.$(li)Plant a sapling back home.$(li)A quiet spot for a garden.",
+      "title": "Blossom country"
+    }
+  ],
+  "advancement": "accords:book/l_places_blossom"
+}

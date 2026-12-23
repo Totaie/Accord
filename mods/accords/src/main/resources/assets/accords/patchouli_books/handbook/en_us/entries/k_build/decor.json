@@ -1,0 +1,22 @@
+{
+  "name": "Furniture and Art",
+  "icon": "another_furniture:oak_chair",
+  "category": "accords:k_build",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Another Furniture and Interiors add chairs, tables, shelves, sofas and lamps you can sit on and use. Supplementaries adds the small things: jars, signs, globes, hourglasses, flags.",
+      "title": "Furniture and Art"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Armor Statues lets you pose armor stands; banners can carry text and hang as flags."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(l)Art$()$(li)$(l)Immersive Paintings$(): paint your own pictures, or use any image, in any size.$(li)$(l)Etched$(): burn your own music discs at an Etching Table.$(li)Map Atlases keep all your maps in one book."
+    }
+  ],
+  "advancement": "accords:book/k_build_decor"
+}

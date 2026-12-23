@@ -1,0 +1,14 @@
+{
+  "name": "Frosted Prison",
+  "icon": "minecraft:packed_ice",
+  "category": "accords:l_places",
+  "sortnum": 29,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "The cold keeps something in.$(li)Its Draugr drop Black Steel.$(li)Maledictus waits below, for late-game gear.",
+      "title": "Frosted Prison"
+    }
+  ],
+  "advancement": "accords:book/l_places_frosted_prison"
+}

@@ -1,0 +1,14 @@
+{
+  "name": "The monastery",
+  "icon": "minecraft:pointed_dripstone",
+  "category": "accords:l_places",
+  "sortnum": 25,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Tongbi has been waiting for a student.$(li)Bring a Bluff Rod to take the climbing test.$(li)Pass for the Earthrend Gauntlet.",
+      "title": "The monastery"
+    }
+  ],
+  "advancement": "accords:book/l_places_monastery"
+}

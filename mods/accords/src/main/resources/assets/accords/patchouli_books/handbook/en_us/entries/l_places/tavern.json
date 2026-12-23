@@ -1,0 +1,14 @@
+{
+  "name": "A tavern",
+  "icon": "minecraft:barrel",
+  "category": "accords:l_places",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "A roof, a fire and somebody behind the bar.$(li)Trade with the innkeeper.$(li)There's food in the chests.$(li)Make it a meeting point for your friends.",
+      "title": "A tavern"
+    }
+  ],
+  "advancement": "accords:book/l_places_tavern"
+}

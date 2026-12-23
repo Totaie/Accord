@@ -1,0 +1,14 @@
+{
+  "name": "Crimson forest",
+  "icon": "minecraft:crimson_fungus",
+  "category": "accords:l_places",
+  "sortnum": 62,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Red, warm and full of teeth.$(li)Wear one piece of gold and piglins let you be.$(li)Hoglins are food; warped fungus scares them.$(li)This wood never burns.",
+      "title": "Crimson forest"
+    }
+  ],
+  "advancement": "accords:book/l_places_crimson"
+}

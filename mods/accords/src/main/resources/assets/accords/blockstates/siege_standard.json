@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "accords:block/siege_standard" },
+    "facing=east": { "model": "accords:block/siege_standard", "y": 90 },
+    "facing=south": { "model": "accords:block/siege_standard", "y": 180 },
+    "facing=west": { "model": "accords:block/siege_standard", "y": 270 }
+  }
+}

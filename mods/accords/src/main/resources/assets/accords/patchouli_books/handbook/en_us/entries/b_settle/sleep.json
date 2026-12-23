@@ -1,0 +1,18 @@
+{
+  "name": "Sleep and Shelter",
+  "icon": "comforts:sleeping_bag_white",
+  "category": "accords:b_settle",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(li)$(l)Sleeping Bag$() (3 wool in a column): sleep through the night anywhere. It never breaks.$(li)$(l)Hammock$(): skip the day. Hang it from a Rope and Nail.$(li)Both keep phantoms away.",
+      "title": "Sleep and Shelter"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Sleeping speeds time up rather than skipping it, then clears the weather."
+    }
+  ],
+  "advancement": "accords:book/b_settle_sleep"
+}

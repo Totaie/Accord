@@ -1,0 +1,14 @@
+{
+  "name": "Soul Sand Valley",
+  "icon": "minecraft:soul_sand",
+  "category": "accords:l_places",
+  "sortnum": 64,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "The wind here has voices.$(li)Stay near cover: ghasts and skeletons shoot far.$(li)Old bones lie around: bone meal.",
+      "title": "Soul Sand Valley"
+    }
+  ],
+  "advancement": "accords:book/l_places_soul_valley"
+}

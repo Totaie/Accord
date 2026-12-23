@@ -6,7 +6,8 @@ The source behind **[Accord](https://modrinth.com/modpack/accord-modpack)**, a C
 machines, physics airships and rockets to the Moon, guides that pop up where you are instead of a quest list, travel you
 have to build, and politics that are peaceful by default. Minecraft 1.21.1, NeoForge.
 
-**To play, get the pack from [Modrinth](https://modrinth.com/modpack/accord-modpack).** This repository holds the parts
+**To play, get the pack from [Modrinth](https://modrinth.com/modpack/accord-modpack)**, or download the `.mrpack` file under
+[Releases](../../releases) and open it with the Modrinth app. This repository holds the parts
 we made ourselves. Every other mod in the pack comes from its own author's page; [pack/MODS.md](pack/MODS.md) lists them.
 
 ![The main menu](art/images/menu.jpg)

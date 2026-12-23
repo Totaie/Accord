@@ -45,7 +45,7 @@ index a83ba45..f6bb584 100644
 \ No newline at end of file
 +}
 diff --git a/gradle.properties b/gradle.properties
-index 60617d0..f898dbd 100644
+index 60617d0..8476ac1 100644
 --- a/gradle.properties
 +++ b/gradle.properties
 @@ -1,8 +1,8 @@
@@ -73,7 +73,7 @@ index 60617d0..f898dbd 100644
  mod_name=Etched
  mod_license=GPLv3
 -mod_version=5.1.0
-+mod_version=5.1.0+accord1
++mod_version=5.1.0+accord2
  mod_authors=Ocelot, Jackson, Farcr (Art), AstraZoey (Sound Design)
  mod_description=A new form of entertainment.
  mod_group_id=gg.moonflower
@@ -205,6 +205,94 @@ index 52d3080..6498f47 100644
 -}
 \ No newline at end of file
 +}
+diff --git a/src/main/java/gg/moonflower/etched/api/sound/SoundTracker.java b/src/main/java/gg/moonflower/etched/api/sound/SoundTracker.java
+index 615055d..c8def1e 100644
+--- a/src/main/java/gg/moonflower/etched/api/sound/SoundTracker.java
++++ b/src/main/java/gg/moonflower/etched/api/sound/SoundTracker.java
+@@ -50,7 +50,9 @@ import java.util.function.DoubleSupplier;
+ public class SoundTracker {
+ 
+     private static final Int2ObjectArrayMap<SoundInstance> ENTITY_PLAYING_SOUNDS = new Int2ObjectArrayMap<>();
+-    private static final Set<String> FAILED_URLS = new HashSet<>();
++    private static final Map<String, Long> FAILED_URLS = new java.util.concurrent.ConcurrentHashMap<>();
++    /** A link that failed may be tried again after this time. It used to stay blocked until the player left the server. */
++    private static final long FAILED_TIME = 15_000L;
+     private static final Component RADIO = Component.translatable("sound_source." + Etched.MOD_ID + ".radio");
+     private static final Logger log = LoggerFactory.getLogger(SoundTracker.class);
+ 
+@@ -58,6 +60,18 @@ public class SoundTracker {
+         NeoForge.EVENT_BUS.<ClientPlayerNetworkEvent.LoggingOut>addListener(event -> FAILED_URLS.clear());
+     }
+ 
++    private static boolean recentlyFailed(@Nullable String url) {
++        Long failed = url == null ? null : FAILED_URLS.get(url);
++        if (failed == null) {
++            return false;
++        }
++        if (System.currentTimeMillis() - failed < FAILED_TIME) {
++            return true;
++        }
++        FAILED_URLS.remove(url);
++        return false;
++    }
++
+     private static synchronized void setRecordPlayingNearby(CommonLevelAccessor level, BlockPos pos, boolean playing) {
+         if (level.getBlockState(pos).is(EtchedTags.RECORD_PLAYERS)) {
+             for (LivingEntity livingEntity : level.getEntitiesOfClass(LivingEntity.class, new AABB(pos).inflate(3.0D))) {
+@@ -110,7 +124,7 @@ public class SoundTracker {
+      * @return A new sound instance
+      */
+     public static @Nullable AbstractOnlineSoundInstance getEtchedRecord(String url, Component title, Entity entity, int attenuationDistance, boolean stream) {
+-        if (!TrackData.isValidURL(url) || FAILED_URLS.contains(url)) {
++        if (!TrackData.isValidURL(url) || recentlyFailed(url)) {
+             return null;
+         }
+ 
+@@ -134,7 +148,7 @@ public class SoundTracker {
+                     @Override
+                     public void onFail() {
+                         Minecraft.getInstance().gui.setOverlayMessage(Component.translatable("record." + Etched.MOD_ID + ".downloadFail", title), true);
+-                        FAILED_URLS.add(url);
++                        FAILED_URLS.put(url, System.currentTimeMillis());
+                     }
+                 }, stream ? AudioSource.AudioFileType.STREAM : AudioSource.AudioFileType.FILE);
+     }
+@@ -164,7 +178,7 @@ public class SoundTracker {
+      * @return A new sound instance
+      */
+     public static @Nullable AbstractOnlineSoundInstance getEtchedRecord(String url, Component title, CommonLevelAccessor level, BlockPos pos, int attenuationDistance, AudioSource.AudioFileType type) {
+-        if (!TrackData.isValidURL(url) || FAILED_URLS.contains(url)) {
++        if (!TrackData.isValidURL(url) || recentlyFailed(url)) {
+             return null;
+         }
+ 
+@@ -190,7 +204,7 @@ public class SoundTracker {
+                     @Override
+                     public void onFail() {
+                         Minecraft.getInstance().gui.setOverlayMessage(Component.translatable("record." + Etched.MOD_ID + ".downloadFail", title), true);
+-                        FAILED_URLS.add(url);
++                        FAILED_URLS.put(url, System.currentTimeMillis());
+                     }
+                 }, type);
+     }
+@@ -243,7 +257,7 @@ public class SoundTracker {
+ 
+         TrackData trackData = tracks[track];
+         String url = trackData.url();
+-        if (!TrackData.isValidURL(url) || FAILED_URLS.contains(url)) {
++        if (!TrackData.isValidURL(url) || recentlyFailed(url)) {
+             playBlockRecord(pos, tracks, track + 1, storageId);
+             return;
+         }
+@@ -362,7 +376,7 @@ public class SoundTracker {
+             setRecordPlayingNearby(level, pos, false);
+         }
+ 
+-        if (FAILED_URLS.contains(url)) {
++        if (recentlyFailed(url)) {
+             return;
+         }
+         if (!state.hasProperty(RadioBlock.POWERED) || state.getValue(RadioBlock.POWERED)) { // Something must already be playing since it would otherwise be -1 and a change would occur
 diff --git a/src/main/java/gg/moonflower/etched/api/sound/download/ShareLinks.java b/src/main/java/gg/moonflower/etched/api/sound/download/ShareLinks.java
 new file mode 100644
 index 0000000..1f58cb4
@@ -490,7 +578,7 @@ index 0000000..5ecae20
 +    }
 +}
 diff --git a/src/main/java/gg/moonflower/etched/api/sound/source/AudioSource.java b/src/main/java/gg/moonflower/etched/api/sound/source/AudioSource.java
-index 8b033a9..e4bf628 100644
+index 8b033a9..9a68916 100644
 --- a/src/main/java/gg/moonflower/etched/api/sound/source/AudioSource.java
 +++ b/src/main/java/gg/moonflower/etched/api/sound/source/AudioSource.java
 @@ -1,22 +1,24 @@
@@ -521,7 +609,7 @@ index 8b033a9..e4bf628 100644
  import java.net.URL;
  import java.nio.file.Files;
  import java.nio.file.Path;
-@@ -34,16 +36,14 @@ public interface AudioSource {
+@@ -34,19 +36,40 @@ public interface AudioSource {
  
      Logger LOGGER = LogManager.getLogger();
      long MAX_SIZE = 100 * 1024 * 1024; // 100MB
@@ -541,8 +629,34 @@ index 8b033a9..e4bf628 100644
 +        return SoundDownloadSource.getDownloadHeaders();
      }
  
++    /** Downloads a file, trying again when the connection breaks off. */
      static AsyncInputStream.InputStreamSupplier downloadTo(URL url, boolean temporary, @Nullable DownloadProgressListener progressListener, AudioFileType type) {
-@@ -64,8 +64,8 @@ public interface AudioSource {
++        for (int attempt = 1; ; attempt++) {
++            try {
++                return downloadOnce(url, temporary, progressListener, type);
++            } catch (CompletionException e) {
++                // Only trouble with the connection is worth another try, not an answer such as "404" or a wrong kind of link
++                boolean connection = e.getCause() instanceof java.net.SocketException || e.getCause() instanceof java.net.SocketTimeoutException
++                        || e.getCause() instanceof java.io.EOFException || e.getCause() instanceof IOException io && String.valueOf(io.getMessage()).contains("EOF");
++                if (!connection || attempt >= 4) {
++                    throw e;
++                }
++                LOGGER.warn("Download of {} broke off, trying again: {}", url, e.getCause().toString());
++                try {
++                    Thread.sleep(attempt * 1000L);
++                } catch (InterruptedException interrupted) {
++                    Thread.currentThread().interrupt();
++                    throw e;
++                }
++            }
++        }
++    }
++
++    private static AsyncInputStream.InputStreamSupplier downloadOnce(URL url, boolean temporary, @Nullable DownloadProgressListener progressListener, AudioFileType type) {
+         Path path;
+         try {
+             path = SoundCache.resolveFilePath(url.toString(), temporary);
+@@ -64,8 +87,8 @@ public interface AudioSource {
              progressListener.progressStartRequest(Component.translatable("resourcepack.requesting"));
          }
          try {
@@ -553,7 +667,7 @@ index 8b033a9..e4bf628 100644
  
              int response = connection.getResponseCode();
              if (response != 200) {
-@@ -152,7 +152,8 @@ public interface AudioSource {
+@@ -152,7 +175,8 @@ public interface AudioSource {
                      if (!type.isStream()) {
                          throw new IOException("The provided URL is a stream, but that is not supported");
                      }
@@ -563,7 +677,18 @@ index 8b033a9..e4bf628 100644
                  }
              }
  
-@@ -198,6 +199,52 @@ public interface AudioSource {
+@@ -192,12 +216,63 @@ public interface AudioSource {
+             }) {
+                 SoundCache.updateCache(path, key, stream, new SoundCache.CacheMetadata(expiration, noCache, staleIfError));
+             }
++            if (contentLength > 0 && Files.size(path) < contentLength) {
++                Files.deleteIfExists(path);
++                SoundCache.updateCacheMetadata(key, null);
++                throw new java.io.EOFException("Only a part of the file arrived");
++            }
+         } catch (Throwable e) {
+             throw new CompletionException(e);
+         }
          return () -> Files.newInputStream(path);
      }
  
@@ -1758,6 +1883,21 @@ index 83795dd..f76bc5f 100644
      }
  
      @Override
+diff --git a/src/main/java/gg/moonflower/etched/client/sound/SoundCache.java b/src/main/java/gg/moonflower/etched/client/sound/SoundCache.java
+index 71c5c81..38f423f 100644
+--- a/src/main/java/gg/moonflower/etched/client/sound/SoundCache.java
++++ b/src/main/java/gg/moonflower/etched/client/sound/SoundCache.java
+@@ -138,6 +138,10 @@ public final class SoundCache {
+      * @return An input stream to the locally downloaded file
+      */
+     public static CompletableFuture<AudioSource> getAudioStream(String url, @Nullable DownloadProgressListener listener, AudioSource.AudioFileType type) {
++        CompletableFuture<AudioSource> old = SOURCE_CACHE.getIfPresent(url);
++        if (old != null && old.isCompletedExceptionally()) {
++            SOURCE_CACHE.invalidate(url); // A failed download must not count as the answer for the next five minutes
++        }
+         try {
+             return SOURCE_CACHE.get(url, () -> {
+                 try {
 diff --git a/src/main/java/gg/moonflower/etched/common/menu/EtchingMenu.java b/src/main/java/gg/moonflower/etched/common/menu/EtchingMenu.java
 index 24f6f37..9b33be0 100644
 --- a/src/main/java/gg/moonflower/etched/common/menu/EtchingMenu.java

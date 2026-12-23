@@ -72,7 +72,8 @@ public final class BrassTitleScreen extends TitleScreen {
         logoW = Math.min(Math.max(170, (int) (width * 0.36F)), (int) (height * 2.2F));
         logoH = logoW * LOGO_H / LOGO_W;
         logoX = Math.max(20, (int) (width * 0.05F));
-        int rows = settings.server().isEmpty() ? 5 : 6;
+        boolean wardrobe = EssentialWardrobe.available();
+        int rows = (settings.server().isEmpty() ? 5 : 6) + (wardrobe ? 1 : 0);
         int blockH = logoH + 34 + rows * BUTTON_GAP;
         logoY = Math.max(14, (height - blockH) / 2 - (int) (height * 0.05F));
         int y = logoY + logoH + 34;
@@ -93,6 +94,10 @@ public final class BrassTitleScreen extends TitleScreen {
         y += BUTTON_GAP;
         buttons.add(new MenuButton(logoX, y, BUTTON_W, BUTTON_H, Component.translatable("accords.menu.mods"), b -> openMods(), false));
         y += BUTTON_GAP;
+        if (wardrobe) {
+            buttons.add(new MenuButton(logoX, y, BUTTON_W, BUTTON_H, Component.translatable("accords.menu.wardrobe"), b -> EssentialWardrobe.open(), false));
+            y += BUTTON_GAP;
+        }
         buttons.add(new MenuButton(logoX, y, BUTTON_W, BUTTON_H, Component.translatable("menu.options"),
                 b -> minecraft.setScreen(new OptionsScreen(this, minecraft.options)), false));
         y += BUTTON_GAP;

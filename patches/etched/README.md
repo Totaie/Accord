@@ -12,7 +12,7 @@ links no longer play. This patch, against the 1.21.1 (NeoForge) source of 5.1.0:
 ```sh
 git clone --branch 1.21.x https://github.com/jacksonhardaway/etched && cd etched
 git checkout 9cecd79   # the 5.1.0 source this patch was made against
-git apply path/to/etched-5.1.0-accord1.patch
+git apply path/to/etched-5.1.0-accord2.patch
 ./gradlew build
 ```
 

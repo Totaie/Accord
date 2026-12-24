@@ -68,6 +68,9 @@ public final class Accords {
         modBus.addListener(Net::register);
         NeoForge.EVENT_BUS.register(AccordsEvents.class);
         NeoForge.EVENT_BUS.register(OpacHooks.class);
+        if (net.neoforged.fml.ModList.get().isLoaded("naturalist")) {
+            dev.accords.compat.NaturalistPartsFix.start();
+        }
         dev.accords.compat.StuckProjectiles.init();
         if (net.neoforged.fml.loading.FMLEnvironment.dist.isClient()) {
             modBus.addListener(dev.accords.compat.OdysseyQuestsFix::onClientSetup);

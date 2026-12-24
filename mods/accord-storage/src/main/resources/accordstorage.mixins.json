@@ -1,1 +1,1 @@
-{"required": true, "package": "accordstorage.mixin", "compatibilityLevel": "JAVA_21", "mixins": ["NetworkMixin", "ProxyAccessor", "HopperInsertMixin", "HelperInsertMixin", "TerminalMixin"], "injectors": {"defaultRequire": 1}}
+{"required": true, "package": "accordstorage.mixin", "compatibilityLevel": "JAVA_21", "mixins": ["NetworkMixin", "ProxyAccessor", "HopperInsertMixin", "HelperInsertMixin", "TerminalMixin", "ShiftCraftMixin"], "injectors": {"defaultRequire": 1}}

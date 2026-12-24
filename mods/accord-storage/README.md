@@ -7,6 +7,8 @@ network, hoppers and terminals made the server search every slot again on every 
   network);
 - finding the inventory behind a slot is a direct lookup instead of a search;
 - an open terminal reads the storage 4 times a second, and at once after the player's own clicks, instead of every tick;
+- shift + left click on the result of a crafting terminal crafts what lies in the grid, like a crafting table; shift + right click
+  makes a full stack from the storage (before, both did);
 - two bugs are gone: an inventory without slots no longer shifts the others, and a network no longer stays blocked after
   an error in one of its inventories.
 

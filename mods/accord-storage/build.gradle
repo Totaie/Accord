@@ -2,7 +2,7 @@ plugins {
     id 'java-library'
     id 'net.neoforged.moddev' version '2.0.113'
 }
-version = '1.0.0'
+version = '1.1.0'
 group = 'accordstorage'
 base { archivesName = 'accord-storage' }
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)

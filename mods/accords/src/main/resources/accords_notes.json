@@ -121,7 +121,7 @@
    "id": "seasons",
    "trigger": "item:minecraft:wheat_seeds|farmersdelight:tomato_seeds|farmersdelight:cabbage_seeds|farmersdelight:rice",
    "title": "Seasons",
-   "text": "Crops grow slowly out of season. A Calendar shows the date, and farms deep underground (below y 48) grow all year.",
+   "text": "Seasons change the land, the weather and the length of the day. Crops grow all year. A Calendar shows the date.",
    "icon": "sereneseasons:calendar",
    "entry": "b_settle_seasons",
    "priority": false
@@ -1011,7 +1011,7 @@
    "id": "snow",
    "trigger": "biome:minecraft:snowy_plains|minecraft:snowy_taiga|minecraft:grove|biomesoplenty:tundra|biomeswevegone:frosted_coniferous_forest|biomeswevegone:frosted_taiga|biomeswevegone:crimson_tundra|terralith:snowy_shield|terralith:snowy_maple_forest|terralith:wintry_forest|terralith:wintry_lowlands|terralith:siberian_taiga|terralith:siberian_grove",
    "title": "Snow country",
-   "text": "Cold, bright and very quiet.\n- Crops struggle up here: farm underground\n- Look for igloos\n- If a white hill breathes, step back",
+   "text": "Cold, bright and very quiet.\n- Open water freezes: put a light next to your farm's water\n- Look for igloos\n- If a white hill breathes, step back",
    "icon": "minecraft:snowball",
    "entry": "l_places_snow",
    "priority": false,

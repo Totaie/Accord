@@ -10,7 +10,7 @@ def entry(eid, name, icon, *pages):
 
 
 SETTLE = cat("b_settle", "1. Settle In", "farmersdelight:cooking_pot",
-             "Food, sleep, a backpack and your first loot. Seasons matter here.", [
+             "Food, sleep, a backpack and your first loot.", [
     entry("food", "Food That Fights For You", "farmersdelight:cutting_board",
           ["Farmer's Delight is the kitchen: a $(l)Cutting Board$(), knives, a $(l)Cooking Pot$() on a "
            "$(l)Stove$() (or campfire) and a $(l)Skillet$().",
@@ -21,8 +21,8 @@ SETTLE = cat("b_settle", "1. Settle In", "farmersdelight:cooking_pot",
            "Later, Slice & Dice and Central Kitchen let Create machines do the cooking."]),
     entry("seasons", "Seasons", "minecraft:wheat",
           ["Serene Seasons: each sub-season lasts 5 days, so a year is 60. The world starts in early spring.",
-           ["A crop's tooltip lists its seasons. Out of season it grows slowly, but it still grows.",
-            "Crops underground (below Y 48) ignore the seasons.",
+           ["Crops grow all year, in every season.",
+            "Snow falls in winter, but water only freezes where it is always cold.",
             "Summer days are longer and winter days shorter."],
            "Craft a Calendar to keep track. Seasons change the weather too: thunderstorms in summer, long "
            "rain fronts in autumn."]),

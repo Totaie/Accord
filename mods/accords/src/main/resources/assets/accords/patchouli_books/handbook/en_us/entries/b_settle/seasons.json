@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Serene Seasons: each sub-season lasts 5 days, so a year is 60. The world starts in early spring.$(li)A crop's tooltip lists its seasons. Out of season it grows slowly, but it still grows.$(li)Crops underground (below Y 48) ignore the seasons.",
+      "text": "Serene Seasons: each sub-season lasts 5 days, so a year is 60. The world starts in early spring.$(li)Crops grow all year, in every season.$(li)Snow falls in winter, but water only freezes where it is always cold.",
       "title": "Seasons"
     },
     {

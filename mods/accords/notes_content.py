@@ -59,8 +59,8 @@ NOTES = [
     # ---------------------------------------------------------------- homestead
     ("seasons", "item:minecraft:wheat_seeds|farmersdelight:tomato_seeds|farmersdelight:cabbage_seeds|farmersdelight:rice",
      "Seasons",
-     "Crops grow slowly out of season. A Calendar shows the date, and farms deep underground (below y 48) grow "
-     "all year.", "sereneseasons:calendar", "b_settle_seasons", False),
+     "Seasons change the land, the weather and the length of the day. Crops grow all year. A Calendar shows the "
+     "date.", "sereneseasons:calendar", "b_settle_seasons", False),
     ("food", "place:minecraft:campfire|minecraft:furnace|minecraft:smoker", "Eat well",
      "Cooked meals give Nourishment (no hunger loss) and Comfort (healing). A Cooking Pot over a campfire or "
      "stove is the place to start.", "farmersdelight:cooking_pot", "b_settle_food", False),

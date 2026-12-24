@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Cold, bright and very quiet.$(li)Crops struggle up here: farm underground.$(li)Look for igloos.$(li)If a white hill breathes, step back.",
+      "text": "Cold, bright and very quiet.$(li)Open water freezes: put a light next to your farm's water.$(li)Look for igloos.$(li)If a white hill breathes, step back.",
       "title": "Snow country"
     }
   ],

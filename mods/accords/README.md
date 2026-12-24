@@ -1,6 +1,6 @@
 # Accords
 
-The mod behind the [Accord](https://modrinth.com/modpack/accord-modpack) pack, for NeoForge 1.21.1. It needs Open
+The mod behind the [Accord](https://modrinth.com/modpack/brass-accord) pack, for NeoForge 1.21.1. It needs Open
 Parties and Claims (0.33+); everything else it works with is optional and simply stays off when it isn't there.
 
 ## Politics

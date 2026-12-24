@@ -1,10 +1,10 @@
 # What is in the pack
 
-Accord 2026.12.23 for Minecraft 1.21.1, NeoForge 21.1.268. Everything here is downloaded from its author's own Modrinth page.
+Accord 2026.12.24 for Minecraft 1.21.1, NeoForge 21.1.268. Everything here is downloaded from its author's own Modrinth page.
 
 Our own mod, [Accords](../mods/accords), is inside the pack file.
 
-## Mods (310)
+## Mods (312)
 
 | Name | Version | License |
 |---|---|---|
@@ -136,6 +136,7 @@ Our own mod, [Accords](../mods/accords), is inside the pack file.
 | [End's Delight](https://modrinth.com/mod/ends-delight) | 2.6.1+neoforge.1.21.1 | MIT |
 | [Ender Dragon Fight Remastered](https://modrinth.com/mod/edf-remastered) | 5.0.2+mod | GPL-3.0-only |
 | [Entity Culling](https://modrinth.com/mod/entityculling) | 1.12.3 | LicenseRef-tr7zw-Protective-License |
+| [Essential Mod](https://modrinth.com/mod/essential) | 1.5.3 | LicenseRef-All-Rights-Reserved |
 | [Etched](https://modrinth.com/mod/etched) | 5.1.0 | GPL-3.0-only |
 | [Euphoria Patches](https://modrinth.com/mod/euphoria-patches) | 1.11.8-r5.10.1-neoforge | MPL-2.0 |
 | [Explorer's Compass](https://modrinth.com/mod/explorers-compass) | 1.21.1-3.4.0-neoforge | CC-BY-NC-SA-4.0 |
@@ -292,6 +293,7 @@ Our own mod, [Accords](../mods/accords), is inside the pack file.
 | [Toni's Immersive Lanterns](https://modrinth.com/mod/immersive-lanterns) | 2.0.1+1.21.1-neoforge | LicenseRef-Tonis-MMC-License |
 | [TooManyRecipeViewers](https://modrinth.com/mod/tmrv) | 0.9.0+mc.21.1 | LicenseRef-OSL-3.0 |
 | [Towns and Towers](https://modrinth.com/mod/towns-and-towers) | 1.13.11 | CC-BY-NC-SA-4.0 |
+| [Trade Cycling](https://modrinth.com/mod/trade-cycling) | 1.0.23 | LicenseRef-All-Rights-Reserved |
 | [Traveler's Backpack](https://modrinth.com/mod/travelersbackpack) | 1.21.1-10.1.43 | LGPL-3.0-only |
 | [TxniLib](https://modrinth.com/mod/txnilib) | 2.1.0+1.21.1-neoforge | MIT |
 | [Typewriter Day Counter](https://modrinth.com/mod/typewriter-daycounter) | 1.2 | LicenseRef-Custom |

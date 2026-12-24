@@ -246,7 +246,7 @@ BIOMES = [
              "biomeswevegone:crimson_tundra|terralith:snowy_shield|terralith:snowy_maple_forest|"
              "terralith:wintry_forest|terralith:wintry_lowlands|terralith:siberian_taiga|terralith:siberian_grove",
      "Snow country", "Cold, bright and very quiet.",
-     ["Crops struggle up here: farm underground", "Look for igloos", "If a white hill breathes, step back"],
+     ["Open water freezes: put a light next to your farm's water", "Look for igloos", "If a white hill breathes, step back"],
      "minecraft:snowball"),
     ("reef", "biome:minecraft:warm_ocean|terralith:deep_warm_ocean", "Coral reef", "The brightest water in the world.",
      ["Take coral with Silk Touch, and keep it wet", "A great view for a house with a glass floor"],

@@ -53,6 +53,10 @@ Type them at the base:
 ## Good to know
 
 - It flies about 14 blocks per second.
-- **It does not see hills.** Give it a height above everything on the way.
+- **Hills:** with two Optical Sensors on a wired modem under the computer (one facing ahead, one facing down) it slows
+  down and climbs over what is in the way. It finds out by itself which one looks down. Without them, give it a height
+  above everything on the way. The server setting `optical_sensor_max_range` (15) limits its speed; 64 is better.
+- **Without Levitite:** the same parts under a hot air balloon work too: answer 0 when it asks how many Levitite it has.
+  Our balloon version lifts off about 20 seconds after the burner is lit and gets to about Y 180.
 - The radar looks ahead, up to 250 blocks. More than 8 solid blocks between the drone and a player hide that player.
 - Tested on a dedicated server: a patrol with a radius of 500 blocks, far from every player, and the landing at home.

@@ -40,7 +40,8 @@ local function drone()
   if not conf or conf.mode ~= "drone" then
     term.clear(); term.setCursorPos(1, 1)
     print("RECON DRONE - first start")
-    conf = { mode = "drone", name = ask("Name of this drone", "Drone " .. os.getComputerID()), pass = ask("Password (same as the base)") }
+    conf = { mode = "drone", name = ask("Name of this drone", "Drone " .. os.getComputerID()), pass = ask("Password (same as the base)"),
+      levitite = tonumber(ask("How many Levitite does it have (0 = it has a balloon)", "0")) or 0 }
     save(CONF, conf); autostart("drone")
   end
   if not sublevel or not sublevel.isInPlotGrid() then
@@ -67,7 +68,8 @@ local function drone()
   -- v blocks a second pushes with r - 10 v, so the speed for a wanted push can be worked out.
   local shifts = {}
   peripheral.find("Create_RotationSpeedController", function(n, p) shifts[#shifts + 1] = { name = n, p = p, sign = 1 } end)
-  table.sort(shifts, function(x, y) return x.name < y.name end)
+  -- The one behind comes first: in our design that is the lift, which then holds the height while the others are tried.
+  table.sort(shifts, function(x, y) if (x.name == "back") ~= (y.name == "back") then return x.name == "back" end return x.name < y.name end)
   local function rpm(m, r)
     r = math.max(-256, math.min(256, r)); r = r >= 0 and math.floor(r / 8 + 0.5) * 8 or -math.floor(-r / 8 + 0.5) * 8
     if m.rpm ~= r then m.p.setTargetSpeed(r * m.sign); m.rpm = r end
@@ -77,27 +79,68 @@ local function drone()
   local function allStop() for _, m in ipairs(shifts) do m.rpm = nil; rpm(m, 0) end end
   local motors = {}
   if #shifts < 3 then print("Found " .. #shifts .. " rotation speed controllers next to the computer, need 3 (left, right and lift).") return end
+  local function limit(n, m) return math.max(-m, math.min(m, n)) end
+  -- What the levitite's own friction holds back at a speed (strong when slow, weak when fast)
+  local LEVITITE = conf.levitite or 4
+  local function drag(v, slow, fast, total) return LEVITITE * 11 * (slow * math.exp(-total * total / 6) + fast) * v end
+
+  -- Climbing speed. A balloon never lifts exactly the weight and lifts less the higher it is, so what the propeller has
+  -- to add all the time ("trim") is found out while flying.
+  local trim = 0
+  local function climb(vy, v)
+    local e = vy - v.y
+    local force = 40 * e + trim + drag(vy, 2, 0.1, math.max(math.abs(vy), v:length()))
+    if math.abs(force) < 240 or force * e < 0 then trim = limit(trim + 1.5 * e, 240) end
+    push(motors.lift, limit(force, 250), v.y)
+  end
+  -- Waits, and stays at the same height meanwhile once the lift propeller is known.
+  local function pause(t)
+    for _ = 1, math.floor(t * 10 + 0.5) do
+      if motors.lift then local _, _, v = pose(); climb(0, v) end
+      sleep(0.1)
+    end
+  end
   local function learn()
-    motors = {}
+    motors, trim = {}, 0
     allStop(); sleep(1)
+    -- A balloon first has to fill. Wait until it is off the ground (or until nothing happens: then it hovers already).
+    local from = pose()
+    for _ = 1, 40 do
+      local p, _, v = pose()
+      if LEVITITE > 0 or (p - from):length() > 0.7 or v:length() > 1 then break end
+      sleep(0.5)
+    end
     for _, m in ipairs(shifts) do
       m.sign = 1
-      local _, yaw, v0, w0 = pose(); rpm(m, 64); sleep(0.8)
-      local _, _, v1, w1 = pose()
+      -- Both ways round, twice. The difference is the propeller; what stays the same is the balloon or the wind.
+      local _, yaw, v0, w0 = pose()
+      local dv, dw, before
+      local steady = true
+      for try = 1, 2 do
+        rpm(m, 64); pause(0.7)
+        local _, _, v1, w1 = pose(); rpm(m, -64); pause(0.7)
+        local _, _, v2, w2 = pose()
+        dv, dw = (v1 - v0) - (v2 - v1), (w1 - w0) - (w2 - w1)
+        if before and before:dot(dv) <= 0 then steady = false end
+        before, v0, w0 = dv, v2, w2
+      end
+      rpm(m, 0)
       local fx, fz = forward(yaw)
-      local up, ahead, turn = v1.y - v0.y, (v1.x - v0.x) * fx + (v1.z - v0.z) * fz, w1.y - w0.y
-      if math.abs(up) + math.abs(ahead) < 0.02 then -- no engine power
-      elseif math.abs(up) > math.abs(ahead) then motors.lift = m; m.flip = up < 0
+      local up, ahead, turn = dv.y / 2, (dv.x * fx + dv.z * fz) / 2, dw.y / 2
+      local flip
+      if not steady or math.abs(up) + math.abs(ahead) < 0.05 then -- no engine power, or it was just leaving the ground
+      elseif math.abs(up) > math.abs(ahead) then motors.lift = m; flip = up < 0
       else
-        m.flip = ahead < 0
+        flip = ahead < 0
         -- pushing forward on the right side turns the nose left (a positive turn around the up axis)
         if (turn > 0) == (ahead > 0) then motors.right = m else motors.left = m end
       end
-      rpm(m, -64); sleep(0.8); rpm(m, 0); sleep(0.6)
-      if m.flip then m.sign = -1 end
+      if flip then m.sign = -1 end
+      m.rpm = nil; rpm(m, 0); pause(0.4)
     end
+    if motors.lift and motors.left and motors.right then return true end
     allStop()
-    return motors.lift and motors.left and motors.right and true or false
+    return false
   end
   local ok, note = false, "testing motors"
   print(conf.name .. ": testing motors...")
@@ -110,26 +153,56 @@ local function drone()
     for _, m in ipairs(shifts) do if (m.rpm or 0) ~= 0 and m.p.getSpeed() == 0 then return true end end
   end
 
+  local back = false
   local function goal()
     if st.task == "patrol" then return st.route[st.leg], 18
     elseif st.task == "home" or st.task == "land" then return st.home, 4
-    elseif st.task == "goto" then return st.to, 6 end
+    elseif st.task == "goto" then return st.to, 6
+    elseif st.task == "hover" then
+      -- Stay at this place: go back when the drone has drifted away.
+      local p = pose()
+      if not st.at then st.at = { x = p.x, z = p.z }; back = false; save("recon.state", st) end
+      local d = math.sqrt((st.at.x - p.x) ^ 2 + (st.at.z - p.z) ^ 2)
+      if d > 5 then back = true elseif d < 1.5 then back = false end
+      if back then return st.at, 1.5 end
+    end
   end
   local function wrap(a) return (a + math.pi) % (2 * math.pi) - math.pi end
 
-  -- What the levitite's own friction holds back at a speed (strong when slow, weak when fast)
-  local LEVITITE = conf.levitite or 4
-  local function drag(v, slow, fast, total) return LEVITITE * 11 * (slow * math.exp(-total * total / 6) + fast) * v end
-  local function limit(n, m) return math.max(-m, math.min(m, n)) end
+  -- Optical sensors, both optional: one looks ahead (hills), one looks down (height above the ground). Which is which is
+  -- seen at the first climb: the one that looks down gets further from the ground.
+  local eyes, reach, first = {}, 0, nil
+  peripheral.find("optical_sensor", function(n, s)
+    for _, range in ipairs { 64, 48, 32, 24, 15 } do if pcall(s.setRange, range) and s.getRange() == range then break end end
+    eyes[#eyes + 1] = { name = n, s = s }; reach = math.max(reach, s.getRange())
+  end)
+  local function look(name)
+    for _, e in ipairs(eyes) do if e.name == name then return e.s.hasHit() and e.s.getDistance() or nil end end
+  end
+  local function whichEye(p)
+    if conf.below or #eyes == 0 then return end
+    if not first or p.y < first.y then first = { y = p.y }; for _, e in ipairs(eyes) do first[e.name] = e.s.hasHit() and e.s.getDistance() or nil end end
+    if p.y - first.y < 4 then return end
+    for _, e in ipairs(eyes) do
+      local d = e.s.hasHit() and e.s.getDistance()
+      if d and first[e.name] and math.abs(d - first[e.name] - (p.y - first.y)) < 1.5 then conf.below = e.name end
+    end
+    for _, e in ipairs(eyes) do if e.name ~= conf.below then conf.ahead = e.name end end
+    if conf.below or p.y - first.y > 12 then conf.below = conf.below or "none"; save(CONF, conf) end
+  end
 
+  local hillUntil, ground = 0, nil
   local function fly()
     while not ok do
+      whichEye((pose()))
       ok = learn()
-      note = ok and "ready" or "engines not running: put fuel in all three"
+      note = ok and "ready" or motors.lift and "engines not running: put fuel in all three" or "can't lift off yet: burner on? fuel in all three engines?"
       print(note)
       if not ok then sleep(6) end
     end
     local top = conf.speed or 16
+    -- It has to be able to stop within what the sensor sees.
+    if conf.ahead or #eyes > 0 then top = math.min(top, math.sqrt(6 * math.max(1, reach - 5))) end
     while true do
       local p, yaw, v, w, up = pose()
       local to, near = goal()
@@ -137,10 +210,13 @@ local function drone()
       local fx, fz = forward(yaw)
       local ahead = v.x * fx + v.z * fz
       local wantY, vf, turn = st.y, 0, 0
+      whichEye(p)
+      ground = look(conf.below)
       if to then
         local dx, dz = to.x - p.x, to.z - p.z
         local dist = math.sqrt(dx * dx + dz * dz)
         st.togo = round(dist)
+        if st.task ~= "hover" then st.at = nil end
         if dist < near then
           if st.task == "patrol" then
             st.leg = st.leg % #st.route + 1
@@ -157,6 +233,12 @@ local function drone()
         -- Aim where the push has to go: towards the target, and against any sideways drift.
         local ux, uz = dx / math.max(dist, 0.1), dz / math.max(dist, 0.1)
         local ax, az = ux * fast + 0.8 * (ux * fast - v.x), uz * fast + 0.8 * (uz * fast - v.z)
+        if not st.takeoff and dist > 12 and conf.ahead then
+          local d = look(conf.ahead)
+          if d and d < 8 + ahead * 3.2 then hillUntil = os.clock() + 1.5; fast = math.min(fast, math.max(0, (d - 6) * 0.35)) end
+          if os.clock() < hillUntil then wantY = math.max(wantY, p.y + 14); fast = math.min(fast, 5) end
+          if ground and ground < 10 then wantY = math.max(wantY, p.y + 11 - ground) end
+        end
         if fast > 0.5 then
           local err = wrap(math.atan2(ax, -az) - yaw)
           vf = fast * math.max(0, math.cos(err)) ^ 2
@@ -165,12 +247,11 @@ local function drone()
       end
       -- Turning right is a negative turn around the up axis.
       local side = limit(40 * (turn + w.y), 36)
-      local thrust = limit(12 * (vf - ahead) + drag(vf, 1.5, 0.05, math.max(vf, ahead)) + (vf > 2 and ahead < 3 and 40 or 0), 170)
+      local thrust = limit(25 * (vf - ahead) + drag(vf, 1.5, 0.05, math.max(vf, ahead)) + (vf > 2 and ahead < 3 and 40 or 0), 170)
       local ey = wantY - p.y
-      local vy = math.abs(ey) < 0.7 and 0 or limit(ey * 0.5, 5)
-      local lift = limit(16 * (vy - v.y) + drag(vy, 2, 0.1, math.max(math.abs(vy), v:length())), 130)
+      local vy = math.abs(ey) < 0.5 and 0 or limit(ey * 0.25, 5)
       if up.y < 0.6 then thrust = 0 end
-      push(motors.lift, lift, v.y); push(motors.left, thrust / 2 + side, ahead); push(motors.right, thrust / 2 - side, ahead)
+      climb(vy, v); push(motors.left, thrust / 2 + side, ahead); push(motors.right, thrust / 2 - side, ahead)
       st.tilt = up.y
       if st.task == "land" and wantY == st.home.y and math.abs(ey) < 1.2 and math.abs(v.y) < 0.5 then st.task = "hover"; st.y = st.home.y; save("recon.state", st); note = "home" end
       sleep(0.1)
@@ -197,7 +278,8 @@ local function drone()
       local p, _, v = pose()
       if ok and dead() then note = "NO POWER, engines out of fuel" elseif note:find("NO POWER") then note = "ready" end
       send({ kind = "status", x = round(p.x), y = round(p.y), z = round(p.z), speed = round(math.sqrt(v.x * v.x + v.z * v.z) * 10) / 10,
-        task = st.task, leg = st.leg, legs = st.route and #st.route, togo = st.togo, tilt = st.tilt and round(st.tilt * 100), note = note, radar = radar ~= nil })
+        task = st.task, leg = st.leg, legs = st.route and #st.route, togo = st.togo, tilt = st.tilt and round(st.tilt * 100), note = note, radar = radar ~= nil,
+        ground = ground and round(ground), trim = round(trim), hill = os.clock() < hillUntil or nil })
       sleep(2)
     end
   end
@@ -206,7 +288,7 @@ local function drone()
     while true do
       local _, _, _, _, m = os.pullEvent("modem_message")
       if type(m) == "table" and m.recon and m.pass == conf.pass and m.order and (not m.to or m.to == conf.name) then
-        note = "ready"; st.takeoff = true
+        note = "ready"; st.takeoff = true; st.at = nil
         if m.order == "patrol" then st.route, st.leg, st.laps, st.want, st.y, st.task = m.route, 1, 0, m.laps, m.y, "patrol"
         elseif m.order == "goto" then st.to, st.y, st.task = { x = m.x, z = m.z }, m.y or st.y, "goto"
         elseif m.order == "home" then st.task = "home"

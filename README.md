@@ -18,7 +18,7 @@ we made ourselves. Every other mod in the pack comes from its own author's page;
 |---|---|---|
 | [`mods/accords`](mods/accords) | The pack's own mod: divisions, treaties and sieges, place guides, paths, the menu, voice that sculk can hear, waypoints kept on the server, flight beacon and launch console, the drone program | MIT |
 | [`mods/accord-storage`](mods/accord-storage) | A server add-on that makes Tom's Simple Storage networks cost far less | MIT |
-| [`patches/etched`](patches/etched) | A patch for Etched 5.1.0 so SoundCloud links and internet radio streams play again | GPL-3.0 |
+| [`patches/etched`](patches/etched) | A patch for Etched 5.1.0 so SoundCloud links and internet radio streams play again, and album covers show better pictures | GPL-3.0 |
 | [`datapack/BrassAccordQuiet`](datapack/BrassAccordQuiet) | Recipe fixes, quieter pop-ups, vein mining tags, and the dragon fight only ticking when somebody is in the End | MIT |
 | [`docs/drone`](docs/drone) | How to build the reconnaissance drone, with a schematic | MIT |
 | [`art`](art) | The logo, and the small voxel renderer that draws it | MIT |

@@ -45,7 +45,7 @@ index a83ba45..f6bb584 100644
 \ No newline at end of file
 +}
 diff --git a/gradle.properties b/gradle.properties
-index 60617d0..8476ac1 100644
+index 60617d0..6ba60fe 100644
 --- a/gradle.properties
 +++ b/gradle.properties
 @@ -1,8 +1,8 @@
@@ -73,7 +73,7 @@ index 60617d0..8476ac1 100644
  mod_name=Etched
  mod_license=GPLv3
 -mod_version=5.1.0
-+mod_version=5.1.0+accord2
++mod_version=5.1.0+accord3
  mod_authors=Ocelot, Jackson, Farcr (Art), AstraZoey (Sound Design)
  mod_description=A new form of entertainment.
  mod_group_id=gg.moonflower
@@ -400,8 +400,39 @@ index 0000000..1f58cb4
 +        return null;
 +    }
 +}
+diff --git a/src/main/java/gg/moonflower/etched/api/sound/download/SongPicture.java b/src/main/java/gg/moonflower/etched/api/sound/download/SongPicture.java
+new file mode 100644
+index 0000000..1e7ad04
+--- /dev/null
++++ b/src/main/java/gg/moonflower/etched/api/sound/download/SongPicture.java
+@@ -0,0 +1,25 @@
++package gg.moonflower.etched.api.sound.download;
++
++import java.util.Optional;
++import java.util.regex.Matcher;
++import java.util.regex.Pattern;
++
++/**
++ * Songs that a server keeps for its players (<code>/radio/&lt;32 hex digits&gt;.mp3</code>) have their picture next to them, as <code>.jpg</code>.
++ */
++public final class SongPicture {
++
++    private static final Pattern SONG = Pattern.compile("(https?://[^/?#]+/radio/[0-9a-f]{32})\\.mp3(?:\\?.*)?");
++
++    private SongPicture() {
++    }
++
++    /**
++     * @param url The address of a song
++     * @return The address of its picture, or nothing if it is not such a song
++     */
++    public static Optional<String> of(String url) {
++        Matcher matcher = SONG.matcher(url);
++        return matcher.matches() ? Optional.of(matcher.group(1) + ".jpg") : Optional.empty();
++    }
++}
 diff --git a/src/main/java/gg/moonflower/etched/api/sound/download/SoundSourceManager.java b/src/main/java/gg/moonflower/etched/api/sound/download/SoundSourceManager.java
-index 11e03df..4510159 100644
+index 11e03df..5bd80b9 100644
 --- a/src/main/java/gg/moonflower/etched/api/sound/download/SoundSourceManager.java
 +++ b/src/main/java/gg/moonflower/etched/api/sound/download/SoundSourceManager.java
 @@ -61,7 +61,8 @@ public final class SoundSourceManager {
@@ -414,6 +445,15 @@ index 11e03df..4510159 100644
                  } catch (Throwable t) {
                      throw new CompletionException("Failed to download audio: " + url, t);
                  }
+@@ -120,7 +121,7 @@ public final class SoundSourceManager {
+     public static CompletableFuture<AlbumCover> resolveAlbumCover(String url, @Nullable DownloadProgressListener listener, Proxy proxy, ResourceManager resourceManager) {
+         Optional<SoundDownloadSource> sourceOptional = SOURCES.stream().filter(s -> s.isValidUrl(url)).findFirst();
+         if (sourceOptional.isEmpty()) {
+-            return CompletableFuture.completedFuture(AlbumCover.EMPTY);
++            return SongPicture.of(url).map(AlbumCoverCache::requestResource).orElseGet(() -> CompletableFuture.completedFuture(AlbumCover.EMPTY));
+         }
+ 
+         SoundDownloadSource source = sourceOptional.get();
 diff --git a/src/main/java/gg/moonflower/etched/api/sound/metadata/IcyMetadataInputStream.java b/src/main/java/gg/moonflower/etched/api/sound/metadata/IcyMetadataInputStream.java
 new file mode 100644
 index 0000000..aa91b3d
@@ -1835,6 +1875,66 @@ index 0000000..aa73907
 +                || first == 198 && (second == 18 || second == 19);
 +    }
 +}
+diff --git a/src/main/java/gg/moonflower/etched/client/AlbumCoverCache.java b/src/main/java/gg/moonflower/etched/client/AlbumCoverCache.java
+index cd55b0a..5358da6 100644
+--- a/src/main/java/gg/moonflower/etched/client/AlbumCoverCache.java
++++ b/src/main/java/gg/moonflower/etched/client/AlbumCoverCache.java
+@@ -6,6 +6,7 @@ import com.google.gson.JsonParser;
+ import com.mojang.blaze3d.platform.NativeImage;
+ import com.mojang.blaze3d.platform.TextureUtil;
+ import gg.moonflower.etched.api.record.AlbumCover;
++import gg.moonflower.etched.api.util.SafeHttpConnection;
+ import gg.moonflower.etched.client.render.item.AlbumCoverItemRenderer;
+ import gg.moonflower.etched.client.render.item.AlbumImageProcessor;
+ import gg.moonflower.etched.core.Etched;
+@@ -31,6 +32,7 @@ import java.nio.charset.StandardCharsets;
+ import java.nio.file.Files;
+ import java.nio.file.Path;
+ import java.nio.file.StandardCopyOption;
++import java.util.Map;
+ import java.util.concurrent.CompletableFuture;
+ import java.util.concurrent.CompletionException;
+ import java.util.concurrent.TimeUnit;
+@@ -206,8 +208,8 @@ public final class AlbumCoverCache {
+     }
+ 
+     public static InputStream get(String url) throws IOException {
+-        HttpURLConnection connection = (HttpURLConnection) new URL(url).openConnection();
+-        connection.addRequestProperty("User-Agent", "Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/537.11 (KHTML, like Gecko) Chrome/23.0.1271.95 Safari/537.11");
++        // Follows redirects from http to https too, which Java does not do by itself
++        HttpURLConnection connection = SafeHttpConnection.open(new URL(url), Minecraft.getInstance().getProxy(), "GET", Map.of("User-Agent", "Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/537.11 (KHTML, like Gecko) Chrome/23.0.1271.95 Safari/537.11"), 10000, 20000);
+         InputStream stream = connection.getInputStream();
+ 
+         if (connection.getResponseCode() != 200) {
+diff --git a/src/main/java/gg/moonflower/etched/client/render/item/AlbumImageProcessor.java b/src/main/java/gg/moonflower/etched/client/render/item/AlbumImageProcessor.java
+index 4f036b2..fcc5f3f 100644
+--- a/src/main/java/gg/moonflower/etched/client/render/item/AlbumImageProcessor.java
++++ b/src/main/java/gg/moonflower/etched/client/render/item/AlbumImageProcessor.java
+@@ -20,14 +20,18 @@ public final class AlbumImageProcessor {
+     public static NativeImage apply(NativeImage image, NativeImage overlay) {
+         NativeImage result = new NativeImage(overlay.getWidth(), overlay.getHeight(), true);
+ 
+-        float xFactor = (float) image.getWidth() / (float) (overlay.getWidth() * 2);
+-        float yFactor = (float) image.getHeight() / (float) (overlay.getHeight() * 2);
++        // Covers are square: of a wide picture, like the still of a video, take the middle
++        int size = Math.min(image.getWidth(), image.getHeight());
++        int left = (image.getWidth() - size) / 2;
++        int top = (image.getHeight() - size) / 2;
++        float xFactor = (float) size / (float) (overlay.getWidth() * 2);
++        float yFactor = (float) size / (float) (overlay.getHeight() * 2);
+         for (int m = 0; m < overlay.getWidth(); ++m) {
+             for (int n = 0; n < overlay.getHeight(); ++n) {
+-                int x1 = (int) (xFactor * m * 2);
+-                int x2 = (int) (xFactor * (m * 2 + 1));
+-                int y1 = (int) (yFactor * n * 2);
+-                int y2 = (int) (yFactor * (n * 2 + 1));
++                int x1 = left + (int) (xFactor * m * 2);
++                int x2 = left + (int) (xFactor * (m * 2 + 1));
++                int y1 = top + (int) (yFactor * n * 2);
++                int y2 = top + (int) (yFactor * (n * 2 + 1));
+                 int baseColor = alphaBlend(image.getPixelRGBA(x1, y1), image.getPixelRGBA(x2, y1), image.getPixelRGBA(x1, y2), image.getPixelRGBA(x2, y2));
+                 int overlayColor = overlay.getPixelRGBA(m, n);
+                 result.setPixelRGBA(m, n, (overlayColor & 0xFF000000) | multiply(baseColor, overlayColor, 16) | multiply(baseColor, overlayColor, 8) | multiply(baseColor, overlayColor, 0));
 diff --git a/src/main/java/gg/moonflower/etched/client/screen/RadioScreen.java b/src/main/java/gg/moonflower/etched/client/screen/RadioScreen.java
 index 83795dd..f76bc5f 100644
 --- a/src/main/java/gg/moonflower/etched/client/screen/RadioScreen.java
@@ -2242,6 +2342,37 @@ index 0000000..39356f8
 +
 +        assertEquals(insecure, ShareLinks.toDirectAudioUrl(insecure));
 +        assertEquals(lookalike, ShareLinks.toDirectAudioUrl(lookalike));
++    }
++}
+diff --git a/src/test/java/gg/moonflower/etched/api/sound/download/SongPictureTest.java b/src/test/java/gg/moonflower/etched/api/sound/download/SongPictureTest.java
+new file mode 100644
+index 0000000..f86fd76
+--- /dev/null
++++ b/src/test/java/gg/moonflower/etched/api/sound/download/SongPictureTest.java
+@@ -0,0 +1,25 @@
++package gg.moonflower.etched.api.sound.download;
++
++import org.junit.jupiter.api.Test;
++
++import java.util.Optional;
++
++import static org.junit.jupiter.api.Assertions.assertEquals;
++
++class SongPictureTest {
++
++    private static final String SONG = "http://play.example.com:25565/radio/0123456789abcdef0123456789abcdef";
++
++    @Test
++    void songOfAServerHasItsPictureNextToIt() {
++        assertEquals(Optional.of(SONG + ".jpg"), SongPicture.of(SONG + ".mp3"));
++        assertEquals(Optional.of(SONG + ".jpg"), SongPicture.of(SONG + ".mp3?2"));
++    }
++
++    @Test
++    void otherAddressesHaveNone() {
++        for (String url : new String[]{"https://example.com/song.mp3", "https://example.com/radio/song.mp3", SONG + ".ogg", "ftp" + SONG.substring(4) + ".mp3", "https://example.com/?x=" + SONG + ".mp3", ""}) {
++            assertEquals(Optional.empty(), SongPicture.of(url), url);
++        }
 +    }
 +}
 diff --git a/src/test/java/gg/moonflower/etched/api/sound/metadata/IcyMetadataInputStreamTest.java b/src/test/java/gg/moonflower/etched/api/sound/metadata/IcyMetadataInputStreamTest.java

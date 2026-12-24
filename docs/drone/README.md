@@ -40,6 +40,43 @@ By hand: these parts touch an **advanced computer**, seen from behind the drone:
 2. On the drone's computer run `recon drone`. Give it a name and the same password as the base.
 3. Hold right click on the Physics Assembler and push the mouse up. The drone tests its motors first, then hovers.
 
+## The airship: over mountains, without Levitite
+
+![The airship](airship.jpg)
+
+[`recon-airship.nbt`](recon-airship.nbt) is a bigger drone (287 blocks) that regulates its own burner and flies up to about
+Y 350. That is where the air ends: in the Brass Accord world the last air is at Y 384, which is also the top of the world.
+
+- The core is the same as above. A **Redstone Relay** hangs on the wired modem under the computer with the **Adjustable
+  Burner** beside it. The program sets the flame through the relay. Set the burner itself to about **240**.
+- The balloon is open at the bottom and hangs straight above the burner. Its walls and its roof have to be closed.
+- Two **drive propellers on each side**, on one shaft. The rear one of each pair has to push the same way as the front one:
+  click it once with a wrench if it blows against it (the schematic already has it right).
+- Each engine has a barrel and a hopper. A barrel full of charcoal lasts about 38 hours.
+- Leave about 10 blocks free all around it. The balloon needs about 30 seconds before it lifts off.
+
+## The map wall
+
+With **Tom's Peripherals** the base shows the world from above: a dot for the drone, a **red line** where it flew and a
+**yellow line** where it is going to fly.
+
+- Schematics: [`recon-map-wall.nbt`](recon-map-wall.nbt) (10 x 6 monitors) and
+  [`recon-map-wall-small.nbt`](recon-map-wall-small.nbt) (7 x 4).
+- By hand: monitors in a rectangle, the **GPU** against the lower left one (seen from the front), the base computer against
+  the GPU, the ender modem against the computer.
+- It needs four files on the base computer: `map.far`, `map.near`, `map.info` and `map.heights`. They are made from a map
+  exported by Xaero's World Map and from the world's height data, with [`mkmap.py`](mkmap.py). Drag them onto the open
+  computer, not more than 512 KB at once. `map.heights` is passed on to the drone by itself.
+
+| Button | What it does |
+|---|---|
+| click on the map (FLY) | it flies there and waits |
+| ROUTE | click any number of points, then START |
+| AREA | click two corners, choose ROWS, COLUMNS or DIAGONAL, then START: it searches the area and comes home |
+| NW to SE, STEP | one step in that direction, 100 to 1000 blocks |
+| STOP, HOME | stay here, come back and land |
+| - and +, FOLLOW | zoom, keep the drone in the picture |
+
 ## Orders
 
 Type them at the base:
@@ -48,15 +85,18 @@ Type them at the base:
 |---|---|
 | `patrol X Z RADIUS [HEIGHT] [LAPS]` | flies around that point and comes home |
 | `goto X Z [HEIGHT]` | flies there and waits |
+| `sweep X1 Z1 X2 Z2 [ew, ns or diag]` | flies back and forth over that area and comes home |
+| `above N` | how high above the ground it flies (60) |
 | `home`, `hover`, `sethome` | come back, stop here, make this the landing place |
 
 ## Good to know
 
 - It flies about 14 blocks per second.
-- **Hills:** with two Optical Sensors on a wired modem under the computer (one facing ahead, one facing down) it slows
-  down and climbs over what is in the way. It finds out by itself which one looks down. Without them, give it a height
-  above everything on the way. The server setting `optical_sensor_max_range` (15) limits its speed; 64 is better.
-- **Without Levitite:** the same parts under a hot air balloon work too: answer 0 when it asks how many Levitite it has.
-  Our balloon version lifts off about 20 seconds after the burner is lit and gets to about Y 180.
+- **Mountains:** with `map.heights` it stays 60 blocks above the highest ground around it, starts climbing early enough and
+  flies around summits that are too high. Two Optical Sensors on the wired modem under the computer (one ahead, one down)
+  are a second pair of eyes. Without that file, give it a height above everything on the way. The server setting
+  `optical_sensor_max_range` (15) limits what the sensors see; 64 is better.
+- **Small balloon:** the same parts under a small hot air balloon work too: answer 0 when it asks how many Levitite it has.
+  It lifts off about 20 seconds after the burner is lit and gets to about Y 180.
 - The radar looks ahead, up to 250 blocks. More than 8 solid blocks between the drone and a player hide that player.
 - Tested on a dedicated server: a patrol with a radius of 500 blocks, far from every player, and the landing at home.

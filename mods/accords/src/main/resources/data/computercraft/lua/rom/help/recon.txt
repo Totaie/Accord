@@ -6,6 +6,15 @@ A monitor next to it shows the same list. When a
 new player is seen, a speaker rings and the
 computer gives a redstone signal for 5 seconds.
 
+MAP WALL: monitors of Tom's Peripherals (7 x 4 or
+10 x 6). The GPU touches the lower left monitor,
+the computer touches the GPU. Red: where it flew.
+Yellow: where it will fly. Click the map to send it
+there; ROUTE: click points, then START. AREA: click
+two corners, choose rows, columns or diagonal, then
+START. The files of the map (map.far, map.near,
+map.info, map.heights) go on the base computer.
+
 DRONE (all of these touch the computer):
  left, right, behind: Rotation Speed Controller,
    each with a fuelled Portable Engine on its shaft
@@ -14,20 +23,25 @@ DRONE (all of these touch the computer):
 On each controller sits a Large Cogwheel. The left
 and right ones turn a Propeller facing forward, the
 rear one drives the Gearbox, which turns a Propeller
-facing up. Add 4 Levitite above the engines (it
-carries 40; the drone weighs about 21), two feet,
-a Flight Beacon (keeps it loaded far away) and a
-Physics Assembler. Glue it all together with Super
-Glue, run
+facing up. It hangs on 4 Levitite, on a small
+balloon, or on an airship with a Redstone Relay
+beside its burner (the program sets the flame).
+A Flight Beacon keeps it loaded far away. Glue it all
+together, run
   recon drone
 type the same password as at the base. Then hold
 right click on the Physics Assembler and push the
 mouse up. It tests its motors first.
 
 ORDERS (type them at the base):
-  patrol X Z RADIUS [HEIGHT] [LAPS]
   goto X Z [HEIGHT]     home     hover     sethome
-It does not see hills: pick a height above them.
+  patrol X Z RADIUS [HEIGHT] [LAPS]
+  sweep X1 Z1 X2 Z2 [ew|ns|diag]
+  above N   (blocks above the ground, 60)
+With map.heights it follows the ground and goes
+around what is too high. Without that file it does
+not see hills far ahead: pick a height above them.
+Nothing flies above Y 350: the air ends there.
 It looks forward, up to 250 blocks away. More than
 8 solid blocks hide a player. A stack of coal in
 each engine is about 85 minutes.

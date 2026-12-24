@@ -25,7 +25,8 @@
     "VoxyMissingBiomeMixin",
     "ChunksmithRebuildMixin",
     "ChunksmithCodecMixin",
-    "ChunksmithRegionMixin"
+    "ChunksmithRegionMixin",
+    "TerminalScrollMixin"
   ],
   "injectors": {
     "defaultRequire": 0

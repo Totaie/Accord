@@ -171,7 +171,7 @@ public final class AccordsConfig {
                         "The louder the voice, the further it is heard.")
                 .define("vibrations", true);
         VOICE_QUIETEST = b.comment("How loud a voice has to be before anything hears it, in decibels: 0 is the loudest a microphone can send, normal",
-                        "talking is about -30 to -20, breathing and background noise are below -40. Higher (closer to 0) = less sensitive.")
+                        "talking is about -30 to -20. Higher (closer to 0) = less sensitive. Noises that are not a voice never count.")
                 .defineInRange("quietest", -36, -90, 0);
         VOICE_LOUDEST = b.comment("From this loudness on, a voice is heard at the full range (shouting).")
                 .defineInRange("loudest", -14, -90, 0);

@@ -39,7 +39,7 @@ public final class VoicePlugin implements VoicechatPlugin {
                 loudness.reset();
                 return Loudness.SILENCE;
             }
-            return loudness.add(Loudness.decibels(decoder.decode(packet)));
+            return loudness.add(decoder.decode(packet));
         }
 
         synchronized void close() {

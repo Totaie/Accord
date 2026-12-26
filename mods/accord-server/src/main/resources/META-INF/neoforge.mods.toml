@@ -1,0 +1,22 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+[[mods]]
+modId="accordserver"
+version="1.0.0"
+displayName="Accord Server"
+description="Small fixes for the Brass Accord server: ships that are half inside loaded terrain no longer cause lag, and graves open for everybody after a while. Server only."
+[[mixins]]
+config="accordserver.mixins.json"
+[[dependencies.accordserver]]
+modId="sable"
+type="required"
+versionRange="[2.0.7]"
+ordering="AFTER"
+side="BOTH"
+[[dependencies.accordserver]]
+modId="gravestone"
+type="required"
+versionRange="[1.21.1-1.0.40,)"
+ordering="AFTER"
+side="BOTH"

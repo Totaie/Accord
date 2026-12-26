@@ -1,0 +1,1 @@
+{"required": true, "package": "accordserver.mixin", "compatibilityLevel": "JAVA_21", "mixins": ["TerrainMixin", "GraveMixin"], "injectors": {"defaultRequire": 1}}

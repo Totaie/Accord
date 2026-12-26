@@ -82,15 +82,27 @@ With **Tom's Peripherals** the base shows the world from above: a dot for the dr
 
 ## The silo drone
 
-[`recon-silo-drone.nbt`](recon-silo-drone.nbt): the airship with a round, tall balloon (348 blocks). It turns inside a circle
-of 11 blocks, so it fits a shaft that is 16 blocks wide. The older airship needs 17 blocks just to turn.
+![The silo drone](silo-drone.jpg)
+
+[`recon-silo-drone.nbt`](recon-silo-drone.nbt): a round airship (383 blocks, 20 high) that turns inside a circle of 12 blocks,
+so it fits a shaft that is 16 blocks wide. The older airship needs 17 blocks just to turn. It is also the fastest one: 12
+propellers with an engine for every two of them and a balloon without needless corners make 13.5 blocks per second (the older
+airship: 7.8).
+
+It has seven engines. Put charcoal or coal in the barrel above each one, and TNT in the dispenser. Set the burner to 340
+(its number box, or leave it at 500).
 
 1. Near the door: a computer with an ender modem. Run `recon door`, same password. It asks how long the door stays open after a
    redstone pulse (0 = as long as the signal is on). The computer gives redstone on every free side; a Redstone Link works.
+   Don't let the computer touch a Sequenced Gearshift: Create ignores redstone there as soon as a computer is attached.
 2. At the base: `silo TOP X Z`. TOP is the height of the door, X and Z are the middle of the shaft (the line between the two
    middle blocks for an even width).
-3. Give it an order. It goes to the middle, climbs, waits 17 blocks below the door, asks for the door and leaves when it is open.
-   On the way home it waits 27 blocks above, asks again and comes down. A lid of up to 16 blocks can swing above the hole.
+3. Give it an order. It goes to the middle, climbs, waits 28 blocks below the door, asks for the door and leaves when it is open.
+   It stays above the silo until the door is shut again (its Flight Beacon keeps the door running), then it flies off.
+   On the way home it waits 28 blocks above, asks again and comes down. A lid of up to 16 blocks can swing up or down
+   without touching it. The door has to stay open for about 25 seconds.
+
+Only envelopes and wool keep the hot air in: put lights and other decoration outside on the balloon.
 
 **Bombs:** a dispenser facing down under the redstone relay (part of the silo drone). `bomb X Z 4`, or BOMB on the map wall, then
 a click, then START. It hangs still about 30 blocks above the highest thing there, drops them one by one and comes home.
@@ -111,7 +123,8 @@ Type them at the base:
 
 ## Good to know
 
-- It flies about 14 blocks per second.
+- **Speed:** every envelope and every wool block of a balloon holds it back, wherever it is. More propellers (each two need
+  their own engine) and fewer envelopes make it faster; a Levitite drone has the least drag of all.
 - **Mountains:** with `map.heights` it stays 60 blocks above the highest ground around it, starts climbing early enough and
   flies around summits that are too high. Two Optical Sensors on the wired modem under the computer (one ahead, one down)
   are a second pair of eyes. Without that file, give it a height above everything on the way. The server setting

@@ -47,7 +47,8 @@ ORDERS (type them at the base):
 
 SILO: 16 blocks wide for the silo drone. The drone
 goes up the middle, waits below the door until it is
-open, and comes home the same way. A computer with
+open, stays above it until the door is shut and
+comes home the same way. A computer with
 an ender modem near the door runs
   recon door
 It gives redstone (or put a Redstone Link next to it)

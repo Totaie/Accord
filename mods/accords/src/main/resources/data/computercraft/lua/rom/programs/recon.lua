@@ -84,9 +84,11 @@ local function drone()
 
   local st = load("recon.state", { task = "hover" })
   local function pose()
-    local p = sublevel.getLogicalPose()
+    -- every question costs a tick: all three at the same time
+    local p, v, w
+    parallel.waitForAll(function() p = sublevel.getLogicalPose() end, function() v = sublevel.getLinearVelocity() end, function() w = sublevel.getAngularVelocity() end)
     local f = p.orientation * vector.new(0, 0, -1)
-    return p.position, math.atan2(f.x, -f.z), sublevel.getLinearVelocity(), sublevel.getAngularVelocity(), p.orientation * vector.new(0, 1, 0)
+    return p.position, math.atan2(f.x, -f.z), v, w, p.orientation * vector.new(0, 1, 0)
   end
   local function forward(yaw) return math.sin(yaw), -math.cos(yaw) end
   local pos = pose()
@@ -102,13 +104,18 @@ local function drone()
   peripheral.find("Create_RotationSpeedController", function(n, p) shifts[#shifts + 1] = { name = n, p = p, sign = 1 } end)
   -- The one behind comes first: in our design that is the lift, which then holds the height while the others are tried.
   table.sort(shifts, function(x, y) if (x.name == "back") ~= (y.name == "back") then return x.name == "back" end return x.name < y.name end)
+  local jobs                                                  -- in flight: every change of speed costs a tick, so all of them at the same time
   local function rpm(m, r)
-    r = math.max(-256, math.min(256, r)); r = r >= 0 and math.floor(r / 8 + 0.5) * 8 or -math.floor(-r / 8 + 0.5) * 8
-    if m.rpm ~= r then m.p.setTargetSpeed(r * m.sign); m.rpm = r end
+    r = math.max(-256, math.min(256, r))
+    local step = math.abs(r) < 24 and 2 or math.abs(r) < 72 and 4 or 8                    -- fine steps to stay in one place, few changes in flight
+    r = r >= 0 and math.floor(r / step + 0.5) * step or -math.floor(-r / step + 0.5) * step
+    if m.rpm == r then return end
+    m.rpm = r
+    if jobs then jobs[#jobs + 1] = function() m.p.setTargetSpeed(r * m.sign) end else m.p.setTargetSpeed(r * m.sign) end
   end
   local air = 1  -- propellers push less in thin air
   -- "props": how many propellers hang on this controller (found out in learn)
-  local function push(m, force, speed) force = force / air / (m.props or 1); rpm(m, math.abs(force) < 2 and math.abs(speed) < 0.3 and 0 or force + 10 * speed) end
+  local function push(m, force, speed) force = force / air / (m.props or 1); rpm(m, math.abs(force) < 0.6 and math.abs(speed) < 0.1 and 0 or force + 10 * speed) end
   local function pushes(m, speed) return limit((m.rpm or 0) - 10 * speed, -256, 256) * air * (m.props or 1) end
   local function allStop() for _, m in ipairs(shifts) do m.rpm = nil; rpm(m, 0) end end
   local motors = {}
@@ -150,8 +157,10 @@ local function drone()
     if relay and heat then
       -- learn it while hovering; on the way up or down only very slowly
       local calm = math.abs(vy) < 0.8 and math.abs(v.y) < 1
+      -- the propeller holds back a climb or a descent: clearly too much or too little fire
+      local against = math.abs(vy) > 1.5 and math.abs(v.y) > 1.5 and vy * v.y > 0 and force * vy < 0
       -- (not on the ground and not while landing: that would teach it too little)
-      if not st.parked and st.task ~= "land" then heat = limit(heat + limit(force, -most, most) / 250 * dt / (calm and 6 or 60), 0, 15 * air); st.heat = heat end
+      if not st.parked and st.task ~= "land" then heat = limit(heat + limit(force, -most, most) / 250 * dt / (calm and 6 or against and 10 or 60), 0, 15 * air); st.heat = heat end
       if now >= nextHeat then
         nextHeat = now + 0.5
         local want = limit(heat * (1 + 0.015 * vy) / airAt(p, limit(v.y * 4, -20, 20)), 0, 15) + rest
@@ -171,11 +180,12 @@ local function drone()
     motors, other, lastV = {}, 0, nil
     -- In the middle of a flight (the server or this program was started again): the motors are still the same ones.
     local p = pose()
-    if st.motors and (not relay or heat) and (math.abs(p.x - st.home.x) + math.abs(p.z - st.home.z) > 12 or p.y > st.home.y + 12) then
+    local function known()
       local found = {}
-      for _, m in ipairs(shifts) do local k = st.motors[m.name]; if k then m.sign, m.props, m.arm = k.sign, k.props, k.arm; found[k.role] = m end end
+      for _, m in ipairs(shifts) do local k = st.motors and st.motors[m.name]; if k then m.sign, m.props, m.arm = k.sign, k.props, k.arm; found[k.role] = m end end
       if found.lift and found.left and found.right then motors = found; return true end
     end
+    if (not relay or heat) and (math.abs(p.x - st.home.x) + math.abs(p.z - st.home.z) > 12 or p.y > st.home.y + 12) and known() then return true end
     allStop(); sleep(1)
     -- A balloon first has to fill. Wait until it is off the ground (or until nothing happens: then it hovers already).
     local from = pose()
@@ -186,11 +196,23 @@ local function drone()
       while true do
         burner(math.floor(l)); sleep(0.5)
         local p, _, v = pose()
-        if (p - from):length() > 0.4 or v.y > 0.4 then break end
+        if (p - from):length() > 0.2 or v.y > 0.2 then break end
         note = "filling the balloon, burner " .. math.floor(l); l = math.min(15, l + 0.1)
         if l == 15 and not st.allSides then full = (full or 0) + 1; if full > 40 then st.allSides, level = true, nil end end    -- the burner is somewhere else
       end
       note = "testing the motors"; heat = limit(l - 0.9, 0, 15) * airAt(from); burner(math.floor(limit(l - 0.9, 0, 15) + 0.5)); st.heat = heat
+      -- tested on an earlier flight and nothing was built on since
+      if st.weight and math.abs(mass / st.weight - 1) < 0.03 and known() then return true end
+      -- The hot air comes about 5 seconds late: less of it until the drone no longer climbs by itself.
+      local calm = 0
+      for i = 1, 80 do
+        sleep(0.25); local p, _, v = pose(); air = airAt(p)
+        heat = limit(heat - limit(v.y, -2, 2) * 0.03 * air, 0.3 * heat, 15 * air)
+        burner(math.floor(heat / air - limit(v.y, -3, 3) + 0.5))
+        calm = math.abs(v.y) < 0.5 and p.y > from.y + 1.5 and calm + 1 or 0
+        if calm > 6 then break end
+      end
+      st.heat = heat
     end
     for _ = 1, relay and 0 or 40 do
       local p, _, v = pose()
@@ -199,16 +221,21 @@ local function drone()
     end
     for _, m in ipairs(shifts) do
       m.sign = 1
-      -- Both ways round, twice. The difference is the propeller; what stays the same is the balloon or the wind.
+      -- Forward, back, back, forward: so it ends where it began. The difference is the propeller; what stays the same is the balloon or the wind.
       local _, yaw, v0, w0 = pose()
       local dv, dw, before, took
-      local steady = true
-      for try = 1, 2 do
-        local t = os.clock()
-        rpm(m, 64); pause(0.7)
-        local _, _, v1, w1 = pose(); rpm(m, -64); pause(0.7)
+      local steady, power = true, 16
+      -- gently first, so that a strong drone stays where it is; if that does nothing, harder
+      for try = 1, 4 do
+        if try == 3 then
+          if steady and math.abs(dv.y) + math.sqrt(dv.x * dv.x + dv.z * dv.z) > 0.3 then break end
+          power, before, steady = 64, nil, true
+        end
+        local t, way = os.clock(), try % 2 == 1 and 1 or -1
+        rpm(m, power * way); pause(0.7)
+        local _, _, v1, w1 = pose(); rpm(m, -power * way); pause(0.7)
         local _, _, v2, w2 = pose()
-        dv, dw = (v1 - v0) - (v2 - v1), (w1 - w0) - (w2 - w1)
+        dv, dw = ((v1 - v0) - (v2 - v1)) * way, ((w1 - w0) - (w2 - w1)) * way
         took = (os.clock() - t) / 2
         if before and before:dot(dv) <= 0 then steady = false end
         before, v0, w0 = dv, v2, w2
@@ -217,14 +244,15 @@ local function drone()
       local fx, fz = forward(yaw)
       local up, ahead, turn = dv.y / 2, (dv.x * fx + dv.z * fz) / 2, dw.y / 2
       local flip
+      took = took * power / 64
       if not steady or math.abs(up) + math.abs(ahead) < 0.05 then -- no engine power, or it was just leaving the ground
       elseif math.abs(up) > math.abs(ahead) then motors.lift = m; flip = up < 0
       else
         flip = ahead < 0
         -- pushing forward on the right side turns the nose left (a positive turn around the up axis)
         if (turn > 0) == (ahead > 0) then motors.right = m else motors.left = m end
-        -- from what 64 rpm did in that time: how strong, and how far out (about a third is lost while they spin up)
-        m.strong, m.turns = math.abs(ahead) * mass / (42 * took * air), math.abs(turn) * turning / (42 * took * air)
+        -- from what 64 rpm (or less, for less time) did in that time: how strong, and how far out (almost half is lost while they spin up)
+        m.strong, m.turns = math.abs(ahead) * mass / (35 * took * air), math.abs(turn) * turning / (35 * took * air)
       end
       if flip then m.sign = -1 end
       m.rpm = nil; rpm(m, 0); pause(0.4)
@@ -233,7 +261,7 @@ local function drone()
       local l, r = motors.left, motors.right
       l.props = limit(math.floor((l.strong + r.strong) / 2 + 0.5), 1, 6); r.props = l.props
       l.arm = limit((l.turns + r.turns) / 2 / l.props, 1, 6); r.arm = l.arm
-      st.motors = {}
+      st.motors, st.weight = {}, mass
       for role, m in pairs(motors) do st.motors[m.name] = { role = role, sign = m.sign, props = m.props, arm = m.arm } end
       save("recon.state", st)
       return true
@@ -363,36 +391,47 @@ local function drone()
   local function goHome()
     local p = pose(); local w = around(p.x, p.z, st.home.x, st.home.z)
     st.auto = ground ~= nil; st.fresh = true
-    st.drop, st.dropping = nil, nil
+    st.drop, st.dropping, st.closing = nil, nil, nil
     if silo(p) and p.y < conf.silo.top + 5 then st.task, st.shaft = "land", "down"; return end
     st.shaft = nil
     if #w > 0 then st.route, st.leg, st.loop, st.back, st.task, st.laps = w, 1, false, true, "route", 0 else st.task = "home" end
   end
   -- A silo: conf.silo = { x, z, top }, top = height of its door. The drone leaves and comes home through it. "up": wait below the
   -- door until it is open, then through it; "down": wait above it, in the middle, then through it. The door swings or slides
-  -- above the hole, so the places to wait are well away from it. REACH: how far the drone reaches up and down from its middle; a lid of 16 blocks needs 17 above the hole.
-  local REACH = 9
-  local door = { asked = -99, heard = -99, left = 0 }
-  local settled, creeping = 0, false
+  -- above the hole, so the places to wait are well away from it. REACH: how far the drone reaches up and down from its middle; a lid of 16 blocks needs 17 above or below the hole.
+  local REACH = 10
+  local door = { asked = -99, heard = -99, left = 0, stay = 0 }
+  local settled, bumps, notBefore = 0, 0, 0
+  local heading, turned = nil, 0                                       -- while it creeps to the middle
   -- the height to go to, and whether it is on its way through the door
   local function shaft(s, p, v, dist)
-    local below, above = s.top - REACH - 8, s.top + REACH + 18
-    local calm = dist < 0.7 and math.sqrt(v.x * v.x + v.z * v.z) < 0.35
+    local below, above = s.top - REACH - 18, s.top + REACH + 18
+    local calm = dist < 0.4 and math.sqrt(v.x * v.x + v.z * v.z) < 0.2
     settled = calm and settled + 1 or 0
+    -- It pushes against something: the door is not open after all. Back, and try again a little later.
+    if st.through and math.abs(v.y) < 0.3 and (st.shaft == "up" and p.y > below + 3 and p.y < s.top - 2 or st.shaft == "down" and p.y < above - 3 and p.y > s.top + 2) then bumps = bumps + 1 else bumps = 0 end
+    if bumps > 60 then bumps, st.through, notBefore = 0, nil, os.clock() + 15; note = "the silo door is shut" end
     local function ask(want)
       if os.clock() > door.asked + 1 then door.asked = os.clock(); door.want = want; send({ kind = "door", want = want }) end
-      note = os.clock() > door.heard + 8 and "no answer from the silo door" or "waiting for the silo door"
+      note = os.clock() > door.heard + 8 and "no answer from the silo door" or door.stay > 0 and door.stay < 22 and "the silo door closes too soon, 25 s needed" or "waiting for the silo door"
     end
-    local open = os.clock() < door.heard + 3 and door.open and door.left or 0
+    -- it takes about 20 seconds: only go when the door stays open for that long
+    if os.clock() < notBefore then return st.shaft == "up" and below or above end
+    local open = os.clock() < door.heard + 3 and door.open and door.left >= 22
     if st.shaft == "up" then
       -- first to the middle, a little above the ground
       if not st.centred and p.y < st.home.y + 14 and st.home.y + 14 < below then
-        if settled > 8 then st.centred = true end
+        if settled > 20 then st.centred = true end
         return st.home.y + 9
       end
-      if p.y > above - 1 then st.shaft, st.through = nil, nil; send({ kind = "door", want = "close" }); st.fresh = true; note = "ready"; return above end
+      -- Out. It stays above the silo until the door is shut: its beacon keeps the door running, and nobody finds it open.
+      if p.y > above - 1 or st.closing then
+        if not st.closing or st.closing > os.clock() then st.closing, door.shut = os.clock(), nil end
+        if not door.shut and os.clock() < st.closing + (door.heard > st.closing and 60 or 8) then ask("shut"); note = "waiting until the silo door is shut"; return above end
+        st.shaft, st.through, st.closing = nil, nil, nil; st.fresh = true; note = "ready"; return above
+      end
       if p.y > s.top - 3 then st.through = true end                       -- already in the door: only up
-      if not st.through and p.y > below - 5 and settled > 10 then ask("open"); if open > 13 then st.through = true; note = "ready" end end
+      if not st.through and math.abs(p.y - below) < 5 and settled > 15 then ask("open"); if open then st.through = true; note = "ready" end end
       return st.through and above + 12 or below
     end
     if not silo(p) then return above end
@@ -402,29 +441,44 @@ local function drone()
     end
     if st.through and p.y > s.top + REACH + 1 and dist > 1.6 then st.through = nil end      -- not over the middle any more: up again
     if not st.through and p.y < s.top + REACH - 1 then st.through = true end                 -- in the middle of it: only down
-    if not st.through and p.y < above + 4 and settled > 15 then ask("open"); if open > 14 then st.through = true; note = "ready" end end
+    if not st.through and p.y < above + 4 and settled > 15 then ask("open"); if open then st.through = true; note = "ready" end end
     return st.through and st.home.y or above
   end
   -- To the middle, slowly, nose or tail first: whichever is nearer.
   local function creep(dx, dz, dist, yaw, v)
-    if dist > 0.45 then creeping = true elseif dist < 0.15 then creeping = false end
-    if not creeping then return 0, 0 end
-    local want = math.min(0.3 * dist, 1)
-    local ax, az = dx / dist * want - 0.7 * v.x, dz / dist * want - 0.7 * v.z
-    local err, back = wrap(math.atan2(ax, -az) - yaw), 1
-    if math.abs(err) > math.pi / 2 then err, back = wrap(err + math.pi), -1 end
-    return back * want * math.max(0, math.cos(err)) ^ 4, limit(err * 0.8, math.min(0.4, math.sqrt(math.abs(err) * 60 * motors.left.arm * motors.left.props * air / turning)))
+    if dist > 2.5 then
+      heading = nil
+      local want = math.min(0.4 * dist, 1)
+      local ax, az = dx / dist * want - 1.2 * v.x, dz / dist * want - 1.2 * v.z
+      local err, back = wrap(math.atan2(ax, -az) - yaw), 1
+      if math.abs(err) > math.pi / 2 then err, back = wrap(err + math.pi), -1 end
+      return back * want * math.max(0, math.cos(err)) ^ 4, limit(err * 1.4, math.min(0.7, math.sqrt(math.abs(err) * 200 * motors.left.arm * motors.left.props * air / turning)))
+    end
+    -- Close by: it can only push along its nose. So it keeps one heading until all is well in that direction, and then turns to
+    -- what is left. (Turning all the time makes it circle around the middle for ever.)
+    local fx, fz = forward(yaw)
+    local qx, qz = dx - 3 * v.x, dz - 3 * v.z
+    local ax, az = forward(heading or yaw)
+    local along, across, now = math.abs(qx * ax + qz * az), math.abs(qx * az - qz * ax), os.clock()
+    if not heading or now < turned or across > 0.2 and across > along and now > turned + 3 then
+      heading, turned = math.atan2(qx, -qz), now
+      if math.abs(wrap(heading - yaw)) > math.pi / 2 then heading = wrap(heading + math.pi) end
+    end
+    local err = wrap(heading - yaw)
+    if math.abs(err) > 0.3 then turned = now end                                          -- counts from when it points there
+    return math.abs(err) > 0.4 and v.x * fx + v.z * fz or limit(0.3 * (dx * fx + dz * fz), 0.6), limit(err * 0.9, 0.6)
   end
   -- Bombs: a dispenser under the redstone relay. One every half second, while it stays above the target.
-  local dropAt = 0
+  local dropAt, dropOn = 0, false
   local function drop()
     if not relay then st.drop = nil return end
     if st.allSides then st.drop, st.dropping = nil, nil; note = "bombs: the burner has to be behind the relay"; return end
     local now = os.clock()
-    if now >= dropAt + 0.25 then relay.setOutput("bottom", false) end
-    if now >= dropAt + 0.5 then
+    if dropOn then
+      if now >= dropAt + 0.25 then relay.setOutput("bottom", false); dropOn, dropAt = false, now end
+    elseif now >= dropAt + 0.25 then
       if st.drop <= 0 then st.drop, st.dropping, dropAt = nil, nil, 0; return end
-      dropAt = now; st.drop = st.drop - 1; relay.setOutput("bottom", true); note = "bombs left: " .. st.drop
+      dropAt = now; st.drop = st.drop - 1; relay.setOutput("bottom", true); dropOn = true; note = "bombs left: " .. st.drop
       if st.drop == 0 then note = "ready" end
     end
   end
@@ -484,14 +538,24 @@ local function drone()
     eyes[#eyes + 1] = { name = n, s = s }; reach = math.max(reach, s.getRange())
   end)
   local function look(name)
-    for _, e in ipairs(eyes) do if e.name == name then return e.s.hasHit() and e.s.getDistance() or nil end end
+    for _, e in ipairs(eyes) do if e.name == name then return e.d end end
+  end
+  -- They are read beside the flying, because the answer takes a few ticks.
+  local function gaze()
+    if #eyes == 0 then while true do sleep(60) end end
+    while true do
+      local t = {}
+      for i, e in ipairs(eyes) do t[i] = function() e.d = e.s.hasHit() and e.s.getDistance() or nil; e.ready = true end end
+      parallel.waitForAll(table.unpack(t)); sleep(st.idle and 1 or 0.1)
+    end
   end
   local function whichEye(p)
     if conf.below or #eyes == 0 then return end
-    if not first or p.y < first.y then first = { y = p.y }; for _, e in ipairs(eyes) do first[e.name] = e.s.hasHit() and e.s.getDistance() or nil end end
+    for _, e in ipairs(eyes) do if not e.ready then return end end
+    if not first or p.y < first.y then first = { y = p.y }; for _, e in ipairs(eyes) do first[e.name] = e.d end end
     if p.y - first.y < 4 then return end
     for _, e in ipairs(eyes) do
-      local d = e.s.hasHit() and e.s.getDistance()
+      local d = e.d
       if d and first[e.name] and math.abs(d - first[e.name] - (p.y - first.y)) < 1.5 then conf.below = e.name end
     end
     for _, e in ipairs(eyes) do if e.name ~= conf.below then conf.ahead = e.name end end
@@ -499,7 +563,7 @@ local function drone()
   end
 
   local hillUntil, under, high, stuck, blocked = 0, nil, nil, 0, nil
-  local against, lastA, lastC = 0, nil, nil
+  local against, lastA, lastC, offside, airY = 0, nil, nil, 0, nil
   local function fly()
     if st.idle then
       burner(0); allStop(); note = "on the ground, waiting for an order"; print(note)
@@ -513,7 +577,7 @@ local function drone()
       print(note)
       if not ok then sleep(6) end
     end
-    local top = conf.speed or 14
+    local top = conf.speed or 20
     -- It has to be able to stop within what the sensor sees.
     if conf.ahead or #eyes > 0 then top = math.min(top, math.sqrt(6 * math.max(1, reach - 5))) end
     while true do
@@ -523,7 +587,7 @@ local function drone()
       local tube = silo(p)
       if st.shaft and not conf.silo then st.shaft = nil end
       if st.shaft then to = conf.silo elseif tube and st.task == "hover" and not st.parked and p.y < tube.top + REACH then to = tube else tube = nil end
-      air = airAt(p)
+      if math.abs(p.y - (airY or -999)) > 2 then air, airY = airAt(p), p.y end
       local fx, fz = forward(yaw)
       local ahead = v.x * fx + v.z * fz
       local wantY, vf, turn = st.y, 0, 0
@@ -537,10 +601,16 @@ local function drone()
         if st.auto and st.task ~= "hover" then wantY = near + (conf.above or 60) end
         wantY = math.max(wantY, near + CLEAR)
       end
+      -- near its silo: above the open door, which stands up beside the hole
+      if conf.silo and not st.shaft and not tube and not parked and p.y > conf.silo.top and (p.x - conf.silo.x) ^ 2 + (p.z - conf.silo.z) ^ 2 < 1600 then
+        wantY = math.max(wantY, conf.silo.top + REACH + 18)
+      end
       if st.drop and st.task == "route" and st.leg == #st.route and ground then
         -- low enough that TNT (4 seconds) gets down in time
         local d = (to.x - p.x) ^ 2 + (to.z - p.z) ^ 2
-        if d < 1600 then wantY = math.max((ground.near(to.x, to.z, 30) or near or p.y) + 28, (ground.near(p.x, p.z, 30) or 0) + 22) end
+        local low = (ground.near(to.x, to.z, 30) or near or p.y) + 28
+        if d < 1600 then wantY = math.max(low, (ground.near(p.x, p.z, 30) or 0) + 22)
+        elseif d < (3 * (p.y - low)) ^ 2 then wantY = math.max(low, (near or low) + CLEAR + 5) end                  -- goes down on the way there
       end
       if st.shaft or tube then                                   -- nothing of this in the silo
       elseif wantY > ceiling() and st.task ~= "land" then
@@ -548,16 +618,16 @@ local function drone()
         if front and front + 11 > ceiling() then safe = 0; note = "the mountain ahead is too high (" .. front .. ")"
           -- happens when it turned out to fly less high than thought: plan again
           blocked = (blocked or 0) + 1
-          if blocked % 100 == 30 then os.queueEvent("recon_plan", st.task == "home" and "home" or "rest") end
+          if blocked % 250 == 75 then os.queueEvent("recon_plan", st.task == "home" and "home" or "rest") end
         else blocked = nil end
       elseif note:find("too high") then note = "ready" end
       whichEye(p)
       under = look(conf.below)
       if st.shaft or tube then
         local dx, dz = to.x - p.x, to.z - p.z
-        local dist = math.sqrt(dx * dx + dz * dz); st.togo = round(dist)
+        local dist = math.sqrt(dx * dx + dz * dz); st.togo, offside = round(dist), dist
         if st.shaft then wantY = shaft(to, p, v, dist)
-        else local low, top = tube.top - REACH - 8, tube.top + REACH; wantY = (st.y > low and st.y < top) and low or st.y end
+        else local low, top = tube.top - REACH - 18, tube.top + REACH; wantY = (st.y > low and st.y < top) and low or st.y end
         vf, turn = creep(dx, dz, dist, yaw, v)
       elseif st.dropping then
         local dx, dz = to.x - p.x, to.z - p.z
@@ -589,7 +659,7 @@ local function drone()
         if not climbing then st.takeoff = nil end
         if climbing or (st.task == "land" and dist < 2) then fast = 0 end
         -- home in a silo: high enough for its open door first
-        if conf.silo and st.task == "home" and dist < 150 then
+        if conf.silo and st.task == "home" and dist < math.max(150, 3 * (conf.silo.top + REACH + 18 - p.y)) then
           wantY = math.max(wantY, conf.silo.top + REACH + 18)
           if p.y < wantY - 6 then fast = math.min(fast, math.max(0, dist - 40) * 0.2) end
         end
@@ -615,22 +685,30 @@ local function drone()
       -- What holds the drone back is measured, like in climb.
       local now = os.clock()
       if lastA and now > lastC then
-        local did = pushes(motors.left, lastA) + pushes(motors.right, lastA)
-        against = limit(against + (mass * (ahead - lastA) / (now - lastC) - did - against) * 0.08, 2 * props * 250 * air)
+        local did = pushes(motors.left, lastA.ahead) + pushes(motors.right, lastA.ahead)
+        against = limit(against + (mass * ((v.x - lastA.x) * fx + (v.z - lastA.z) * fz) / (now - lastC) - did - against) * 0.08, 2 * props * 250 * air)
       end
-      lastA, lastC = ahead, now
-      local thrust = limit(0.57 * mass * (vf - ahead) - (vf > 1 and against or 0), 2 * props * (250 - 10 * math.min(20, math.abs(ahead))) * air)
+      lastA, lastC = { x = v.x, z = v.z, ahead = ahead }, now
+      local most = 2 * props * (250 - 10 * math.min(20, math.abs(ahead))) * air
+      if (vf - ahead) * ahead < 0 then most = most * 0.5 end                              -- brakes gently, or it tips over
+      -- (also when it creeps to the middle: a drone that hangs a little tilted is pushed along by its lift propeller)
+      local closeBy = st.shaft or tube or st.dropping
+      local thrust = limit((closeBy and 1.2 or 0.57) * mass * (vf - ahead) - ((vf > 1 or closeBy) and against or 0), most)
       local ey = wantY - p.y
       local vy = math.abs(ey) < 0.5 and 0 or limit(ey * ((st.shaft or tube) and 0.11 or 0.25), 5)       -- a balloon stops slowly
+      if st.shaft then vy = vy * limit(1.6 - offside, 0.35, 1) end           -- off the middle: slower, falling pushes it sideways
       if up.y < 0.6 then thrust = 0 end
+      jobs = {}
       climb(vy, v, p); push(motors.left, thrust / 2 + side, ahead); push(motors.right, thrust / 2 - side, ahead)
+      local todo = jobs; jobs = nil
+      if #todo > 0 then parallel.waitForAll(table.unpack(todo)) end
       -- As high as it can go? Remember that, so it doesn't try again and again.
       if vy > 1.5 and v.y < 0.2 and note == "ready" and not st.shaft and p.y > st.home.y + 40 then stuck = stuck + 1 else stuck = 0 end
-      if stuck > 250 then conf.ceiling = math.floor(p.y) - 1; save(CONF, conf); stuck = 0 end
+      if stuck > 600 then conf.ceiling = math.floor(p.y) - 1; save(CONF, conf); stuck = 0 end
       st.tilt = up.y
       if st.task == "land" and wantY == st.home.y and math.abs(ey) < 1.2 and math.abs(v.y) < 0.5 then st.task = "hover"; st.y = st.home.y; st.shaft, st.through = nil, nil; st.parked, st.idle = true, conf.levitite == 0; save("recon.state", st); note = "home" end
       if os.clock() > (st.saved or 0) + 30 or (st.saved or 0) > os.clock() then st.saved = os.clock(); save("recon.state", st) end
-      sleep(0.1)
+      sleep(0.05)
     end
   end
 
@@ -685,7 +763,7 @@ local function drone()
     while true do
       local _, _, _, _, m = os.pullEvent("modem_message")
       if type(m) == "table" and m.recon and m.pass == conf.pass and m.kind == "door-is" then
-        door.heard, door.open, door.left = os.clock(), m.open, m.left or 0
+        door.heard, door.open, door.left, door.stay, door.shut = os.clock(), m.open, m.left or 0, m.stay or 0, m.shut
       elseif type(m) == "table" and m.recon and m.pass == conf.pass and m.order and (not m.to or m.to == conf.name) then
         local p = pose()
         if m.order == "ground" then
@@ -711,7 +789,7 @@ local function drone()
       end
     end
   end
-  parallel.waitForAny(function() while true do fly() end end, watch, report, listen, planner)
+  parallel.waitForAny(function() while true do fly() end end, gaze, watch, report, listen, planner)
 end
 
 local sweep, mapStation
@@ -1091,18 +1169,20 @@ local function silodoor()
     term.clear(); term.setCursorPos(1, 1)
     print("SILO DOOR - first start")
     conf = { mode = "door", pass = ask("Password (same as the drone)") }
-    print("Does your door close again by itself after a redstone pulse? Then type how many seconds it stays open. 0 = it is open as long as there is a signal.")
+    print("Does your door close again by itself after a redstone pulse? Then type how many seconds it stays open (the drone needs 25). 0 = it is open as long as there is a signal.")
     conf.stay = math.max(0, tonumber(ask("Seconds", "0")) or 0)
     conf.takes = math.max(0, tonumber(ask("Seconds it needs to open", "3")) or 3)
     save(CONF, conf); autostart("door")
   end
   local radio, ch = modem(), channel(conf.pass)
-  if not radio then print("Put an ender modem on this computer.") return end
+  while not radio do print("Put an ender modem on this computer."); sleep(3); radio = modem() end
   radio.open(ch)
-  local function signal(on) for _, side in ipairs(rs.getSides()) do if not peripheral.isPresent(side) then rs.setOutput(side, on) end end end
+  local function signal(on) for _, side in ipairs(rs.getSides()) do rs.setOutput(side, on) end end
   signal(false)
-  local opened, last, low = nil, -99, nil
-  local function say(t) term.clear(); term.setCursorPos(1, 1); print("SILO DOOR"); print(t); print("Put a Redstone Link or redstone next to this computer.") end
+  local opened, last, low, closed = nil, -99, nil, -99
+  local function say(t) term.clear(); term.setCursorPos(1, 1); print("SILO DOOR"); print(t); 
+    if peripheral.find("Create_SequencedGearshift") then print("MOVE THIS COMPUTER: a gearshift that touches a computer ignores redstone. Leave a gap and put redstone or a Redstone Link in between.")
+    else print("Put a Redstone Link or redstone next to this computer.") end end
   say("closed")
   while true do
     local timer = os.startTimer(0.5)
@@ -1113,13 +1193,14 @@ local function silodoor()
       if m.want == "open" then
         last = now
         -- a door that closes by itself: the next pulse only when it is closed again
-        if not opened or conf.stay > 0 and now > opened + conf.stay + 2 * conf.takes + 2 then opened = now; signal(true); low = conf.stay > 0 and now + 1 or nil; say("opening") end
-        local left = conf.stay > 0 and opened + conf.takes + conf.stay - now or 999
-        radio.transmit(ch, ch, { recon = VERSION, pass = conf.pass, from = "door", kind = "door-is", open = now >= opened + conf.takes and left > 0, left = left })
-      elseif conf.stay == 0 and opened then opened = nil; signal(false); say("closed") end
+        if not opened then opened = now; signal(true); low = conf.stay > 0 and now + 1 or nil; say("opening") end
+      elseif conf.stay == 0 and opened then opened, closed = nil, now; signal(false); say("closed") end
+      local left = not opened and 0 or conf.stay > 0 and opened + conf.takes + conf.stay - now or 999
+      radio.transmit(ch, ch, { recon = VERSION, pass = conf.pass, from = "door", kind = "door-is", left = left, stay = conf.stay,
+        open = opened and now >= opened + conf.takes and left > 0 or false, shut = not opened and now > closed + conf.takes + 1 })
     end
     if low and now > low then low = nil; signal(false) end
-    if opened and conf.stay == 0 and now > last + 60 then opened = nil; signal(false); say("closed") end
+    if opened and conf.stay == 0 and now > last + 60 then opened, closed = nil, now; signal(false); say("closed") end
     if opened and conf.stay > 0 and now > opened + conf.stay + 2 * conf.takes + 2 then opened = nil; say("closed") end
   end
 end

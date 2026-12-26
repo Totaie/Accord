@@ -89,6 +89,8 @@ so it fits a shaft that is 16 blocks wide. The older airship needs 17 blocks jus
 propellers with an engine for every two of them and a balloon without needless corners make 13.5 blocks per second (the older
 airship: 7.8).
 
+[`recon-silo-drone-white.nbt`](recon-silo-drone-white.nbt) is the same drone in plain white, without the face and the lights (366 blocks, 18 high).
+
 It has seven engines. Put charcoal or coal in the barrel above each one, and TNT in the dispenser. Set the burner to 340
 (its number box, or leave it at 500).
 

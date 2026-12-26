@@ -633,7 +633,7 @@ function mapStation(o)
   local PW = W >= 576 and 160 or W >= 448 and 128 or 104
   local MW = W - PW                                            -- the map is on the left, the buttons are on the right
   local views = {}
-  for _, k in ipairs { "far", "near" } do
+  for _, k in ipairs { "all", "wide", "far", "near" } do     -- from the whole map to close by
     if info[k] and fs.exists("map." .. k) then
       local f = fs.open("map." .. k, "rb"); local raw = f.readAll(); f.close()
       local buf = gpu.newBuffer(#raw)

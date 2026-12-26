@@ -65,8 +65,10 @@ With **Tom's Peripherals** the base shows the world from above: a dot for the dr
 - By hand: monitors in a rectangle, the **GPU** against the lower left one (seen from the front), the base computer against
   the GPU, the ender modem against the computer.
 - It needs four files on the base computer: `map.far`, `map.near`, `map.info` and `map.heights`. They are made from a map
-  exported by Xaero's World Map and from the world's height data, with [`mkmap.py`](mkmap.py). Drag them onto the open
-  computer, not more than 512 KB at once. `map.heights` is passed on to the drone by itself.
+  exported by Xaero's World Map and from the world's height data, with [`mkmap.py`](mkmap.py). Stop the program first (hold
+  Ctrl+T), drag them onto the open
+  computer in two goes (not more than 512 KB at once), then restart it (hold Ctrl+R). A game in a Flatpak only gets files from
+  folders it may read, for example Downloads. `map.heights` is passed on to the drone by itself.
 
 | Button | What it does |
 |---|---|

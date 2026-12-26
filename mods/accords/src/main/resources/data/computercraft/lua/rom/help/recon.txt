@@ -31,13 +31,27 @@ together, run
   recon drone
 type the same password as at the base. Then hold
 right click on the Physics Assembler and push the
-mouse up. It tests its motors first.
+mouse up. A drone with a balloon stays on the ground
+until it gets an order, then it tests its motors.
 
 ORDERS (type them at the base):
   goto X Z [HEIGHT]     home     hover     sethome
   patrol X Z RADIUS [HEIGHT] [LAPS]
   sweep X1 Z1 X2 Z2 [ew|ns|diag]
   above N   (blocks above the ground, 60)
+  bomb X Z [COUNT]   fly there, drop, come home
+     (a Dispenser with TNT or bombs, facing down,
+     right under the Redstone Relay)
+  silo TOP [X Z]     it lives in a silo: height of
+     the door, middle of the shaft.   silo off
+
+SILO: 16 blocks wide for the silo drone. The drone
+goes up the middle, waits below the door until it is
+open, and comes home the same way. A computer with
+an ender modem near the door runs
+  recon door
+It gives redstone (or put a Redstone Link next to it)
+when the door has to open.
 With map.heights it follows the ground and goes
 around what is too high. Without that file it does
 not see hills far ahead: pick a height above them.

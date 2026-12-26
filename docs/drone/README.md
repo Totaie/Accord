@@ -38,7 +38,8 @@ By hand: these parts touch an **advanced computer**, seen from behind the drone:
 
 1. Put fuel in all three engines. A stack of coal in each lasts about 85 minutes.
 2. On the drone's computer run `recon drone`. Give it a name and the same password as the base.
-3. Hold right click on the Physics Assembler and push the mouse up. The drone tests its motors first, then hovers.
+3. Hold right click on the Physics Assembler and push the mouse up. With Levitite it tests its motors and hovers. With a balloon
+   it stays on the ground until its first order.
 
 ## The airship: over mountains, without Levitite
 
@@ -79,6 +80,21 @@ With **Tom's Peripherals** the base shows the world from above: a dot for the dr
 | STOP, HOME | stay here, come back and land |
 | - and +, FOLLOW | zoom, keep the drone in the picture |
 
+## The silo drone
+
+[`recon-silo-drone.nbt`](recon-silo-drone.nbt): the airship with a round, tall balloon (348 blocks). It turns inside a circle
+of 11 blocks, so it fits a shaft that is 16 blocks wide. The older airship needs 17 blocks just to turn.
+
+1. Near the door: a computer with an ender modem. Run `recon door`, same password. It asks how long the door stays open after a
+   redstone pulse (0 = as long as the signal is on). The computer gives redstone on every free side; a Redstone Link works.
+2. At the base: `silo TOP X Z`. TOP is the height of the door, X and Z are the middle of the shaft (the line between the two
+   middle blocks for an even width).
+3. Give it an order. It goes to the middle, climbs, waits 17 blocks below the door, asks for the door and leaves when it is open.
+   On the way home it waits 27 blocks above, asks again and comes down. A lid of up to 16 blocks can swing above the hole.
+
+**Bombs:** a dispenser facing down under the redstone relay (part of the silo drone). `bomb X Z 4`, or BOMB on the map wall, then
+a click, then START. It hangs still about 30 blocks above the highest thing there, drops them one by one and comes home.
+
 ## Orders
 
 Type them at the base:
@@ -88,6 +104,8 @@ Type them at the base:
 | `patrol X Z RADIUS [HEIGHT] [LAPS]` | flies around that point and comes home |
 | `goto X Z [HEIGHT]` | flies there and waits |
 | `sweep X1 Z1 X2 Z2 [ew, ns or diag]` | flies back and forth over that area and comes home |
+| `bomb X Z [COUNT]` | flies there, drops TNT or bombs, comes home |
+| `silo TOP [X Z]`, `silo off` | it lives in a silo with its door at that height |
 | `above N` | how high above the ground it flies (60) |
 | `home`, `hover`, `sethome` | come back, stop here, make this the landing place |
 

@@ -402,11 +402,11 @@ local function drone()
   local REACH = 10
   local door = { asked = -99, heard = -99, left = 0, stay = 0 }
   local settled, bumps, notBefore = 0, 0, 0
-  local heading, turned = nil, 0                                       -- while it creeps to the middle
+  local heading                                       -- while it creeps to the middle
   -- the height to go to, and whether it is on its way through the door
   local function shaft(s, p, v, dist)
     local below, above = s.top - REACH - 18, s.top + REACH + 18
-    local calm = dist < 0.4 and math.sqrt(v.x * v.x + v.z * v.z) < 0.2
+    local calm = dist < 0.5 and math.sqrt(v.x * v.x + v.z * v.z) < 0.45
     settled = calm and settled + 1 or 0
     -- It pushes against something: the door is not open after all. Back, and try again a little later.
     if st.through and math.abs(v.y) < 0.3 and (st.shaft == "up" and p.y > below + 3 and p.y < s.top - 2 or st.shaft == "down" and p.y < above - 3 and p.y > s.top + 2) then bumps = bumps + 1 else bumps = 0 end
@@ -454,19 +454,18 @@ local function drone()
       if math.abs(err) > math.pi / 2 then err, back = wrap(err + math.pi), -1 end
       return back * want * math.max(0, math.cos(err)) ^ 4, limit(err * 1.4, math.min(0.7, math.sqrt(math.abs(err) * 200 * motors.left.arm * motors.left.props * air / turning)))
     end
-    -- Close by: it can only push along its nose. So it keeps one heading until all is well in that direction, and then turns to
-    -- what is left. (Turning all the time makes it circle around the middle for ever.)
+    -- Close by: it can only push along its nose. So it keeps a heading, pushes as well as it can along that, and turns quickly
+    -- when more is wrong sideways than ahead. (Turning all the time makes it circle around the middle for ever. The numbers
+    -- come from a simulation with the delays of the game.)
     local fx, fz = forward(yaw)
-    local qx, qz = dx - 3 * v.x, dz - 3 * v.z
+    local qx, qz = dx - 3.5 * v.x, dz - 3.5 * v.z
     local ax, az = forward(heading or yaw)
-    local along, across, now = math.abs(qx * ax + qz * az), math.abs(qx * az - qz * ax), os.clock()
-    if not heading or now < turned or across > 0.2 and across > along and now > turned + 3 then
-      heading, turned = math.atan2(qx, -qz), now
+    local along, across = math.abs(qx * ax + qz * az), math.abs(qx * az - qz * ax)
+    if not heading or across > 0.25 and across > 0.35 * along then
+      heading = math.atan2(qx, -qz)
       if math.abs(wrap(heading - yaw)) > math.pi / 2 then heading = wrap(heading + math.pi) end
     end
-    local err = wrap(heading - yaw)
-    if math.abs(err) > 0.3 then turned = now end                                          -- counts from when it points there
-    return math.abs(err) > 0.4 and v.x * fx + v.z * fz or limit(0.3 * (dx * fx + dz * fz), 0.6), limit(err * 0.9, 0.6)
+    return limit(0.22 * (dx * fx + dz * fz), 0.6), limit(wrap(heading - yaw) * 2.5, 1.2)
   end
   -- Bombs: a dispenser under the redstone relay. One every half second, while it stays above the target.
   local dropAt, dropOn = 0, false
@@ -681,7 +680,7 @@ local function drone()
       end
       -- Turning right is a negative turn around the up axis.
       local arm, props = (motors.left.arm + motors.right.arm) / 2, math.min(motors.left.props, motors.right.props)
-      local side = limit(turning * 1.2 * (turn + w.y) / (2 * arm), 110 * props * air)
+      local side = limit(turning * ((st.shaft or tube or st.dropping) and 2 or 1.2) * (turn + w.y) / (2 * arm), 110 * props * air)
       -- What holds the drone back is measured, like in climb.
       local now = os.clock()
       if lastA and now > lastC then
@@ -693,7 +692,7 @@ local function drone()
       if (vf - ahead) * ahead < 0 then most = most * 0.5 end                              -- brakes gently, or it tips over
       -- (also when it creeps to the middle: a drone that hangs a little tilted is pushed along by its lift propeller)
       local closeBy = st.shaft or tube or st.dropping
-      local thrust = limit((closeBy and 1.2 or 0.57) * mass * (vf - ahead) - ((vf > 1 or closeBy) and against or 0), most)
+      local thrust = limit((closeBy and 0.8 or 0.57) * mass * (vf - ahead) - ((vf > 1 or closeBy) and against or 0), most)
       local ey = wantY - p.y
       local vy = math.abs(ey) < 0.5 and 0 or limit(ey * ((st.shaft or tube) and 0.11 or 0.25), 5)       -- a balloon stops slowly
       if st.shaft then vy = vy * limit(1.6 - offside, 0.35, 1) end           -- off the middle: slower, falling pushes it sideways

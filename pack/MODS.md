@@ -1,10 +1,10 @@
 # What is in the pack
 
-Accord 2026.12.24 for Minecraft 1.21.1, NeoForge 21.1.268. Everything here is downloaded from its author's own Modrinth page.
+Accord 2026.12.27 for Minecraft 1.21.1, NeoForge 21.1.268. Everything here is downloaded from its author's own Modrinth page.
 
 Our own mod, [Accords](../mods/accords), is inside the pack file.
 
-## Mods (312)
+## Mods (317)
 
 | Name | Version | License |
 |---|---|---|
@@ -65,6 +65,7 @@ Our own mod, [Accords](../mods/accords), is inside the pack file.
 | [Create Aero Radars](https://modrinth.com/mod/create-aero-radars) | 0.1.1-1.21.1 | MIT |
 | [Create Aeronautics](https://modrinth.com/mod/create-aeronautics) | 1.3.3+mc1.21.1 | LicenseRef-Simulated-Project-License |
 | [Create Aeronautics: Automated Logistics](https://modrinth.com/mod/create-aeronautics-automated-logistics) | 0.7.0 | MIT |
+| [Create Aeronautics: Ultimate Factory Recipe Fix](https://modrinth.com/mod/create-aeronautics-ultimatefactory-recipe-fix) | 0.1 | MIT |
 | [Create Big Cannons](https://modrinth.com/mod/create-big-cannons) | 5.11.7 | LicenseRef-Create-Big-Cannons-License |
 | [Create Big Cannons: Going Ballistic](https://modrinth.com/mod/create-big-cannons-going-ballistic) | 0.3.4 | MIT |
 | [Create Big Cannons: Peripherals](https://modrinth.com/mod/cbcperipheral) | 0.1.0+git-75a463f | MIT |
@@ -74,6 +75,9 @@ Our own mod, [Accords](../mods/accords), is inside the pack file.
 | [Create Deco](https://modrinth.com/mod/create-deco) | 2.2.0 | MIT |
 | [Create Jetpack](https://modrinth.com/mod/create-jetpack) | 5.2.1 | LicenseRef-Custom |
 | [Create Ore Excavation](https://modrinth.com/mod/create-ore-excavation) | 1.21.1-1.6.8 | MIT |
+| [Create Propulsion: Simulated](https://modrinth.com/mod/create-propulsion-simulated) | 2.1 | LicenseRef-GPL-3.0-and-CC-BY-NC-SA-4.0 |
+| [Create Radar: Fire Arc](https://modrinth.com/mod/create-radar-fire-arc) | 1.0.0 | MIT |
+| [Create Radar: Mobile Radars](https://modrinth.com/mod/mobile-radars) | 1.0.0 | MIT |
 | [Create Slice & Dice](https://modrinth.com/mod/slice-and-dice) | 4.3.4 | LicenseRef-Custom |
 | [Create Smart Bounds](https://modrinth.com/mod/create-smart-bounds) | 1.1.0 | MIT |
 | [Create: Aeroworks](https://modrinth.com/mod/create-aeroworks) | 1.5.0+mc1.21.1 | LicenseRef-Create-Aeroworks-License |
@@ -107,6 +111,7 @@ Our own mod, [Accords](../mods/accords), is inside the pack file.
 | [Create: The Air War](https://modrinth.com/mod/create-the-air-war) | 4.67 | MIT |
 | [Create: Trading floor](https://modrinth.com/mod/create-trading-floor) | 3.0.16 | MIT |
 | [Create: Tweaked Controllers](https://modrinth.com/mod/create-tweaked-controllers) | 1.21.1-1.2.7 | MIT |
+| [Create: Ultimate Factory](https://modrinth.com/mod/create-ultimate-factory) | 2.2.4 | LicenseRef-All-Rights-Reserved |
 | [CreateBetterFps](https://modrinth.com/mod/createbetterfps) | 1.1.6 | MIT |
 | [CreativeCore](https://modrinth.com/mod/creativecore) | 2.13.59 | LGPL-3.0-only |
 | [Cristel Lib](https://modrinth.com/mod/cristel-lib) | neoforge-1.21.1-3.1.7 | CC-BY-NC-ND-4.0 |
@@ -246,7 +251,7 @@ Our own mod, [Accords](../mods/accords), is inside the pack file.
 | [Resourceful Lib](https://modrinth.com/mod/resourceful-lib) | 3.0.12 | MIT |
 | [Resourcify](https://modrinth.com/mod/resourcify) | 1.8.8 | LGPL-3.0-only |
 | [Ritchie's Projectile Library](https://modrinth.com/mod/rpl) | 2.1.2 | MIT |
-| [Roxy](https://modrinth.com/mod/roxy) | 0.5.0-neoforge+mc1.21.1 | LicenseRef-Responsive-Source-License |
+| [Roxy](https://modrinth.com/mod/roxy) | 0.4.2.1-neoforge+mc1.21.1 | LicenseRef-Responsive-Source-License |
 | [Sable](https://modrinth.com/mod/sable) | 2.0.7+mc1.21.1 | LicenseRef-PolyForm-Shield-License-1.0.0 |
 | [Sable Beyond](https://modrinth.com/mod/sable_beyond) | neoforge1.21.1+v0.5.0 | MIT |
 | [Sable CleanUp](https://modrinth.com/mod/sable-cleanup) | 0.4.0 | MIT |

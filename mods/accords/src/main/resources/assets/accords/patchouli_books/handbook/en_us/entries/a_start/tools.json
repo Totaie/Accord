@@ -15,7 +15,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)What am I looking at?$()$(br)Jade shows the block or mob under your crosshair, its mod, and machine status.$(br2)$(l)Maps$()$(br)Minimap top-left; full world map on $(l)M$(). Claims show on both. Chat is on $(l)T$()."
+      "text": "$(l)What am I looking at?$()$(br)Jade shows the block or mob under your crosshair, its mod, and machine status.$(br2)$(l)Maps$()$(br)Minimap top-left; full world map on $(l)M$(). Chat is on $(l)T$()."
     },
     {
       "type": "patchouli:text",

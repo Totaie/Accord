@@ -10,7 +10,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from notes_content import NOTES as TIPS  # noqa: E402
+from notes_content import CLAIMS, NOTES as TIPS  # noqa: E402
 import places_content  # noqa: E402
 
 NOTES = [n + (False,) for n in TIPS] + places_content.notes()
@@ -53,6 +53,7 @@ def validate(ids_file):
 
 def main():
     seen = set()
+    assert set(CLAIMS) <= {n[0] for n in NOTES}
     for n in NOTES:
         assert n[0] not in seen, "duplicate note " + n[0]
         seen.add(n[0])
@@ -63,7 +64,7 @@ def main():
             print("UNKNOWN IDS:\n  " + "\n  ".join(bad))
             sys.exit(1)
     out = [{"id": i, "trigger": t, "title": ti, "text": tx, "icon": ic, "entry": e, "priority": p}
-           | ({"place": True} if pl else {}) for i, t, ti, tx, ic, e, p, pl in NOTES]
+           | ({"place": True} if pl else {}) | ({"claims": CLAIMS[i]} if i in CLAIMS else {}) for i, t, ti, tx, ic, e, p, pl in NOTES]
     json.dump({"notes": out}, open(os.path.join(RES, "accords_notes.json"), "w", encoding="utf-8"), indent=1,
               ensure_ascii=False)
     for sub, names in (("notes", [n[0] for n in NOTES]), ("book", sorted({n[5] for n in NOTES if n[5]}))):

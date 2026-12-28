@@ -15,7 +15,17 @@
     },
     {
       "type": "patchouli:text",
-      "text": "Ammunition: solid shot, AP shot, grapeshot, then HE, AP and shrapnel shells with timed, impact or proximity fuzes. TFMG molten steel fills the moulds.$(br2)Barrels can burst. And claims are immune to cannon fire - except during a siege."
+      "text": "Ammunition: solid shot, AP shot, grapeshot, then HE, AP and shrapnel shells with timed, impact or proximity fuzes. TFMG molten steel fills the moulds."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Barrels can burst. And claims are immune to cannon fire - except during a siege.",
+      "flag": "accords:claims"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Barrels can burst. And land can't be claimed on this server: what a cannon hits, breaks.",
+      "flag": "!accords:claims"
     }
   ],
   "advancement": "accords:book/f_steel_cannons"

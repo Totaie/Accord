@@ -1,0 +1,34 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "toms_storage"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "B B",
+    "BCB",
+    " H "
+  ],
+  "key": {
+    "B": {
+      "tag": "c:plates/brass"
+    },
+    "C": {
+      "item": "create:chute"
+    },
+    "H": {
+      "item": "toms_storage:basic_inventory_hopper"
+    }
+  },
+  "result": {
+    "id": "accords:storage_chute",
+    "count": 1
+  }
+}

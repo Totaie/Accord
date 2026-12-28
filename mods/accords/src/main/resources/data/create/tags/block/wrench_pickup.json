@@ -7,6 +7,10 @@
     {
       "id": "accords:flight_beacon",
       "required": false
+    },
+    {
+      "id": "accords:storage_chute",
+      "required": false
     }
   ]
 }

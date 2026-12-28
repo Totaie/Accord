@@ -13,5 +13,6 @@
       "type": "patchouli:text",
       "text": "Sieges also show a bar at the top of the screen for everyone involved."
     }
-  ]
+  ],
+  "flag": "accords:claims"
 }

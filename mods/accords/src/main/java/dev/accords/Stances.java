@@ -35,6 +35,9 @@ public final class Stances {
     }
 
     public static Component describe(MinecraftServer server, UUID division) {
+        if (!Divisions.claimsOn()) {
+            return Component.translatable("accords.stance.no_claims").withStyle(ChatFormatting.GRAY);
+        }
         AccordsData data = AccordsData.get(server);
         long now = System.currentTimeMillis();
         if (data.atWar(division, now)) {
@@ -48,6 +51,9 @@ public final class Stances {
     }
 
     public static Component openToWar(ServerPlayer player) {
+        if (!Divisions.claimsOn()) {
+            return Component.translatable("accords.stance.no_claims").withStyle(ChatFormatting.GRAY);
+        }
         MinecraftServer server = player.server;
         Divisions.Division d = Divisions.of(server, player.getUUID());
         if (!mayDecide(server, player, d)) {

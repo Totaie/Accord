@@ -23,7 +23,13 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(li)Pick a spot for a base, then read $(l)Divisions & the Accords$() before you claim it."
+      "text": "$(li)Pick a spot for a base, then read $(l)Divisions & the Accords$() before you claim it.",
+      "flag": "accords:claims"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)Pick a spot for a base. There are no land claims here: read $(l)Open Land$() in $(l)Server Rules$() first.",
+      "flag": "!accords:claims"
     }
   ]
 }

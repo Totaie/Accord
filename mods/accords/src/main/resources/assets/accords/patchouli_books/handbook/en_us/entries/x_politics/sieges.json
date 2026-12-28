@@ -29,5 +29,6 @@
       "type": "patchouli:text",
       "text": "$(l)If nobody defends$()$(br)If no defender comes online within a day of the start time, the siege lapses and the standard can be picked up again. Nobody loses their base while asleep.$(br2)$(l)Joining$()$(br)Right-click a standard to join the attack. Every division that joins widens the zone by a chunk (up to 3)."
     }
-  ]
+  ],
+  "flag": "accords:claims"
 }

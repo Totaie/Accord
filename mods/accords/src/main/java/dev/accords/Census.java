@@ -65,7 +65,7 @@ public final class Census {
         entries = List.copyOf(out);
 
         UUID next = null;
-        if (!out.isEmpty()) {
+        if (!out.isEmpty() && Divisions.claimsOn()) {
             Entry top = out.get(0);
             int second = out.size() > 1 ? out.get(1).power() : 0;
             if (top.power() >= AccordsConfig.HEGEMON_MIN_POWER.get()

@@ -42,7 +42,7 @@ START = {
             [("h", "What am I looking at?"),
              "Jade shows the block or mob under your crosshair, its mod, and machine status.",
              ("h", "Maps"),
-             "Minimap top-left; full world map on $(l)M$(). Claims show on both. Chat is on $(l)T$().",
+             "Minimap top-left; full world map on $(l)M$(). Chat is on $(l)T$().",
              ("h", "Talking"),
              "Simple Voice Chat: hold $(l)V$() to talk to anyone nearby; its group menu ($(l)J$()) makes a private channel for your division."],
         ]},
@@ -53,8 +53,10 @@ START = {
              "Chests in structures are $(l)per player$() (Lootr): everyone gets their own loot, so nobody is too late."],
             [["If you die, a $(l)gravestone$() keeps your items. Only you can open it.",
               "Cook! Farmer's Delight meals give Nourishment (no hunger drain) and Comfort (regeneration).",
-              "Find a village: Towns & Towers makes them bigger and more varied.",
-              "Pick a spot for a base, then read $(l)Divisions & the Accords$() before you claim it."]],
+              "Find a village: Towns & Towers makes them bigger and more varied."]],
+            {"claims": [["Pick a spot for a base, then read $(l)Divisions & the Accords$() before you claim it."]],
+             "open": [["Pick a spot for a base. There are no land claims here: read $(l)Open Land$() in "
+                       "$(l)Server Rules$() first."]]},
         ]},
     ],
 }
@@ -63,7 +65,7 @@ RULES = {
     "id": "y_rules", "name": "Server Rules & Balance", "icon": "minecraft:shield",
     "description": "How this server keeps things fair between everyone, and why.",
     "entries": [
-        {"id": "land", "name": "Land and Claims", "icon": "minecraft:map", "pages": [
+        {"id": "land", "claims": True, "name": "Land and Claims", "icon": "minecraft:map", "pages": [
             ["Claim chunks from the world map ($(l)M$(), right-click a chunk) or with $(l)/oclaims$(). "
              "Claimed land protects your blocks, chests, animals and you from other players, explosions and fire.",
              ["Each player can claim 300 chunks, within 5 chunks of where they stand.",
@@ -72,24 +74,38 @@ RULES = {
              "possible, but they are not free.",
              "Claims are fully protected, with one exception: an Accords siege (see the next chapter)."],
         ]},
+        {"id": "open_land", "claims": False, "name": "Open Land", "icon": "minecraft:map", "pages": [
+            ["There are $(l)no land claims$() on this server. Nothing stops another player from opening, building in or "
+             "breaking a base, or a cannon from hitting it.",
+             ["Distance and a good hiding place are real protection: the maps have no x-ray and don't show other "
+              "players."]],
+            [["A division sees each other on the map and can ally with others."],
+             "Gravestones are still only for their owner, and loot chests in structures are still per player.",
+             "Most of what stands here took someone many evenings. Be the neighbour you'd like to have."],
+        ]},
         {"id": "fair", "name": "Fair Play Settings", "icon": "minecraft:clock", "pages": [
             [["Minimap radar does not show other players. Party members still show (they share their position).",
               "Cave mode on the maps is off: no x-ray for finding bunkers.",
-              "Carry On cannot pick up players.",
-              "PvP is on in the wild. Inside a claim, other players cannot hurt you - except in an active siege zone.",
-              "Any hit above 5 hearts is halved, so nothing one-shots a geared player."]],
-            [["Always-loaded chunks: 6 claim forceloads each (+2 per party member) and 25 chunk-loader chunks. "
-              "Loaders stop after 3 days offline.",
-              "No teleporters. Travel is something you build: rails, airships, rockets."]],
+              "Carry On cannot pick up players."]],
+            {"claims": [["PvP is on in the wild. Inside a claim, other players cannot hurt you - except in an active "
+                         "siege zone.",
+                         "Any hit above 5 hearts is halved, so nothing one-shots a geared player."]],
+             "open": [["PvP is on everywhere.",
+                       "Any hit above 5 hearts is halved, so nothing one-shots a geared player."]]},
+            {"claims": [["Always-loaded chunks: 6 claim forceloads each (+2 per party member) and 25 chunk-loader "
+                         "chunks. Loaders stop after 3 days offline.",
+                         "No teleporters. Travel is something you build: rails, airships, rockets."]],
+             "open": [["Always-loaded chunks: 25 chunk-loader chunks. Loaders stop after 3 days offline.",
+                       "No teleporters. Travel is something you build: rails, airships, rockets."]]},
         ]},
     ],
 }
 
 POLITICS = {
     "id": "x_politics", "name": "Divisions & the Accords", "icon": "accords:siege_standard",
-    "description": "Parties, the census, sieges, treaties and bounties - the rules of power on this server.",
+    "description": "Divisions, treaties and bounties - the rules of power on this server.",
     "entries": [
-        {"id": "peace", "name": "Peace by Default", "icon": "minecraft:white_banner", "pages": [
+        {"id": "peace", "claims": True, "name": "Peace by Default", "icon": "minecraft:white_banner", "pages": [
             ["Every division starts $(l)peaceful$(): nobody can besiege you, and you can't besiege anyone. Build, "
              "trade and ally without looking over your shoulder.",
              "PvP in the wild and claim protection work as usual; only sieges need both sides to agree."],
@@ -101,12 +117,14 @@ POLITICS = {
         {"id": "divisions", "name": "Divisions", "icon": "minecraft:white_banner", "pages": [
             ["A division is an Open Parties and Claims party, or a player on their own. Make one with "
              "$(l)/oparties create$(), invite friends from the party menu, and name it.",
-             "Parties share claims, see each other on the map, and can ally other parties. Banners, flags and "
+             "Members see each other on the map, and parties can ally with each other. Banners, flags and "
              "banner letters let you fly your colours."],
+            {"claims": ["A party also owns its claims together, and chunk loading is shared."],
+             "open": ["Land can't be claimed on this server, so there are no sieges either."]},
             ["Use a Simple Voice Chat group for your division: only members hear it, wherever they are.",
              "Type $(l)/accords$() any time for a summary of the rules."],
         ]},
-        {"id": "census", "name": "The Census and the Hegemon", "icon": "minecraft:gold_ingot", "pages": [
+        {"id": "census", "claims": True, "name": "The Census and the Hegemon", "icon": "minecraft:gold_ingot", "pages": [
             ["$(l)/accords census$() ranks every division by power: claimed chunks plus 40 per member.",
              "A division with at least 1.5 times the runner-up's power (and 150 or more) is the $(l)Hegemon$(). "
              "Everyone is told when that changes."],
@@ -116,7 +134,7 @@ POLITICS = {
               "Your immunity after a siege is 1 day instead of 3.",
               "Small divisions are never shielded from you... but you are never shielded from them."]],
         ]},
-        {"id": "sieges", "name": "Sieges", "icon": "accords:siege_standard", "pages": [
+        {"id": "sieges", "claims": True, "name": "Sieges", "icon": "accords:siege_standard", "pages": [
             ["Craft a $(l)Siege Standard$() (2 gold blocks, a diamond, 2 TNT, any banner, polished blackstone) "
              "and plant it in $(l)wilderness$() within 2 chunks of a rival's claims.",
              "The whole server is told. The siege starts after the notice period, and only while at least one "
@@ -132,16 +150,19 @@ POLITICS = {
              "Right-click a standard to join the attack. Every division that joins widens the zone by a chunk "
              "(up to 3)."],
         ]},
-        {"id": "shield", "name": "The Shield of the Small", "icon": "minecraft:shield", "pages": [
+        {"id": "shield", "claims": True, "name": "The Shield of the Small", "icon": "minecraft:shield", "pages": [
             ["You cannot besiege a division with less than a third of your power. The Accords protect the weak.",
              "The exception: if they besieged you in the last 7 days, you may answer.",
              "So a strong division cannot pick off newcomers - but a coalition of small divisions can always "
              "march on a strong one."],
         ]},
         {"id": "treaties", "name": "Treaties", "icon": "minecraft:paper", "pages": [
-            ["$(l)/accords treaty offer <player>$() offers their division a non-aggression treaty. When both "
-             "sides have offered, it is signed for 14 days.",
-             "While it stands neither side can besiege the other or join a siege against it."],
+            {"claims": ["$(l)/accords treaty offer <player>$() offers their division a non-aggression treaty. When both "
+                        "sides have offered, it is signed for 14 days.",
+                        "While it stands neither side can besiege the other or join a siege against it."],
+             "open": ["$(l)/accords treaty offer <player>$() offers their division a non-aggression treaty. When both "
+                      "sides have offered, it is signed for 14 days.",
+                      "While it stands neither side can collect a bounty on the other. The rest is your word."]},
             ["$(l)/accords treaty break <player>$() gives notice. The whole server hears, and the treaty only "
              "ends 24 hours later: no surprise betrayals.",
              "$(l)/accords treaty list$() shows every treaty in force."],
@@ -152,7 +173,7 @@ POLITICS = {
              "The killer must be from another division, not an ally and not under treaty with the target. A "
              "server can pool its wealth against a tyrant."],
         ]},
-        {"id": "status", "name": "Your Status", "icon": "minecraft:recovery_compass", "pages": [
+        {"id": "status", "claims": True, "name": "Your Status", "icon": "minecraft:recovery_compass", "pages": [
             ["$(l)/accords status$() shows your power, immunity, siege cooldown, how many larger divisions you "
              "are shielded from, your treaties and any siege you are in.",
              "$(l)/accords sieges$() lists every siege on the server.",

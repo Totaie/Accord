@@ -10,6 +10,7 @@ import xaero.pac.common.claims.player.api.IPlayerChunkClaimAPI;
 import xaero.pac.common.parties.party.member.api.IPartyMemberAPI;
 import xaero.pac.common.server.api.OpenPACServerAPI;
 import xaero.pac.common.server.claims.player.api.IServerPlayerClaimInfoAPI;
+import xaero.pac.common.server.config.ServerConfig;
 import xaero.pac.common.server.parties.party.api.IServerPartyAPI;
 import xaero.pac.common.server.player.config.api.IPlayerConfigAPI;
 import xaero.pac.common.server.player.config.api.PlayerConfigOptions;
@@ -37,6 +38,11 @@ public final class Divisions {
 
     private static OpenPACServerAPI api(MinecraftServer server) {
         return OpenPACServerAPI.get(server);
+    }
+
+    /** Whether land can be claimed here: Open Parties and Claims' own switch. Without claims there are no sieges either. */
+    public static boolean claimsOn() {
+        return !ServerConfig.SPEC.isLoaded() || ServerConfig.CONFIG.claimsEnabled.get();
     }
 
     public static Division of(MinecraftServer server, UUID player) {

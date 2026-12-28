@@ -5,6 +5,8 @@ Book source is BOOK below: categories -> entries -> pages. A page is a list of b
   "text"              a paragraph
   ["a", "b"]          a bullet list
   ("h", "Heading")    a bold line
+A page can also be {"claims": page, "open": page}: the first shows where land can be claimed, the second where the server
+has claims switched off. An entry with "claims": True or False only exists on one of the two (see BrassClient).
 Writes src/main/resources/assets/accords/patchouli_books/handbook/en_us/** and, if given, a Markdown file.
 """
 import json
@@ -46,7 +48,17 @@ def patchouli_text(page):
     return out
 
 
+CLAIMS, OPEN = "accords:claims", "!accords:claims"
+
+
+def variants(page):
+    """[(flag or None, page)]"""
+    return [(CLAIMS, page["claims"]), (OPEN, page["open"])] if isinstance(page, dict) else [(None, page)]
+
+
 def markdown_page(page):
+    if isinstance(page, dict):
+        page = page["claims"]
     lines = []
     for block in page:
         if isinstance(block, list):
@@ -83,12 +95,17 @@ def main():
         for ei, entry in enumerate(cat["entries"]):
             pages = []
             for pi, page in enumerate(entry["pages"]):
-                p = {"type": "patchouli:text", "text": patchouli_text(page)}
-                if pi == 0:
-                    p["title"] = entry["name"]
-                pages.append(p)
+                for flag, blocks in variants(page):
+                    p = {"type": "patchouli:text", "text": patchouli_text(blocks)}
+                    if pi == 0:
+                        p["title"] = entry["name"]
+                    if flag:
+                        p["flag"] = flag
+                    pages.append(p)
             data = {"name": entry["name"], "icon": entry["icon"], "category": "accords:" + cid,
                     "sortnum": ei, "pages": fit_pages(pages)}
+            if "claims" in entry:
+                data["flag"] = CLAIMS if entry["claims"] else OPEN
             if ci == 0 and ei == 0:
                 data["priority"] = True
             if cid + "_" + entry["id"] in PAGE_LOCKS:

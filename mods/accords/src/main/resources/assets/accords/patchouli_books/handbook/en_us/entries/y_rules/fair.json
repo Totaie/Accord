@@ -2,7 +2,7 @@
   "name": "Fair Play Settings",
   "icon": "minecraft:clock",
   "category": "accords:y_rules",
-  "sortnum": 1,
+  "sortnum": 2,
   "pages": [
     {
       "type": "patchouli:text",
@@ -11,15 +11,23 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(li)PvP is on in the wild. Inside a claim, other players cannot hurt you - except in an active siege zone."
+      "text": "$(li)PvP is on in the wild. Inside a claim, other players cannot hurt you - except in an active siege zone.$(li)Any hit above 5 hearts is halved, so nothing one-shots a geared player.",
+      "flag": "accords:claims"
     },
     {
       "type": "patchouli:text",
-      "text": "$(li)Any hit above 5 hearts is halved, so nothing one-shots a geared player."
+      "text": "$(li)PvP is on everywhere.$(li)Any hit above 5 hearts is halved, so nothing one-shots a geared player.",
+      "flag": "!accords:claims"
     },
     {
       "type": "patchouli:text",
-      "text": "$(li)Always-loaded chunks: 6 claim forceloads each (+2 per party member) and 25 chunk-loader chunks. Loaders stop after 3 days offline.$(li)No teleporters. Travel is something you build: rails, airships, rockets."
+      "text": "$(li)Always-loaded chunks: 6 claim forceloads each (+2 per party member) and 25 chunk-loader chunks. Loaders stop after 3 days offline.$(li)No teleporters. Travel is something you build: rails, airships, rockets.",
+      "flag": "accords:claims"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)Always-loaded chunks: 25 chunk-loader chunks. Loaders stop after 3 days offline.$(li)No teleporters. Travel is something you build: rails, airships, rockets.",
+      "flag": "!accords:claims"
     }
   ]
 }

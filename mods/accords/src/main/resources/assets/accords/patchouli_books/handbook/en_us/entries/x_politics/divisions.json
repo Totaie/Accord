@@ -11,11 +11,21 @@
     },
     {
       "type": "patchouli:text",
-      "text": "Parties share claims, see each other on the map, and can ally other parties. "
+      "text": "Members see each other on the map, and parties can ally with each other. "
     },
     {
       "type": "patchouli:text",
       "text": "Banners, flags and banner letters let you fly your colours."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "A party also owns its claims together, and chunk loading is shared.",
+      "flag": "accords:claims"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Land can't be claimed on this server, so there are no sieges either.",
+      "flag": "!accords:claims"
     },
     {
       "type": "patchouli:text",

@@ -1,0 +1,7 @@
+{
+  "neoforge:conditions": [{"type": "neoforge:false"}],
+  "type": "farmersdelight:add_item",
+  "conditions": [],
+  "item": "minersdelight:silverfish_eggs",
+  "count": 1
+}

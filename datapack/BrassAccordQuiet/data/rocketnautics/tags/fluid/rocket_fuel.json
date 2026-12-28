@@ -1,0 +1,5 @@
+{ "replace": false, "values": [
+  { "id": "#c:biodiesel", "required": false },
+  { "id": "#c:ethanol", "required": false },
+  { "id": "#c:plantoil", "required": false }
+] }

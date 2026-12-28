@@ -209,6 +209,17 @@ public final class AccordsCommand {
     }
 
     private static Component help() {
+        if (!Divisions.claimsOn()) {
+            return Component.literal("""
+                    Accords - politics with rules everyone can see.
+                    /paths - choose what's pinned on your screen; /notes - your Field Notes
+                    /accords census - every division on the server
+                    /accords status - your division and its treaties
+                    /accords treaty offer|break <player> - non-aggression pacts
+                    /accords bounty <player> - pay the item in your hand to their killer
+                    Land can't be claimed on this server, so there are no sieges.""")
+                    .withStyle(ChatFormatting.GRAY);
+        }
         return Component.literal("""
                 Accords - politics with rules everyone can see.
                 /paths - choose what's pinned on your screen; /notes - your Field Notes
@@ -223,6 +234,15 @@ public final class AccordsCommand {
     }
 
     private static Component census(MinecraftServer server) {
+        if (!Divisions.claimsOn()) {
+            Census.refresh(server, true);
+            MutableComponent list = Component.literal("Divisions:").withStyle(ChatFormatting.GOLD);
+            for (Census.Entry e : Census.entries(server)) {
+                list.append(Component.literal("\n " + e.division().name() + (e.members() == 1 ? "  (1 member)" : "  (" + e.members() + " members)"))
+                        .withStyle(ChatFormatting.GRAY));
+            }
+            return list;
+        }
         UUID hegemon = Census.hegemon(server);
         MutableComponent out = Component.literal("Census (power = claimed chunks + " + AccordsConfig.MEMBER_POWER.get() + " per member):")
                 .withStyle(ChatFormatting.GOLD);
@@ -244,7 +264,8 @@ public final class AccordsCommand {
         long now = System.currentTimeMillis();
         Divisions.Division me = Divisions.of(server, player.getUUID());
         int power = Census.power(server, me.id());
-        MutableComponent out = Component.literal(me.name() + ": " + power + " power").withStyle(ChatFormatting.GOLD);
+        boolean claims = Divisions.claimsOn();
+        MutableComponent out = Component.literal(claims ? me.name() + ": " + power + " power" : me.name()).withStyle(ChatFormatting.GOLD);
         if (me.id().equals(Census.hegemon(server))) {
             out.append(Component.literal(" - you are the Hegemon. Everyone can besiege you on short notice.").withStyle(ChatFormatting.GOLD));
         }
@@ -259,7 +280,7 @@ public final class AccordsCommand {
         }
         int shieldedFrom = 0;
         for (Census.Entry e : Census.entries(server)) {
-            if (!e.division().id().equals(me.id()) && power < e.power() * AccordsConfig.UNDERDOG_RATIO.get()) {
+            if (claims && !e.division().id().equals(me.id()) && power < e.power() * AccordsConfig.UNDERDOG_RATIO.get()) {
                 shieldedFrom++;
             }
         }

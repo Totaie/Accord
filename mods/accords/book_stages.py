@@ -152,8 +152,9 @@ STEEL = cat("f_steel", "5. Steel and Oil", "tfmg:steel_ingot",
            "Melt metal under a $(l)Basin Foundry Lid$(), pour it into a cast mould, bore it with a $(l)Cannon Drill$(), "
            "then put it together with a $(l)Cannon Builder$() and $(l)Cannon Mount$()."],
           ["Ammunition: solid shot, AP shot, grapeshot, then HE, AP and shrapnel shells with timed, impact or "
-           "proximity fuzes. TFMG molten steel fills the moulds.",
-           "Barrels can burst. And claims are immune to cannon fire - except during a siege."]),
+           "proximity fuzes. TFMG molten steel fills the moulds."],
+          {"claims": ["Barrels can burst. And claims are immune to cannon fire - except during a siege."],
+           "open": ["Barrels can burst. And land can't be claimed on this server: what a cannon hits, breaks."]}),
 ])
 
 WINGS = cat("g_wings", "6. Wings", "aeronautics:smart_propeller",
@@ -176,8 +177,10 @@ WINGS = cat("g_wings", "6. Wings", "aeronautics:smart_propeller",
           ["Create: Radars: a $(l)Radar Bearing$() and receiver, $(l)Monitors$(), a $(l)Fire Controller$() and "
            "auto-aim controllers. Range up to 1,000 blocks.",
            "Create: The Air War: machine guns, miniguns, missiles, bombs and drones."],
-          ["Cannons, bombs and missiles only break blocks in claimed land during a declared siege. In the "
-           "wild, everything is fair game, so park your airship inside your claim."],
+          {"claims": ["Cannons, bombs and missiles only break blocks in claimed land during a declared siege. In the "
+                      "wild, everything is fair game, so park your airship inside your claim."],
+           "open": ["Cannons, bombs and missiles break what they hit, and there are no land claims here. Park your "
+                    "airship out of sight, or under a roof."]},
           ["The Air War uses its $(l)own titanium$(): it is not the same item as Cosmonautics' titanium, even though "
            "both ores are called Titanium Ore. Check EMI.",
            "PvP note: any hit above 5 hearts is halved for players, so even a missile won't one-shot an armoured "

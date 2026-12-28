@@ -1,0 +1,13 @@
+{
+  "dimension": "minecraft:overworld",
+  "priority": 2000,
+  "universal_drag": 0.01,
+  "pressure_function": [
+    {"altitude": -38.366, "value": 1.5, "slope": -0.006},
+    {"altitude": 63, "value": 1.0, "slope": -0.004},
+    {"altitude": 200, "value": 0.578, "slope": -0.00231},
+    {"altitude": 240, "value": 0.533, "slope": -0.00045},
+    {"altitude": 450, "value": 0.44, "slope": -0.00045},
+    {"altitude": 520, "value": 0.0, "slope": -0.0126}
+  ]
+}

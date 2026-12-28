@@ -11,7 +11,13 @@
     },
     {
       "type": "patchouli:text",
-      "text": "Cannons, bombs and missiles only break blocks in claimed land during a declared siege. In the wild, everything is fair game, so park your airship inside your claim."
+      "text": "Cannons, bombs and missiles only break blocks in claimed land during a declared siege. In the wild, everything is fair game, so park your airship inside your claim.",
+      "flag": "accords:claims"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Cannons, bombs and missiles break what they hit, and there are no land claims here. Park your airship out of sight, or under a roof.",
+      "flag": "!accords:claims"
     },
     {
       "type": "patchouli:text",

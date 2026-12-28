@@ -61,6 +61,9 @@ public final class Accords {
         if (FLIGHT) {
             dev.accords.flight.FlightBlocks.register(modBus);
         }
+        if (net.neoforged.fml.ModList.get().isLoaded("toms_storage")) {
+            dev.accords.storage.StorageBlocks.register(modBus);
+        }
         dev.accords.voice.VoiceVibrations.register(modBus);
         BLOCKS.register(modBus);
         ITEMS.register(modBus);

@@ -40,12 +40,15 @@ NOTES = [
     ("claim", "place:minecraft:white_bed|minecraft:orange_bed|minecraft:magenta_bed|minecraft:light_blue_bed|minecraft:yellow_bed|minecraft:lime_bed|minecraft:pink_bed|minecraft:gray_bed|minecraft:light_gray_bed|minecraft:cyan_bed|minecraft:purple_bed|minecraft:blue_bed|minecraft:brown_bed|minecraft:green_bed|minecraft:red_bed|minecraft:black_bed", "Make it yours",
      "Claim your land from the world map (M, right-click a chunk). Blocks, chests and animals in your claim are "
      "safe from everyone else.", "minecraft:white_banner", "y_rules_land", False),
+    ("open_land", "place:minecraft:white_bed|minecraft:orange_bed|minecraft:magenta_bed|minecraft:light_blue_bed|minecraft:yellow_bed|minecraft:lime_bed|minecraft:pink_bed|minecraft:gray_bed|minecraft:light_gray_bed|minecraft:cyan_bed|minecraft:purple_bed|minecraft:blue_bed|minecraft:brown_bed|minecraft:green_bed|minecraft:red_bed|minecraft:black_bed", "Home",
+     "There are no land claims on this server: a good hiding place, distance and good neighbours are what keep a base "
+     "safe.", "minecraft:white_banner", "y_rules_open_land", False),
     ("claim_other", "claim", "Someone's land",
      "This chunk belongs to another division. You can look around, but not build or open things here.",
      "minecraft:white_banner", "y_rules_land", False),
     ("party", "played:75", "Better together",
-     "Start a division with /oparties create and invite friends from the party menu. You share claims, see each "
-     "other on the map, and pool chunk loaders.", "supplementaries:flag_white", "x_politics_divisions", False),
+     "Start a division with /oparties create and invite friends from the party menu. You see each "
+     "other on the map and can ally with other divisions.", "supplementaries:flag_white", "x_politics_divisions", False),
     ("peace", "played:150", "You're safe here",
      "Every division starts peaceful: nobody can besiege you unless your party chooses to open to war. "
      "Build without looking over your shoulder.", "minecraft:white_banner", "x_politics_peace", False),
@@ -112,7 +115,8 @@ NOTES = [
      "Steel is the backbone of heavy industry and the later aircraft. A blast furnace makes it in bulk.",
      "tfmg:steel_ingot", "f_steel_blast", False),
     ("cannons", "item:createbigcannons:cannon_mount|createbigcannons:cast_iron_cannon_barrel", "Cannons",
-     "Cannons can defend a base or clear a mountain. Claimed land is safe from them except during a siege.",
+     "Cannons can defend a base or clear a mountain. They break whatever they hit, so mind your aim."
+     " Where land can be claimed, claims are safe from them except during a siege.",
      "createbigcannons:cannon_mount", "f_steel_cannons", False),
     ("aircraft", "item:aeronautics:smart_propeller", "Real aircraft",
      "Propellers push anything you build. Balance the weight around the centre and test over water.",
@@ -177,6 +181,14 @@ NOTES = [
      "create:track_station", "k_build_travel", False),
 
     # ---------------------------------------------------------------- diplomat
+    ("storage_chute", "item:toms_storage:inventory_connector|accords:storage_chute", "Drop it in",
+     "A Storage Chute on a connector, interface or cable empties whole containers into your storage and sorts them: "
+     "priorities first, then filters, then where the item already is. Create's Chute and Smart Chute do it too, slower.",
+     "accords:storage_chute", "e_power_automation", False),
+    ("thrusters", "item:createpropulsion:thruster|createpropulsion:solid_fuel_thruster", "Thrusters",
+     "They push a flying build while they get a redstone signal. The Thruster runs on liquid fuel such as "
+     "diesel or biodiesel, piped into its front; the small solid one on coal. Keep the exhaust free, and stand clear.",
+     "createpropulsion:thruster", "g_wings_aircraft", False),
     ("coins", "item:numismatics:spur|numismatics:cog", "Money",
      "Numismatics coins are real money between players. A Vendor block sells for you while you're away.",
      "numismatics:spur", "j_social_money", False),
@@ -190,3 +202,6 @@ NOTES = [
      "A siege against your division was declared. /accords status shows when and where. Friends can join your "
      "side.", "accords:siege_standard", "x_politics_sieges", True),
 ]
+
+# Notes that only make sense where land can be claimed (True) or where the server has claims switched off (False).
+CLAIMS = {"claim": True, "claim_other": True, "peace": True, "standard": True, "siege_target": True, "open_land": False}

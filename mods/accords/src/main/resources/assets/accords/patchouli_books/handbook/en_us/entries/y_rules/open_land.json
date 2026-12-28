@@ -1,0 +1,18 @@
+{
+  "name": "Open Land",
+  "icon": "minecraft:map",
+  "category": "accords:y_rules",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "There are $(l)no land claims$() on this server. Nothing stops another player from opening, building in or breaking a base, or a cannon from hitting it.$(li)Distance and a good hiding place are real protection: the maps have no x-ray and don't show other players.",
+      "title": "Open Land"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)A division sees each other on the map and can ally with others.$(br2)Gravestones are still only for their owner, and loot chests in structures are still per player.$(br2)Most of what stands here took someone many evenings. Be the neighbour you'd like to have."
+    }
+  ],
+  "flag": "!accords:claims"
+}

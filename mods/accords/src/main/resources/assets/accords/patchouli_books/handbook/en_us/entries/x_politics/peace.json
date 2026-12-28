@@ -13,5 +13,6 @@
       "type": "patchouli:text",
       "text": "$(l)Opening to war$()$(br)$(l)/accords stance war$() (party owner) opens your division to war after a day's notice, told to everyone. Divisions open to war can besiege each other. Once open, you stay open for at least 3 days; then $(l)/accords stance peace$() closes it again (not mid-siege)."
     }
-  ]
+  ],
+  "flag": "accords:claims"
 }

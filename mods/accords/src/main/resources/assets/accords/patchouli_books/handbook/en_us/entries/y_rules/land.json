@@ -17,5 +17,6 @@
       "type": "patchouli:text",
       "text": "That means a huge party has $(l)less land per person$() than several small ones. Big alliances are possible, but they are not free.$(br2)Claims are fully protected, with one exception: an Accords siege (see the next chapter)."
     }
-  ]
+  ],
+  "flag": "accords:claims"
 }

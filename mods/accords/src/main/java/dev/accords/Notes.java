@@ -65,7 +65,12 @@ import java.util.UUID;
 public final class Notes {
 
     public record Note(String id, String title, String text, String icon, String kind, List<String> values,
-                       String entry, boolean priority, boolean place) {
+                       String entry, boolean priority, boolean place, Boolean claims) {
+
+        /** Some notes are only true where land can be claimed ("claims": true), or only where it can't (false). */
+        boolean fits() {
+            return claims == null || claims == Divisions.claimsOn();
+        }
     }
 
     private static final String TAG = "accords_notes";
@@ -126,7 +131,8 @@ public final class Notes {
                             o.has("icon") ? o.get("icon").getAsString() : "minecraft:writable_book", kind, values,
                             o.has("entry") ? o.get("entry").getAsString() : "",
                             o.has("priority") && o.get("priority").getAsBoolean(),
-                            o.has("place") && o.get("place").getAsBoolean()));
+                            o.has("place") && o.get("place").getAsBoolean(),
+                            o.has("claims") ? o.get("claims").getAsBoolean() : null));
                 }
             }
         } catch (Exception e) {
@@ -196,7 +202,7 @@ public final class Notes {
 
     /** Queues a note if the player hasn't had it. Priority notes go to the front. */
     private static void offer(ServerPlayer player, Note note) {
-        if (!enabled(player) || seen(player).contains(note.id())) {
+        if (!note.fits() || !enabled(player) || seen(player).contains(note.id())) {
             return;
         }
         CompoundTag tag = data(player);

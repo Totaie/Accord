@@ -21,6 +21,9 @@ Divisions are Open Parties and Claims parties (or solo players). Claims stay ful
   takes 24 h of public notice.
 - **Bounties**: `/accords bounty <player>` pays the stack in your hand to whoever kills them (not allies,
   treaty partners or their own division).
+- **No claims, no sieges**: a server that switches land claims off (Open Parties and Claims, `[serverConfig.claims]
+  enabled = false`) has no sieges, census or stances either. The commands, Field Notes and handbook pages follow by
+  themselves. Divisions, treaties and bounties stay.
 - **PvP soft cap**: player-on-player damage above 10 per hit is halved.
 
 ## Guides

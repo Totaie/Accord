@@ -92,6 +92,9 @@ public final class Sieges {
         ResourceLocation dim = level.dimension().location();
         ChunkPos here = new ChunkPos(pos);
 
+        if (!Divisions.claimsOn()) {
+            return error("Land can't be claimed on this server, so there is nothing to besiege.");
+        }
         if (Divisions.isClaimed(server, dim, here.x, here.z)) {
             return error("Plant the standard in wilderness, not in claimed land.");
         }

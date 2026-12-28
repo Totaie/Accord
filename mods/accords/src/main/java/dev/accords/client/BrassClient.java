@@ -30,6 +30,9 @@ public final class BrassClient {
             NeoForge.EVENT_BUS.addListener(BrassClient::onScreenOpening);
         }
         NeoForge.EVENT_BUS.addListener(BrassClient::onTick);
+        if (net.neoforged.fml.ModList.get().isLoaded("patchouli")) {
+            BookFlags.init();
+        }
         WaypointSync.init();
         FontPack.switchOnOnce();
         NeoForge.EVENT_BUS.addListener(BrassClient::onToast);

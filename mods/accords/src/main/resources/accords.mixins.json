@@ -8,8 +8,12 @@
     "JoinPatienceMixin",
     "TfmgReservoirThrottleMixin",
     "VillagerNewsNoBookMixin",
+    "VillagerNewsSensorKeyMixin",
+    "VillagerNewsSensorPaceMixin",
     "VoiceReachMixin",
-    "SeasonsLeaveWaterMixin"
+    "SeasonsLeaveWaterMixin",
+    "ChuteIntoStorageMixin",
+    "PropulsionLinkUnloadMixin"
   ],
   "server": [
     "ChunksmithGenerationMixin"

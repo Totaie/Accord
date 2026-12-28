@@ -1,9 +1,12 @@
 package accordserver;
 
+import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.neoforge.common.ModConfigSpec;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 
 @Mod("accordserver")
 public final class AccordServer {
@@ -18,8 +21,11 @@ public final class AccordServer {
         SPEC = builder.build();
     }
 
-    public AccordServer(ModContainer container) {
+    public AccordServer(IEventBus bus, ModContainer container) {
         container.registerConfig(ModConfig.Type.COMMON, SPEC, "accord-server.toml");
+        Ships.init();
+        bus.addListener(LiquidFuel::capabilities);
+        NeoForge.EVENT_BUS.addListener((ServerStoppedEvent e) -> Ships.clear());
     }
 
     /** Whether a grave from that moment is old enough for everybody. A grave without a date never is. */

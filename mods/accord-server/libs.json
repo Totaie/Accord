@@ -8,5 +8,30 @@
   "file": "gravestone-neoforge-1.21.1-1.0.40.jar",
   "sha1": "97230b93af34ac6581ed36b0cc98f6b16b06c04e",
   "url": "https://cdn.modrinth.com/data/RYtXKJPr/versions/rMGJpjaM/gravestone-neoforge-1.21.1-1.0.40.jar"
+ },
+ {
+  "file": "sable-companion-common-1.21.1-1.6.0.jar",
+  "sha1": "370be7db705926176e05c0215ed676150c45daae",
+  "inside": "sable-neoforge-1.21.1-2.0.7.jar"
+ },
+ {
+  "file": "dev.simulated_team.simulated.simulated-neoforge-1.21.1-1.3.3.jar",
+  "sha1": "ba8b22d1a923a2638b246dd8ab52a21a0cb85b7a",
+  "inside": "create-aeronautics-bundled-1.21.1-1.3.3.jar"
+ },
+ {
+  "file": "cc-tweaked-1.21.1-forge-1.122.0.jar",
+  "sha1": "19fcf36b45d5927c8e5785bbf08c8a58fac4ee6a",
+  "url": "https://cdn.modrinth.com/data/gu7yAYhd/versions/2jhB1Ii4/cc-tweaked-1.21.1-forge-1.122.0.jar"
+ },
+ {
+  "file": "create-1.21.1-6.0.10.jar",
+  "sha1": "0e97e49837bed766e6f28a4c95b04885d6acc353",
+  "url": "https://cdn.modrinth.com/data/LNytGWDc/versions/UjX6dr61/create-1.21.1-6.0.10.jar"
+ },
+ {
+  "file": "ponder.jar",
+  "sha1": "b10a04f40b9d6d33c346fb38df33f10f7e51b713",
+  "inside": "create-1.21.1-6.0.10.jar"
  }
 ]

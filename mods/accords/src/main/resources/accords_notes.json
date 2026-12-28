@@ -70,7 +70,18 @@
    "text": "Claim your land from the world map (M, right-click a chunk). Blocks, chests and animals in your claim are safe from everyone else.",
    "icon": "minecraft:white_banner",
    "entry": "y_rules_land",
-   "priority": false
+   "priority": false,
+   "claims": true
+  },
+  {
+   "id": "open_land",
+   "trigger": "place:minecraft:white_bed|minecraft:orange_bed|minecraft:magenta_bed|minecraft:light_blue_bed|minecraft:yellow_bed|minecraft:lime_bed|minecraft:pink_bed|minecraft:gray_bed|minecraft:light_gray_bed|minecraft:cyan_bed|minecraft:purple_bed|minecraft:blue_bed|minecraft:brown_bed|minecraft:green_bed|minecraft:red_bed|minecraft:black_bed",
+   "title": "Home",
+   "text": "There are no land claims on this server: a good hiding place, distance and good neighbours are what keep a base safe.",
+   "icon": "minecraft:white_banner",
+   "entry": "y_rules_open_land",
+   "priority": false,
+   "claims": false
   },
   {
    "id": "claim_other",
@@ -79,13 +90,14 @@
    "text": "This chunk belongs to another division. You can look around, but not build or open things here.",
    "icon": "minecraft:white_banner",
    "entry": "y_rules_land",
-   "priority": false
+   "priority": false,
+   "claims": true
   },
   {
    "id": "party",
    "trigger": "played:75",
    "title": "Better together",
-   "text": "Start a division with /oparties create and invite friends from the party menu. You share claims, see each other on the map, and pool chunk loaders.",
+   "text": "Start a division with /oparties create and invite friends from the party menu. You see each other on the map and can ally with other divisions.",
    "icon": "supplementaries:flag_white",
    "entry": "x_politics_divisions",
    "priority": false
@@ -97,7 +109,8 @@
    "text": "Every division starts peaceful: nobody can besiege you unless your party chooses to open to war. Build without looking over your shoulder.",
    "icon": "minecraft:white_banner",
    "entry": "x_politics_peace",
-   "priority": false
+   "priority": false,
+   "claims": true
   },
   {
    "id": "explore",
@@ -265,7 +278,7 @@
    "id": "cannons",
    "trigger": "item:createbigcannons:cannon_mount|createbigcannons:cast_iron_cannon_barrel",
    "title": "Cannons",
-   "text": "Cannons can defend a base or clear a mountain. Claimed land is safe from them except during a siege.",
+   "text": "Cannons can defend a base or clear a mountain. They break whatever they hit, so mind your aim. Where land can be claimed, claims are safe from them except during a siege.",
    "icon": "createbigcannons:cannon_mount",
    "entry": "f_steel_cannons",
    "priority": false
@@ -442,6 +455,24 @@
    "priority": false
   },
   {
+   "id": "storage_chute",
+   "trigger": "item:toms_storage:inventory_connector|accords:storage_chute",
+   "title": "Drop it in",
+   "text": "A Storage Chute on a connector, interface or cable empties whole containers into your storage and sorts them: priorities first, then filters, then where the item already is. Create's Chute and Smart Chute do it too, slower.",
+   "icon": "accords:storage_chute",
+   "entry": "e_power_automation",
+   "priority": false
+  },
+  {
+   "id": "thrusters",
+   "trigger": "item:createpropulsion:thruster|createpropulsion:solid_fuel_thruster",
+   "title": "Thrusters",
+   "text": "They push a flying build while they get a redstone signal. The Thruster runs on liquid fuel such as diesel or biodiesel, piped into its front; the small solid one on coal. Keep the exhaust free, and stand clear.",
+   "icon": "createpropulsion:thruster",
+   "entry": "g_wings_aircraft",
+   "priority": false
+  },
+  {
    "id": "coins",
    "trigger": "item:numismatics:spur|numismatics:cog",
    "title": "Money",
@@ -466,7 +497,8 @@
    "text": "This starts a siege, and only between divisions that are both open to war. Read Sieges in Field Notes first.",
    "icon": "accords:siege_standard",
    "entry": "x_politics_sieges",
-   "priority": false
+   "priority": false,
+   "claims": true
   },
   {
    "id": "siege_target",
@@ -475,7 +507,8 @@
    "text": "A siege against your division was declared. /accords status shows when and where. Friends can join your side.",
    "icon": "accords:siege_standard",
    "entry": "x_politics_sieges",
-   "priority": true
+   "priority": true,
+   "claims": true
   },
   {
    "id": "village",

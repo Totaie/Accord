@@ -17,10 +17,23 @@ TITLE_LINES = 3           # a page title plus its separator
 _widths = None
 
 
+def _client_jar():
+    """The Minecraft client, for its font: MC_CLIENT_JAR, or where the Modrinth app keeps it (Windows, Linux, Flatpak)."""
+    tail = os.path.join("ModrinthApp", "meta", "versions", "1.21.1", "1.21.1.jar")
+    home = os.path.expanduser("~")
+    places = [os.environ.get("MC_CLIENT_JAR", ""), os.path.join(os.environ.get("APPDATA", ""), tail),
+              os.path.join(home, ".local", "share", tail),
+              os.path.join(home, ".var", "app", "com.modrinth.ModrinthApp", "data", tail)]
+    for p in places:
+        if os.path.isfile(p):
+            return p
+    raise SystemExit("Set MC_CLIENT_JAR to the Minecraft 1.21.1 client jar (its font is needed to fit the pages)")
+
+
 def _font_widths():
     global _widths
     if _widths is None:
-        jar = os.path.join(os.environ["APPDATA"], "ModrinthApp", "meta", "versions", "1.21.1", "1.21.1.jar")
+        jar = _client_jar()
         from PIL import Image
         img = Image.open(io.BytesIO(zipfile.ZipFile(jar).read("assets/minecraft/textures/font/ascii.png"))).convert("RGBA")
         _widths = {}

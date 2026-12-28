@@ -50,6 +50,8 @@ dependencies {
             'libs/cosmonautics-26.12.310.jar', 'libs/simulated-1.3.3.jar', 'libs/create-1.21.1-6.0.10.jar', 'libs/ponder.jar')
     // CC: Tweaked, so a computer can use the launch console and the beacon.
     compileOnly files('libs/cc-tweaked-1.21.1-forge-1.122.0.jar')
+    // Tom's Simple Storage, for the Storage Chute (dev.accords.storage).
+    compileOnly files('libs/toms_storage-1.21-2.4.2.jar')
     // Xaero's Minimap: waypoints that follow the player to another PC (dev.accords.client.WaypointSync).
     compileOnly files('libs/xaerominimap-neoforge-1.21.1-26.6.0.jar')
 }

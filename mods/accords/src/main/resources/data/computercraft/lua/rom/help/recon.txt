@@ -9,10 +9,13 @@ computer gives a redstone signal for 5 seconds.
 MAP WALL: monitors of Tom's Peripherals (7 x 4 or
 10 x 6). The GPU touches the lower left monitor,
 the computer touches the GPU. Red: where it flew.
-Yellow: where it will fly. Click the map to send it
-there; ROUTE: click points, then START. AREA: click
-two corners, choose rows, columns or diagonal, then
-START. The files of the map (map.far, map.near,
+Yellow: where it will fly. Blue: airships on radar,
+grey: parked ones. Clicks only plan (POINTS, AREA,
+BOMB); it flies when you press START. The button
+THEN says what comes after: home, wait there or
+repeat. ENGINES switches the engines of a parked
+drone. SETTINGS: height, speed, alarms, trails.
+The files of the map (map.far, map.near,
 map.info, map.heights) go on the base computer.
 
 DRONE (all of these touch the computer):
@@ -42,21 +45,39 @@ ORDERS (type them at the base):
   bomb X Z [COUNT]   fly there, drop, come home
      (a Dispenser with TNT or bombs, facing down,
      right under the Redstone Relay)
+  speed N      engines on|off (while it is parked)
   silo TOP [X Z]     it lives in a silo: height of
      the door, middle of the shaft.   silo off
 
 SILO: 16 blocks wide for the silo drone. The drone
 goes up the middle, waits below the door until it is
 open, stays above it until the door is shut and
-comes home the same way. A computer with
+comes home the same way. A door that opens on one
+pulse and closes on the next may get out of step:
+the drone notices and puts it right. A computer with
 an ender modem near the door runs
   recon door
 It gives redstone (or put a Redstone Link next to it)
 when the door has to open.
+RADAR TOWER: a Sky Radar (from Y 85) sees players and
+airships that are higher than itself, 64 blocks for
+each dish, 4096 at most. Link it to a Radar Monitor.
+On a computer next to that monitor, with an ender
+modem, run
+  recon radar
+and give it a password of its OWN. At the base type
+  radar PASSWORD            radar off
+and what it sees is on your map. Keep the tower
+loaded with a chunk loader. It rings no alarm, and
+nobody can give your drone orders from there.
+
 With map.heights it follows the ground and goes
 around what is too high. Without that file it does
 not see hills far ahead: pick a height above them.
 Nothing flies above Y 350: the air ends there.
 It looks forward, up to 250 blocks away. More than
 8 solid blocks hide a player. A stack of coal in
-each engine is about 85 minutes.
+each engine is about 85 minutes. Parked engines
+stop when what is in the fire has burnt. A Fluid
+Tank that touches an engine feeds it: 8 buckets of
+diesel or biodiesel are about 85 minutes too.

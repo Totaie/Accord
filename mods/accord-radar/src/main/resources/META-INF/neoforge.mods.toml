@@ -1,0 +1,16 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+[[mods]]
+modId="accordradar"
+version="1.0.0"
+displayName="Accord Radar"
+description="A Sky Radar (Create: Radars) with its dishes below the mount looks down instead of up. Server only."
+[[mixins]]
+config="accordradar.mixins.json"
+[[dependencies.accordradar]]
+modId="create_radar"
+type="required"
+versionRange="[5.1.3-1.21.1]"
+ordering="AFTER"
+side="BOTH"

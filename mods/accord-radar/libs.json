@@ -1,0 +1,26 @@
+[
+ {
+  "file": "sable-neoforge-1.21.1-2.0.7.jar",
+  "sha1": "862dac46490b223a6fa1b3034a4689161a02a44c",
+  "url": "https://cdn.modrinth.com/data/T9PomCSv/versions/vmXpTRHT/sable-neoforge-1.21.1-2.0.7.jar"
+ },
+ {
+  "file": "sable-companion-common-1.21.1-1.6.0.jar",
+  "sha1": "370be7db705926176e05c0215ed676150c45daae",
+  "inside": "sable-neoforge-1.21.1-2.0.7.jar"
+ },
+ {
+  "file": "create-1.21.1-6.0.10.jar",
+  "sha1": "0e97e49837bed766e6f28a4c95b04885d6acc353",
+  "url": "https://cdn.modrinth.com/data/LNytGWDc/versions/UjX6dr61/create-1.21.1-6.0.10.jar"
+ },
+ {
+  "file": "ponder.jar",
+  "sha1": "b10a04f40b9d6d33c346fb38df33f10f7e51b713",
+  "inside": "create-1.21.1-6.0.10.jar"
+ },
+ {
+  "file": "create_radar-5.1.3-1.21.1.jar",
+  "sha1": "97223db64a0521016b4e906be02dc919cb60019e"
+ }
+]
